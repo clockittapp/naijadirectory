@@ -1,6 +1,3 @@
-"use client";
-
-import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, ChevronUp, Rocket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +6,6 @@ import type { ProductSummary } from "@/types/domain";
 
 interface ProductCardProps {
   product: ProductSummary;
-  isDemo?: boolean;
 }
 
 const PRICING_LABELS: Record<ProductSummary["pricing_model"], string> = {
@@ -20,18 +16,8 @@ const PRICING_LABELS: Record<ProductSummary["pricing_model"], string> = {
   contact: "Custom",
 };
 
-export function ProductCard({ product, isDemo = false }: ProductCardProps) {
-  const [voted, setVoted] = React.useState(false);
-  const [votes, setVotes] = React.useState(product.vote_count);
-
-  function handleVote(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isDemo) {
-      setVoted((prev) => !prev);
-      setVotes((prev) => (voted ? prev - 1 : prev + 1));
-    }
-  }
+export function ProductCard({ product }: ProductCardProps) {
+  const votes = product.vote_count;
 
   return (
     <div className="group relative flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-4 transition-all hover:border-emerald-deep/30 hover:shadow-[0_4px_16px_rgba(11,59,36,0.06)]">
@@ -95,21 +81,15 @@ export function ProductCard({ product, isDemo = false }: ProductCardProps) {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={handleVote}
-        aria-pressed={voted}
-        aria-label={`Upvote ${product.name}`}
+      <div
+        aria-label={`${votes} upvotes for ${product.name}`}
         className={cn(
-          "flex shrink-0 flex-col items-center justify-center rounded-xl border px-3 py-2 min-w-[54px] transition-all cursor-pointer",
-          voted
-            ? "border-emerald-deep bg-emerald-deep text-citron shadow-xs"
-            : "border-border-subtle bg-canvas text-ink hover:border-emerald-deep/40 hover:bg-surface-muted"
+          "flex shrink-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-canvas px-3 py-2 min-w-[54px] text-ink"
         )}
       >
         <ChevronUp className="h-4 w-4" />
         <span className="font-mono text-xs font-semibold">{votes}</span>
-      </button>
+      </div>
     </div>
   );
 }

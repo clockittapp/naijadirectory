@@ -10,110 +10,23 @@ import {
   Layers,
 } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
+import {
+  getActiveCategories,
+  getPublishedProducts,
+} from "@/modules/directory/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/products/product-card";
-import type { ProductSummary } from "@/types/domain";
 
-const CATEGORY_PILLS = [
-  { name: "All Products", slug: "all", active: true },
-  { name: "Fintech", slug: "fintech", active: false },
-  { name: "Developer Tools", slug: "developer-tools", active: false },
-  { name: "AI & Automation", slug: "ai-automation", active: false },
-  { name: "EdTech", slug: "edtech", active: false },
-  { name: "HealthTech", slug: "healthtech", active: false },
-  { name: "PropTech", slug: "proptech", active: false },
-  { name: "Commerce", slug: "commerce", active: false },
-];
-
-// Clearly labelled development preview items for Phase 1 visual verification
-const DEV_PREVIEW_PRODUCTS: ProductSummary[] = [
-  {
-    id: "preview-1",
-    name: "Paystack",
-    slug: "paystack",
-    tagline:
-      "Modern online and offline payments infrastructure for African businesses.",
-    website_url: "https://paystack.com",
-    logo_url: null,
-    category_name: "Fintech",
-    category_slug: "fintech",
-    pricing_model: "freemium",
-    platforms: ["web", "api", "ios", "android"],
-    availability_status: "live",
-    nigerian_connection_type: "nigerian_founded",
-    verification_status: "verified",
-    publication_status: "published",
-    is_featured: true,
-    vote_count: 148,
-    is_launching_now: false,
-  },
-  {
-    id: "preview-2",
-    name: "LodgeHere",
-    slug: "lodgehere",
-    tagline:
-      "Verified student accommodation discovery and booking around Nigerian campuses.",
-    website_url: "https://example.com",
-    logo_url: null,
-    category_name: "PropTech",
-    category_slug: "proptech",
-    pricing_model: "free",
-    platforms: ["web", "mobile"],
-    availability_status: "live",
-    nigerian_connection_type: "nigerian_built",
-    verification_status: "verified",
-    publication_status: "published",
-    is_featured: false,
-    vote_count: 92,
-    is_launching_now: true,
-  },
-  {
-    id: "preview-3",
-    name: "Mono Connect",
-    slug: "mono",
-    tagline:
-      "Open banking APIs for financial data, direct debit, and identity verification.",
-    website_url: "https://mono.co",
-    logo_url: null,
-    category_name: "Developer Tools",
-    category_slug: "developer-tools",
-    pricing_model: "freemium",
-    platforms: ["api", "web"],
-    availability_status: "live",
-    nigerian_connection_type: "nigerian_founded",
-    verification_status: "verified",
-    publication_status: "published",
-    is_featured: false,
-    vote_count: 117,
-    is_launching_now: false,
-  },
-  {
-    id: "preview-4",
-    name: "Bumpa",
-    slug: "bumpa",
-    tagline:
-      "Commerce operating system for Nigerian SMEs to manage inventory, orders, and WhatsApp sales.",
-    website_url: "https://getbumpa.com",
-    logo_url: null,
-    category_name: "Commerce",
-    category_slug: "commerce",
-    pricing_model: "freemium",
-    platforms: ["ios", "android", "web"],
-    availability_status: "live",
-    nigerian_connection_type: "nigerian_founded",
-    verification_status: "verified",
-    publication_status: "published",
-    is_featured: false,
-    vote_count: 84,
-    is_launching_now: true,
-  },
-];
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const session = await getCurrentSession();
+  const [session, categories, products] = await Promise.all([
+    getCurrentSession(),
+    getActiveCategories(),
+    getPublishedProducts(12),
+  ]);
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
@@ -231,15 +144,17 @@ export default async function HomePage() {
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-2">
-            {CATEGORY_PILLS.map((cat) => (
+            <Link
+              href="/explore"
+              className="shrink-0 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white"
+            >
+              All Products
+            </Link>
+            {categories.map((cat) => (
               <Link
-                key={cat.slug}
-                href={cat.slug === "all" ? "/explore" : `/categories/${cat.slug}`}
-                className={
-                  cat.active
-                    ? "shrink-0 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white"
-                    : "shrink-0 rounded-full border border-border-subtle bg-surface px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink hover:border-emerald-deep/30 transition-colors"
-                }
+                key={cat.id}
+                href={`/categories/${cat.slug}`}
+                className="shrink-0 rounded-full border border-border-subtle bg-surface px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink hover:border-emerald-deep/30 transition-colors"
               >
                 {cat.name}
               </Link>
@@ -250,12 +165,9 @@ export default async function HomePage() {
         {/* Product Feed */}
         <section className="mt-6">
           <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <h2 className="font-display text-lg font-bold text-ink">
-                Trending Nigerian Products
-              </h2>
-              <Badge variant="default">Dev Preview</Badge>
-            </div>
+            <h2 className="font-display text-lg font-bold text-ink">
+              Trending Nigerian Products
+            </h2>
             <Link
               href="/explore"
               className="text-xs font-semibold text-emerald-deep hover:underline"
@@ -264,11 +176,30 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2">
-            {DEV_PREVIEW_PRODUCTS.map((product) => (
-              <ProductCard key={product.id} product={product} isDemo />
-            ))}
-          </div>
+          {products.length > 0 ? (
+            <div className="grid gap-3 md:grid-cols-2">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-border-subtle bg-surface p-8 text-center">
+              <p className="font-display text-base font-semibold text-ink">
+                No published products yet
+              </p>
+              <p className="mt-1 text-sm text-ink-muted">
+                Be the first founder to list a Nigerian digital product in the
+                directory.
+              </p>
+              <Link
+                href="/dashboard/products/new"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+              >
+                <Plus className="h-4 w-4" />
+                Submit Your Product Free
+              </Link>
+            </div>
+          )}
         </section>
       </main>
 

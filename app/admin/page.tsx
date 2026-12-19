@@ -1,11 +1,15 @@
 import { ShieldCheck } from "lucide-react";
 import { requireAdminOrModeratorSession } from "@/modules/authentication/service";
+import { getAdminConsoleStats } from "@/modules/directory/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default async function AdminPage() {
-  const session = await requireAdminOrModeratorSession();
+  const [session, stats] = await Promise.all([
+    requireAdminOrModeratorSession(),
+    getAdminConsoleStats(),
+  ]);
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -31,25 +35,33 @@ export default async function AdminPage() {
             <h2 className="font-display text-sm font-semibold text-ink">
               Submission Queue
             </h2>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">
+              {stats.pendingSubmissions}
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Pending founder &amp; community product submissions will appear here
-              in Phase 3.
+              Pending &amp; under-review product submissions.
             </p>
           </Card>
           <Card className="p-5">
             <h2 className="font-display text-sm font-semibold text-ink">
               Ownership Claims
             </h2>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">
+              {stats.pendingVerifications}
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Domain &amp; social verification evidence review.
+              Pending domain &amp; social verification records.
             </p>
           </Card>
           <Card className="p-5">
             <h2 className="font-display text-sm font-semibold text-ink">
               Audit Trail
             </h2>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">
+              {stats.auditLogCount}
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Immutable moderation and approval logs.
+              Recorded moderation and approval events.
             </p>
           </Card>
         </div>

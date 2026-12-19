@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plus, Rocket, Package, LogOut, Settings } from "lucide-react";
 import { requireAuthenticatedSession } from "@/modules/authentication/service";
+import { getDashboardStats } from "@/modules/directory/service";
 import { signOutAction } from "@/app/(auth)/auth/actions";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -9,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default async function DashboardPage() {
   const session = await requireAuthenticatedSession();
+  const stats = await getDashboardStats(session.userId);
   const displayName = session.profile?.display_name ?? "Builder";
   const role = session.profile?.role ?? "member";
 
@@ -61,9 +63,11 @@ export default async function DashboardPage() {
               </span>
               <Package className="h-4 w-4 text-emerald-deep" />
             </div>
-            <p className="mt-3 font-display text-2xl font-bold text-ink">0</p>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">
+              {stats.productCount}
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Phase 3 will enable full submission &amp; status tracking.
+              Owned products linked to your account.
             </p>
           </Card>
 
@@ -74,9 +78,11 @@ export default async function DashboardPage() {
               </span>
               <Rocket className="h-4 w-4 text-emerald-deep" />
             </div>
-            <p className="mt-3 font-display text-2xl font-bold text-ink">0</p>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">
+              {stats.launchCount}
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Schedule Product Hunt-style launches in Phase 5.
+              Product launches submitted from your account.
             </p>
           </Card>
 
