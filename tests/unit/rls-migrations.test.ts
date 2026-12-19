@@ -23,3 +23,4 @@ describe("Database RLS Migration Coverage", () => {
     }
   });
 });
+

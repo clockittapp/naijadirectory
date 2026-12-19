@@ -72,3 +72,4 @@ exception when duplicate_object then null; end $$;
 do $$ begin
   create type public.product_event_type as enum ('impression', 'detail_view', 'outbound_click', 'vote', 'review', 'share');
 exception when duplicate_object then null; end $$;
+

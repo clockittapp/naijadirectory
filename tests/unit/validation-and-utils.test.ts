@@ -59,3 +59,4 @@ describe("Auth validation schemas", () => {
     );
   });
 });
+

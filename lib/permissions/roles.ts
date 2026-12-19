@@ -49,3 +49,4 @@ export function sanitizeProfileUpdateInput<T extends Record<string, unknown>>(
   delete copy.id;
   return copy;
 }
+

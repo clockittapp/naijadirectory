@@ -41,3 +41,4 @@ export function canonicalizeProductUrl(rawUrl: string): {
     return null;
   }
 }
+

@@ -10,3 +10,4 @@ export function createSupabaseBrowserClient() {
   }
   return createBrowserClient(env.url, env.anonKey);
 }
+

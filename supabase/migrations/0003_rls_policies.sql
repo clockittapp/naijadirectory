@@ -341,3 +341,4 @@ create policy "audit_logs_admin_select" on public.audit_logs
 -- Product events: readable by product owners & admins; inserts should go through server-side API
 create policy "product_events_select_owner_or_admin" on public.product_events
   for select using (public.is_product_owner(product_id) or public.is_admin());
+

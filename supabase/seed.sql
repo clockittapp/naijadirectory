@@ -25,3 +25,4 @@ values
   ('Abuja', 'abuja'),
   ('Diaspora', 'diaspora')
 on conflict (slug) do nothing;
+

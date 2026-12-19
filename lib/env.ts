@@ -23,3 +23,15 @@ export function getServiceRoleKey(): string {
   }
   return key;
 }
+
+export function getPostHogEnv(): { key: string; host: string } | null {
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+  if (!key) {
+    return null;
+  }
+
+  const host = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
+  return { key, host: host.replace(/\/+$/, "") };
+}
+
+

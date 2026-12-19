@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -37,8 +39,12 @@ export default function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-canvas text-ink antialiased pb-20 md:pb-0">
+        <Suspense fallback={null}>
+          <AnalyticsProvider />
+        </Suspense>
         {children}
       </body>
     </html>
   );
 }
+

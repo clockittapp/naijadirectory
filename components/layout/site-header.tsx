@@ -106,3 +106,4 @@ export function SiteHeader({ session }: SiteHeaderProps) {
     </header>
   );
 }
+

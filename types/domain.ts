@@ -82,3 +82,4 @@ export interface ProductSummary {
   founder_name?: string;
   location?: string;
 }
+

@@ -434,3 +434,4 @@ create table if not exists public.product_events (
 );
 
 create index if not exists idx_product_events_product_type on public.product_events(product_id, event_type, created_at desc);
+

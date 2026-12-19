@@ -113,3 +113,4 @@ export function ProductCard({ product, isDemo = false }: ProductCardProps) {
     </div>
   );
 }
+
