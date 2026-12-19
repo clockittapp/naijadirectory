@@ -1,0 +1,215 @@
+import { canonicalizeProductUrl, slugify } from "@/lib/utils";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { SubmissionStatus } from "@/types/domain";
+import type {
+  CommunitySuggestionInput,
+  FounderSubmissionInput,
+  OwnershipClaimInput,
+} from "@/lib/validation/submissions";
+
+export interface SubmissionRecord {
+  id: string;
+  product_id: string | null;
+  submitted_by: string;
+  submission_type: "founder" | "community";
+  status: SubmissionStatus;
+  submitted_payload: Record<string, unknown>;
+  review_notes: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SubmissionResult {
+  ok: boolean;
+  submissionId?: string;
+  duplicateWarning?: string;
+  error?: string;
+}
+
+export async function checkDuplicateCanonicalDomain(
+  canonicalDomain: string
+): Promise<{ exists: boolean; existingName?: string; existingSlug?: string }> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return { exists: false };
+  }
+
+  const { data } = await supabase
+    .from("products")
+    .select("name, slug")
+    .eq("canonical_domain", canonicalDomain)
+    .limit(1)
+    .maybeSingle();
+
+  if (!data) {
+    return { exists: false };
+  }
+
+  return {
+    exists: true,
+    existingName: data.name as string,
+    existingSlug: data.slug as string,
+  };
+}
+
+export async function createFounderSubmission(
+  userId: string,
+  input: FounderSubmissionInput
+): Promise<SubmissionResult> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return {
+      ok: false,
+      error:
+        "Supabase is not configured. Add your Supabase environment variables to submit products.",
+    };
+  }
+
+  const canonical = canonicalizeProductUrl(input.websiteUrl);
+  if (!canonical) {
+    return { ok: false, error: "Invalid product website URL." };
+  }
+
+  const duplicate = await checkDuplicateCanonicalDomain(
+    canonical.canonicalDomain
+  );
+
+  const payload = {
+    ...input,
+    websiteUrl: canonical.normalizedUrl,
+    canonicalDomain: canonical.canonicalDomain,
+    suggestedSlug: slugify(input.name),
+    duplicateDetected: duplicate.exists,
+    duplicateProductSlug: duplicate.existingSlug ?? null,
+  };
+
+  const { data, error } = await supabase
+    .from("product_submissions")
+    .insert({
+      submitted_by: userId,
+      submission_type: "founder",
+      status: "pending",
+      submitted_payload: payload,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) {
+    return {
+      ok: false,
+      error: error?.message ?? "Failed to create product submission.",
+    };
+  }
+
+  return {
+    ok: true,
+    submissionId: data.id as string,
+    duplicateWarning: duplicate.exists
+      ? `A listing with domain ${canonical.canonicalDomain} (${duplicate.existingName}) already exists. Your submission has been flagged for moderator review.`
+      : undefined,
+  };
+}
+
+export async function createCommunitySuggestion(
+  userId: string,
+  input: CommunitySuggestionInput
+): Promise<SubmissionResult> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return {
+      ok: false,
+      error:
+        "Supabase is not configured. Add your Supabase environment variables to suggest products.",
+    };
+  }
+
+  const canonical = canonicalizeProductUrl(input.websiteUrl);
+  if (!canonical) {
+    return { ok: false, error: "Invalid product website URL." };
+  }
+
+  const duplicate = await checkDuplicateCanonicalDomain(
+    canonical.canonicalDomain
+  );
+
+  const payload = {
+    ...input,
+    websiteUrl: canonical.normalizedUrl,
+    canonicalDomain: canonical.canonicalDomain,
+    suggestedSlug: slugify(input.name),
+    duplicateDetected: duplicate.exists,
+    duplicateProductSlug: duplicate.existingSlug ?? null,
+  };
+
+  const { data, error } = await supabase
+    .from("product_submissions")
+    .insert({
+      submitted_by: userId,
+      submission_type: "community",
+      status: "pending",
+      submitted_payload: payload,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) {
+    return {
+      ok: false,
+      error: error?.message ?? "Failed to submit community suggestion.",
+    };
+  }
+
+  return {
+    ok: true,
+    submissionId: data.id as string,
+    duplicateWarning: duplicate.exists
+      ? `Note: ${canonical.canonicalDomain} already exists in the directory; moderators will review this suggestion.`
+      : undefined,
+  };
+}
+
+export async function getUserSubmissions(
+  userId: string
+): Promise<SubmissionRecord[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from("product_submissions")
+    .select("*")
+    .eq("submitted_by", userId)
+    .order("created_at", { ascending: false });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return data as SubmissionRecord[];
+}
+
+export async function createOwnershipClaim(
+  userId: string,
+  input: OwnershipClaimInput
+): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return { ok: false, error: "Supabase is not configured." };
+  }
+
+  const { error } = await supabase.from("verification_records").insert({
+    product_id: input.productId,
+    profile_id: userId,
+    verification_type: input.verificationType,
+    status: "pending",
+    evidence_reference: input.evidenceReference,
+  });
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  return { ok: true };
+}

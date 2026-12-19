@@ -7,7 +7,10 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-deep text-citron font-display font-bold text-sm">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-deep text-citron font-display font-bold text-sm"
+              >
                 N
               </span>
               <span className="font-display font-bold text-ink">
@@ -20,7 +23,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-muted">
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-muted">
             <Link href="/about" className="hover:text-ink transition-colors">
               About
             </Link>
@@ -28,18 +31,24 @@ export function SiteFooter() {
               Eligibility &amp; Guidelines
             </Link>
             <Link href="/privacy" className="hover:text-ink transition-colors">
-              Privacy
+              Privacy Policy
+            </Link>
+            <Link href="/cookies" className="hover:text-ink transition-colors">
+              Cookie Policy
+            </Link>
+            <Link href="/privacy#delete-data" className="hover:text-ink transition-colors">
+              Data Deletion
             </Link>
             <Link href="/terms" className="hover:text-ink transition-colors">
               Terms
             </Link>
-          </div>
+          </nav>
         </div>
 
         <div className="mt-8 border-t border-border-subtle pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-ink-muted">
           <p>
-            Founding principle: A Nigerian founder should never have to pay just
-            to get their digital product discovered.
+            Standard listings are currently free to submit; optional paid
+            featured placements may be introduced later with clear pricing.
           </p>
           <p>© {new Date().getFullYear()} NaijaDirectory</p>
         </div>

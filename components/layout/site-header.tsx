@@ -16,7 +16,10 @@ export function SiteHeader({ session }: SiteHeaderProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-deep text-citron font-display font-bold text-base shadow-xs transition-transform group-hover:scale-105">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-deep text-citron font-display font-bold text-base shadow-xs transition-transform group-hover:scale-105"
+            >
               N
             </span>
             <div className="flex flex-col">
@@ -56,7 +59,7 @@ export function SiteHeader({ session }: SiteHeaderProps) {
 
         <div className="flex items-center gap-2.5">
           <Badge variant="emerald" className="hidden sm:inline-flex">
-            100% Free Listing
+            Free at Launch
           </Badge>
 
           <Link
@@ -74,7 +77,7 @@ export function SiteHeader({ session }: SiteHeaderProps) {
                   href="/admin"
                   className="inline-flex items-center gap-1 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-xs font-medium text-emerald-deep hover:bg-surface-muted transition-colors"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Admin
                 </Link>
               )}
@@ -97,7 +100,7 @@ export function SiteHeader({ session }: SiteHeaderProps) {
                 href="/auth/sign-up"
                 className="inline-flex items-center rounded-xl bg-emerald-deep px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
               >
-                Join Free
+                Create Account
               </Link>
             </div>
           )}

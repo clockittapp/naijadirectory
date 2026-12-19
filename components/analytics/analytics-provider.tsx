@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import {
+  ANALYTICS_DISTINCT_ID_KEY,
+  ANALYTICS_SESSION_ID_KEY,
+  CONSENT_CHANGE_EVENT,
+  hasAnalyticsConsent,
+} from "@/lib/privacy/consent";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { AnalyticsCaptureInput } from "@/lib/validation/analytics";
-
-const DISTINCT_ID_KEY = "nd_analytics_distinct_id";
-const SESSION_ID_KEY = "nd_analytics_session_id";
 
 function getOrCreateStorageId(storage: Storage, key: string): string {
   const existing = storage.getItem(key);
@@ -23,11 +26,17 @@ export function trackAnalyticsEvent(
   eventName: string,
   options: Omit<Partial<AnalyticsCaptureInput>, "eventName" | "distinctId"> = {}
 ): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
 
   try {
-    const distinctId = getOrCreateStorageId(window.localStorage, DISTINCT_ID_KEY);
-    const sessionId = getOrCreateStorageId(window.sessionStorage, SESSION_ID_KEY);
+    const distinctId = getOrCreateStorageId(
+      window.localStorage,
+      ANALYTICS_DISTINCT_ID_KEY
+    );
+    const sessionId = getOrCreateStorageId(
+      window.sessionStorage,
+      ANALYTICS_SESSION_ID_KEY
+    );
     const payload: AnalyticsCaptureInput = {
       eventName,
       distinctId,
@@ -35,7 +44,7 @@ export function trackAnalyticsEvent(
       path: options.path ?? `${window.location.pathname}${window.location.search}`,
       referrer: options.referrer ?? (document.referrer || undefined),
       properties: options.properties ?? {},
-      userProperties: options.userProperties ?? {},
+      userProperties: {},
       source: "web",
       productId: options.productId,
       productEventType: options.productEventType,
@@ -64,8 +73,17 @@ export function AnalyticsProvider() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const identifiedRef = useRef<string | null>(null);
+  const [consented, setConsented] = useState(false);
 
   useEffect(() => {
+    setConsented(hasAnalyticsConsent());
+    const onConsentChange = () => setConsented(hasAnalyticsConsent());
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onConsentChange);
+  }, []);
+
+  useEffect(() => {
+    if (!consented) return;
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
 
@@ -75,24 +93,22 @@ export function AnalyticsProvider() {
       .then(({ data }) => {
         if (!active || !data.user || identifiedRef.current === data.user.id) return;
         identifiedRef.current = data.user.id;
-        trackAnalyticsEvent("$identify", {
-          userProperties: {
-            email: data.user.email ?? undefined,
-          },
-        });
+        // Minimize collected data: never attach email or PII to analytics events.
+        trackAnalyticsEvent("$identify");
       })
       .catch(() => {});
 
     return () => {
       active = false;
     };
-  }, []);
+  }, [consented]);
 
   useEffect(() => {
+    if (!consented) return;
     const query = searchParams.toString();
     const fullPath = query ? `${pathname}?${query}` : pathname;
     trackAnalyticsEvent("$pageview", { path: fullPath });
-  }, [pathname, searchParams]);
+  }, [consented, pathname, searchParams]);
 
   return null;
 }

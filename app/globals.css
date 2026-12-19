@@ -16,7 +16,7 @@
   --color-citron-hover: #A5D622;
   --color-obsidian: #0A1510;
   --color-ink: #111813;
-  --color-ink-muted: #556158;
+  --color-ink-muted: #455249;
 }
 
 @layer base {
@@ -29,6 +29,11 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-deep);
+    outline-offset: 2px;
   }
 }
 

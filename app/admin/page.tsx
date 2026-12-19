@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { requireAdminOrModeratorSession } from "@/modules/authentication/service";
 import { getAdminConsoleStats } from "@/modules/directory/service";
