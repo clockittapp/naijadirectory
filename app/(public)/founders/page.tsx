@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MapPin, ArrowUpRight } from "lucide-react";
+import { getCurrentSession } from "@/modules/authentication/service";
+import { getPublicFounders } from "@/modules/founders/service";
+import { SiteHeader } from "@/components/layout/site-header";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+export const metadata: Metadata = {
+  title: "Nigerian Founders & Builders",
+  description:
+    "Discover the Nigerian founders, engineers, and product teams behind SaaS and digital tools.",
+};
+
+export default async function FoundersPage() {
+  const [session, founders] = await Promise.all([
+    getCurrentSession(),
+    getPublicFounders(),
+  ]);
+
+  const isPreview = founders[0]?.source === "dev_preview";
+
+  return (
+    <div className="min-h-screen bg-canvas flex flex-col">
+      <SiteHeader session={session} />
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        <div className="flex items-center gap-2">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+            Founders &amp; Builders
+          </h1>
+          {isPreview && <Badge variant="default">Dev Preview</Badge>}
+        </div>
+        <p className="mt-1.5 text-sm text-ink-muted">
+          Meet the Nigerian builders shipping software products, APIs, and
+          digital platforms.
+        </p>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {founders.map((founder) => (
+            <Link
+              key={founder.id}
+              href={`/founders/${founder.username}`}
+              className="group block"
+            >
+              <Card className="h-full p-5 transition-all group-hover:border-emerald-deep/40 group-hover:shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-deep text-citron font-display font-bold text-base">
+                      {founder.display_name.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <h2 className="font-display text-base font-bold text-ink group-hover:text-emerald-deep transition-colors">
+                        {founder.display_name}
+                      </h2>
+                      <p className="font-mono text-xs text-ink-muted">
+                        @{founder.username}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-emerald-deep" />
+                </div>
+
+                {founder.bio && (
+                  <p className="mt-3 text-xs text-ink-muted line-clamp-2 leading-relaxed">
+                    {founder.bio}
+                  </p>
+                )}
+
+                {founder.location && (
+                  <p className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
+                    <MapPin className="h-3 w-3" />
+                    {founder.location}
+                  </p>
+                )}
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </main>
+
+      <SiteFooter />
+      <MobileBottomNav />
+    </div>
+  );
+}

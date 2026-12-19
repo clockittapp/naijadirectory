@@ -32,17 +32,19 @@ export default async function AdminPage() {
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Card className="p-5">
-            <h2 className="font-display text-sm font-semibold text-ink">
-              Submission Queue
-            </h2>
-            <p className="mt-3 font-display text-2xl font-bold text-ink">
-              {stats.pendingSubmissions}
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              Pending &amp; under-review product submissions.
-            </p>
-          </Card>
+          <Link href="/admin/submissions" className="block">
+            <Card className="p-5 hover:border-emerald-deep/40 transition-colors h-full">
+              <h2 className="font-display text-sm font-semibold text-ink">
+                Submission Queue →
+              </h2>
+              <p className="mt-3 font-display text-2xl font-bold text-ink">
+                {stats.pendingSubmissions}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                Pending &amp; under-review product submissions.
+              </p>
+            </Card>
+          </Link>
           <Card className="p-5">
             <h2 className="font-display text-sm font-semibold text-ink">
               Ownership Claims

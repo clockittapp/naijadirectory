@@ -5,7 +5,7 @@ import {
   Rocket,
   Plus,
   BadgeCheck,
-  Sparkles,
+  Globe,
   ArrowRight,
   Layers,
 } from "lucide-react";
@@ -55,7 +55,7 @@ export default async function HomePage() {
         <section className="mt-5 spotlight-mesh relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-sm">
           <div className="relative z-10 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-citron backdrop-blur-sm border border-white/10">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               Built by Nigerian Founders · Free to Submit at Launch
             </div>
 

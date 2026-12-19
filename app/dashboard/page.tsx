@@ -56,37 +56,42 @@ export default async function DashboardPage() {
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Card className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-ink-muted">
-                My Products
-              </span>
-              <Package className="h-4 w-4 text-emerald-deep" />
-            </div>
-            <p className="mt-3 font-display text-2xl font-bold text-ink">
-              {stats.productCount}
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              Owned products linked to your account.
-            </p>
-          </Card>
+          <Link href="/dashboard/products" className="block">
+            <Card className="p-5 hover:border-emerald-deep/40 transition-colors h-full">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-ink-muted">
+                  My Products
+                </span>
+                <Package className="h-4 w-4 text-emerald-deep" />
+              </div>
+              <p className="mt-3 font-display text-2xl font-bold text-ink">
+                {stats.productCount}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                Owned products &amp; submission status →
+              </p>
+            </Card>
+          </Link>
 
-          <Card className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-ink-muted">
-                Launches
-              </span>
-              <Rocket className="h-4 w-4 text-emerald-deep" />
-            </div>
-            <p className="mt-3 font-display text-2xl font-bold text-ink">
-              {stats.launchCount}
-            </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              Product launches submitted from your account.
-            </p>
-          </Card>
+          <Link href="/dashboard/analytics" className="block">
+            <Card className="p-5 hover:border-emerald-deep/40 transition-colors h-full">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-ink-muted">
+                  Launches &amp; Analytics
+                </span>
+                <Rocket className="h-4 w-4 text-emerald-deep" />
+              </div>
+              <p className="mt-3 font-display text-2xl font-bold text-ink">
+                {stats.launchCount}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                View clicks, views &amp; launches →
+              </p>
+            </Card>
+          </Link>
 
-          <Card className="p-5">
+          <Link href="/dashboard/profile" className="block">
+            <Card className="p-5 hover:border-emerald-deep/40 transition-colors h-full">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-ink-muted">
                 Profile &amp; Settings
@@ -97,9 +102,10 @@ export default async function DashboardPage() {
               @{session.profile?.username ?? "pending"}
             </p>
             <p className="mt-1 text-xs text-ink-muted">
-              Role enforced server-side via Supabase RLS.
+              Edit public founder profile →
             </p>
-          </Card>
+            </Card>
+          </Link>
         </div>
       </main>
 

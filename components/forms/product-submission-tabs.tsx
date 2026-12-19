@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Info, Sparkles, Users } from "lucide-react";
+import { CheckCircle2, Info, Rocket, Users } from "lucide-react";
 import type { Category } from "@/types/domain";
 import {
   submitCommunitySuggestionAction,
@@ -67,7 +67,7 @@ export function ProductSubmissionTabs({
               : "text-ink-muted hover:text-ink"
           )}
         >
-          <Sparkles className="h-3.5 w-3.5" />
+          <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
           Founder / Team Submission
         </button>
         <button

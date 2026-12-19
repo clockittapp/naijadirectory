@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Lock, Mail, User } from "lucide-react";
+import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/card";
 import { signUpAction, type AuthActionResult } from "../actions";
@@ -29,11 +30,11 @@ export default function SignUpPage() {
 
         <Card className="p-6 sm:p-8">
           <h1 className="font-display text-2xl font-bold text-ink">
-            Create your free account
+            Create your account
           </h1>
           <p className="mt-1.5 text-sm text-ink-muted">
-            List Nigerian-built digital products for free, review tools, and
-            support local founders.
+            Continue with Google or sign up with email to submit Nigerian-built
+            digital products and support local founders.
           </p>
 
           {state.error && (
@@ -45,7 +46,19 @@ export default function SignUpPage() {
             </div>
           )}
 
-          <form action={formAction} className="mt-6 space-y-4">
+          <div className="mt-6">
+            <GoogleOAuthButton label="Continue with Google" />
+          </div>
+
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border-subtle" />
+            <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+              or sign up with email
+            </span>
+            <div className="h-px flex-1 bg-border-subtle" />
+          </div>
+
+          <form action={formAction} className="space-y-4">
             <div>
               <label
                 htmlFor="displayName"
@@ -116,20 +129,30 @@ export default function SignUpPage() {
               className="w-full mt-2"
               disabled={isPending}
             >
-              {isPending ? "Creating account..." : "Create free account"}
-              <ArrowRight className="h-4 w-4" />
+              {isPending ? "Creating account..." : "Create account"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-xs text-ink-muted">
-            Already have an account?{" "}
-            <Link
-              href="/auth/sign-in"
-              className="font-semibold text-emerald-deep hover:underline"
-            >
-              Sign in
-            </Link>
-          </p>
+          <div className="mt-6 space-y-2 text-center text-xs text-ink-muted">
+            <p>
+              Already have an account?{" "}
+              <Link
+                href="/auth/sign-in"
+                className="font-semibold text-emerald-deep hover:underline"
+              >
+                Sign in
+              </Link>
+            </p>
+            <p>
+              <Link
+                href="/auth/forgot-password"
+                className="font-medium text-emerald-deep hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </p>
+          </div>
         </Card>
       </div>
     </div>

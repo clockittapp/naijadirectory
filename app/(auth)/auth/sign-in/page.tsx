@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Lock, Mail } from "lucide-react";
+import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/card";
 import { signInAction, type AuthActionResult } from "../actions";
@@ -44,7 +45,19 @@ export default function SignInPage() {
             </div>
           )}
 
-          <form action={formAction} className="mt-6 space-y-4">
+          <div className="mt-6">
+            <GoogleOAuthButton label="Continue with Google" />
+          </div>
+
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border-subtle" />
+            <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+              or with email
+            </span>
+            <div className="h-px flex-1 bg-border-subtle" />
+          </div>
+
+          <form action={formAction} className="space-y-4">
             <div>
               <label
                 htmlFor="email"
@@ -113,7 +126,7 @@ export default function SignInPage() {
               href="/auth/sign-up"
               className="font-semibold text-emerald-deep hover:underline"
             >
-              Create a free account
+              Create an account
             </Link>
           </p>
         </Card>
