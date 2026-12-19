@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F7F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFF2EB;
+  --color-border-subtle: #E2E7DC;
+
+  --color-emerald-deep: #0B3B24;
+  --color-emerald-forest: #14532D;
+  --color-citron: #B6E633;
+  --color-citron-hover: #A5D622;
+  --color-obsidian: #0A1510;
+  --color-ink: #111813;
+  --color-ink-muted: #556158;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.spotlight-mesh {
+  background-color: #0A1510;
+  background-image:
+    radial-gradient(at 88% 18%, rgba(182, 230, 51, 0.22) 0px, transparent 48%),
+    radial-gradient(at 15% 85%, rgba(20, 83, 45, 0.55) 0px, transparent 55%);
+}

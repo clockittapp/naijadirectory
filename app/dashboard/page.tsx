@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { Plus, Rocket, Package, LogOut, Settings } from "lucide-react";
+import { requireAuthenticatedSession } from "@/modules/authentication/service";
+import { signOutAction } from "@/app/(auth)/auth/actions";
+import { SiteHeader } from "@/components/layout/site-header";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+export default async function DashboardPage() {
+  const session = await requireAuthenticatedSession();
+  const displayName = session.profile?.display_name ?? "Builder";
+  const role = session.profile?.role ?? "member";
+
+  return (
+    <div className="min-h-screen bg-canvas">
+      <SiteHeader session={session} />
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-2xl font-bold text-ink">
+                Hello, {displayName}
+              </h1>
+              <Badge variant="emerald" className="uppercase">
+                {role}
+              </Badge>
+            </div>
+            <p className="mt-1 text-sm text-ink-muted">
+              Manage your Nigerian digital product listings, launches, and
+              saved tools.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/dashboard/products/new"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-citron px-4 py-2.5 text-xs font-semibold text-ink hover:bg-citron-hover transition-colors"
+            >
+              <Plus className="h-4 w-4" />
+              Submit Product (Free)
+            </Link>
+            <form action={signOutAction}>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-xs font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sign out
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Card className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-ink-muted">
+                My Products
+              </span>
+              <Package className="h-4 w-4 text-emerald-deep" />
+            </div>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">0</p>
+            <p className="mt-1 text-xs text-ink-muted">
+              Phase 3 will enable full submission &amp; status tracking.
+            </p>
+          </Card>
+
+          <Card className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-ink-muted">
+                Launches
+              </span>
+              <Rocket className="h-4 w-4 text-emerald-deep" />
+            </div>
+            <p className="mt-3 font-display text-2xl font-bold text-ink">0</p>
+            <p className="mt-1 text-xs text-ink-muted">
+              Schedule Product Hunt-style launches in Phase 5.
+            </p>
+          </Card>
+
+          <Card className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-ink-muted">
+                Profile &amp; Settings
+              </span>
+              <Settings className="h-4 w-4 text-emerald-deep" />
+            </div>
+            <p className="mt-3 font-mono text-xs text-ink truncate">
+              @{session.profile?.username ?? "pending"}
+            </p>
+            <p className="mt-1 text-xs text-ink-muted">
+              Role enforced server-side via Supabase RLS.
+            </p>
+          </Card>
+        </div>
+      </main>
+
+      <MobileBottomNav />
+    </div>
+  );
+}
