@@ -29,7 +29,7 @@ export default async function DashboardProductsPage() {
           </div>
           <Link
             href="/dashboard/products/new"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-citron px-4 py-2.5 text-xs font-semibold text-ink hover:bg-citron-hover transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
           >
             <Plus className="h-4 w-4" />
             Submit Product (Free)
@@ -73,7 +73,7 @@ export default async function DashboardProductsPage() {
                             sub.status === "published"
                               ? "emerald"
                               : sub.status === "changes_requested"
-                              ? "citron"
+                              ? "dark"
                               : "default"
                           }
                         >
@@ -97,7 +97,7 @@ export default async function DashboardProductsPage() {
                   </div>
 
                   {sub.review_notes && (
-                    <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2">
+                    <div className="mt-3 rounded-2xl border border-emerald-border bg-emerald-soft p-3 text-xs text-ink flex items-start gap-2">
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-semibold">Moderator note: </span>

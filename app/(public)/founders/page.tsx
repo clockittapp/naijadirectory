@@ -8,6 +8,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 
 export const metadata: Metadata = {
   title: "Nigerian Founders & Builders",
@@ -49,9 +50,12 @@ export default async function FoundersPage() {
               <Card className="h-full p-5 transition-all group-hover:border-emerald-deep/40 group-hover:shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-deep text-citron font-display font-bold text-base">
-                      {founder.display_name.slice(0, 2).toUpperCase()}
-                    </div>
+                    <Avatar
+                      src={founder.avatar_url}
+                      name={founder.display_name}
+                      size="md"
+                      className="h-12 w-12 text-base"
+                    />
                     <div>
                       <h2 className="font-display text-base font-bold text-ink group-hover:text-emerald-deep transition-colors">
                         {founder.display_name}

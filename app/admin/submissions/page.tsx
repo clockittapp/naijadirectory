@@ -117,7 +117,7 @@ export default async function AdminSubmissionsPage({
                           {item.submission_type}
                         </Badge>
                         {isDuplicate && (
-                          <Badge variant="citron" className="gap-1">
+                          <Badge variant="dark" className="gap-1">
                             <AlertTriangle className="h-3 w-3" />
                             Possible Duplicate Domain
                           </Badge>
@@ -175,7 +175,7 @@ export default async function AdminSubmissionsPage({
                           type="submit"
                           name="nextStatus"
                           value="changes_requested"
-                          className="rounded-xl bg-citron px-3.5 py-2 text-xs font-semibold text-ink hover:bg-citron-hover cursor-pointer"
+                          className="rounded-full bg-obsidian px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-deep cursor-pointer"
                         >
                           Request Changes
                         </button>

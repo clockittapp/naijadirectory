@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "citron" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "emerald" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
 }
 
@@ -11,11 +11,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-emerald-deep text-white hover:bg-emerald-forest shadow-xs focus-visible:ring-emerald-deep",
-      citron:
-        "bg-citron text-ink font-semibold hover:bg-citron-hover shadow-xs focus-visible:ring-citron",
+        "bg-obsidian text-white hover:bg-emerald-deep shadow-xs focus-visible:ring-obsidian",
+      emerald:
+        "bg-emerald-deep text-white font-semibold hover:bg-emerald-forest shadow-xs focus-visible:ring-emerald-deep",
       secondary:
-        "bg-surface-muted text-ink hover:bg-[#E4E9DD] focus-visible:ring-emerald-deep",
+        "bg-surface-muted text-ink hover:bg-border-subtle focus-visible:ring-emerald-deep",
       outline:
         "border border-border-subtle bg-surface text-ink hover:bg-surface-muted focus-visible:ring-emerald-deep",
       ghost:
@@ -23,9 +23,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-      sm: "h-8 px-3 text-xs rounded-lg",
-      md: "h-10 px-4 text-sm rounded-xl",
-      lg: "h-11 px-5 text-sm rounded-xl",
+      sm: "h-8 px-3.5 text-xs rounded-full",
+      md: "h-10 px-5 text-sm rounded-full",
+      lg: "h-12 px-6 text-sm rounded-full",
     };
 
     return (
@@ -43,4 +43,3 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 );
 Button.displayName = "Button";
-

@@ -2,243 +2,324 @@ import Link from "next/link";
 import {
   Search,
   SlidersHorizontal,
-  Rocket,
+  Mail,
+  MessageSquare,
+  ChevronUp,
   Plus,
-  BadgeCheck,
-  Globe,
   ArrowRight,
-  Layers,
 } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { getDirectoryOverview } from "@/modules/products/queries";
+import { getPublicLaunches } from "@/modules/launches/service";
+import { getUserNotifications } from "@/modules/notifications/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollToTopButton } from "@/components/layout/scroll-to-top-button";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 import { ProductCard } from "@/components/products/product-card";
 
 export default async function HomePage() {
-  const [session, overview] = await Promise.all([
+  const [session, overview, launches] = await Promise.all([
     getCurrentSession(),
     getDirectoryOverview(),
+    getPublicLaunches(),
   ]);
 
+  const unreadCount = session
+    ? (await getUserNotifications(session.userId)).filter((n) => !n.read_at)
+        .length
+    : 0;
+
   const isPreview = overview.source === "dev_preview";
+  const displayName = session?.profile?.display_name ?? "Builder";
+  const featuredLaunches = overview.launching.slice(0, 2);
+  const moreLaunches = overview.launching.slice(2);
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
-      <SiteHeader session={session} />
+      <SiteHeader session={session} unreadCount={unreadCount} />
 
-      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8">
-        {/* Search & Filter Bar */}
-        <form action="/explore" method="GET" className="flex items-center gap-2.5">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 sm:px-6 sm:pt-7"
+      >
+        {/* Dark Wave Hero Header with Inset Search Bar (inspired by reference UI) */}
+        <section className="dark-wave-surface rounded-[28px] p-5 sm:p-7 text-white shadow-[0_16px_40px_rgba(13,17,14,0.14)]">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium text-white/70">
+                {session ? `Hey ${displayName}!` : "Welcome to NaijaDirectory"}
+              </p>
+              <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white max-w-md leading-tight">
+                Let&apos;s find your best Nigerian product!
+              </h1>
+            </div>
+
+            <Link
+              href={session ? "/dashboard/profile" : "/auth/sign-in"}
+              aria-label={session ? "My profile" : "Sign in"}
+              className="shrink-0 rounded-full ring-2 ring-white/20 hover:ring-emerald-forest transition-all"
+            >
+              <Avatar
+                src={session?.profile?.avatar_url}
+                name={displayName}
+                size="md"
+              />
+            </Link>
+          </div>
+
+          <form
+            action="/explore"
+            method="GET"
+            className="mt-6 flex items-center gap-2 rounded-2xl bg-white p-1.5 pl-4 shadow-sm"
+          >
+            <Search
+              className="h-4 w-4 shrink-0 text-ink-muted"
+              aria-hidden="true"
+            />
             <input
               type="search"
               name="q"
-              placeholder="Search Nigerian SaaS, APIs, fintech, AI tools..."
+              placeholder="Search SaaS, APIs, fintech, AI tools..."
               aria-label="Search Nigerian digital products"
-              className="h-12 w-full rounded-2xl border border-border-subtle bg-surface pl-11 pr-4 text-sm text-ink placeholder:text-ink-muted shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+              className="h-10 w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
-          </div>
-          <Link
-            href="/explore"
-            aria-label="Open directory filters"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-deep text-citron shadow-xs hover:bg-emerald-forest transition-colors"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-          </Link>
-        </form>
-
-        {/* Obsidian Spotlight Hero Banner */}
-        <section className="mt-5 spotlight-mesh relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-sm">
-          <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-citron backdrop-blur-sm border border-white/10">
-              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-              Built by Nigerian Founders · Free to Submit at Launch
-            </div>
-
-            <h1 className="mt-4 font-display text-2xl font-bold tracking-tight sm:text-4xl leading-tight">
-              Discover, launch &amp; support Nigerian digital products.
-            </h1>
-
-            <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed">
-              A searchable directory and launchpad for SaaS platforms,
-              mobile apps, APIs, and software built by Nigerian teams at home
-              and in the diaspora.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/dashboard/products/new"
-                className="inline-flex items-center gap-2 rounded-xl bg-citron px-5 py-2.5 text-sm font-semibold text-ink hover:bg-citron-hover transition-colors"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Submit Your Product
-              </Link>
-              <Link
-                href="/explore"
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/20 transition-colors border border-white/15"
-              >
-                Explore Directory
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Quick Action Tiles */}
-        <section className="mt-5 grid grid-cols-3 gap-3">
-          <Link
-            href="/explore"
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border-subtle bg-surface p-4 text-center hover:border-emerald-deep/30 transition-colors"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F4EA] text-emerald-deep">
-              <Layers className="h-5 w-5" />
-            </span>
-            <span className="text-xs font-semibold text-ink">
-              Browse Directory
-            </span>
-          </Link>
-
-          <Link
-            href="/explore?sort=launching_now"
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border-subtle bg-surface p-4 text-center hover:border-emerald-deep/30 transition-colors"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1FAD4] text-[#3F590B]">
-              <Rocket className="h-5 w-5" />
-            </span>
-            <span className="text-xs font-semibold text-ink">
-              Launching Now
-            </span>
-          </Link>
-
-          <Link
-            href="/guidelines"
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border-subtle bg-surface p-4 text-center hover:border-emerald-deep/30 transition-colors"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
-              <BadgeCheck className="h-5 w-5" />
-            </span>
-            <span className="text-xs font-semibold text-ink">
-              Eligibility Rules
-            </span>
-          </Link>
+            <Link
+              href="/explore"
+              aria-label="Open directory filters"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-obsidian text-white hover:bg-emerald-deep transition-colors"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+            </Link>
+          </form>
         </section>
 
         {/* Category Pills */}
-        <section className="mt-7">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-lg font-bold text-ink">
-              Discover by Category
+        <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1">
+          <Link
+            href="/explore"
+            className="shrink-0 rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+          >
+            All Products
+          </Link>
+          {overview.categories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/categories/${cat.slug}`}
+              className="shrink-0 rounded-full border border-border-subtle bg-surface px-4 py-1.5 text-xs font-medium text-ink-muted hover:text-ink hover:border-emerald-deep/40 transition-colors"
+            >
+              {cat.name}
+            </Link>
+          ))}
+        </div>
+
+        {/* Top Products Launching Today (Featured Dark Wave + Clean White Cards) */}
+        {overview.launching.length > 0 && (
+          <section className="mt-8">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-xl font-bold text-ink">
+                  Launching Today
+                </h2>
+                {isPreview && <Badge variant="emerald">Dev Preview</Badge>}
+              </div>
+              <Link
+                href="/launches"
+                className="text-xs font-semibold text-ink-muted hover:text-emerald-deep transition-colors"
+              >
+                All launches
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {featuredLaunches.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  variant="featured"
+                />
+              ))}
+            </div>
+
+            {moreLaunches.length > 0 && (
+              <div className="mt-3 space-y-2.5">
+                {moreLaunches.map((product, index) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    rank={index + 3}
+                    variant="row"
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Trending Nigerian Products */}
+        <section className="mt-9">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-display text-xl font-bold text-ink">
+              Trending Products
             </h2>
             <Link
-              href="/categories"
-              className="text-xs font-semibold text-emerald-deep hover:underline"
+              href="/explore?sort=trending"
+              className="text-xs font-semibold text-ink-muted hover:text-emerald-deep transition-colors"
             >
-              All categories &gt;
+              View all
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-2">
-            <Link
-              href="/explore"
-              className="shrink-0 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white"
-            >
-              All Products
-            </Link>
-            {overview.categories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/categories/${cat.slug}`}
-                className="shrink-0 rounded-full border border-border-subtle bg-surface px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink hover:border-emerald-deep/30 transition-colors"
-              >
-                {cat.name}
-              </Link>
+          <div className="space-y-2.5">
+            {overview.trending.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                rank={index + 1}
+                variant="row"
+              />
             ))}
           </div>
         </section>
 
-        {/* Launching Now */}
-        {overview.launching.length > 0 && (
-          <section className="mt-7">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-bold text-ink">
-                  Launching Now
-                </h2>
-                <Badge variant="citron">Live</Badge>
-              </div>
+        {/* Inline Digest Banner */}
+        <section className="mt-9 rounded-3xl border border-border-subtle bg-surface p-5 sm:p-6 shadow-[0_4px_20px_rgba(13,17,14,0.04)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep border border-emerald-border">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-sm font-bold text-ink">
+                Get the best Nigerian launches in your inbox
+              </h2>
+              <p className="text-xs text-ink-muted">
+                Weekly digest of verified SaaS, APIs, and founder launches.
+              </p>
+            </div>
+          </div>
+          <Link
+            href={session ? "/dashboard/settings" : "/auth/sign-up"}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+          >
+            Subscribe
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        {/* Newest Products */}
+        {overview.newest.length > 0 && (
+          <section className="mt-9">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl font-bold text-ink">
+                Newest Products
+              </h2>
               <Link
-                href="/explore?sort=launching_now"
-                className="text-xs font-semibold text-emerald-deep hover:underline"
+                href="/explore?sort=newest"
+                className="text-xs font-semibold text-ink-muted hover:text-emerald-deep transition-colors"
               >
-                See all &gt;
+                View all
               </Link>
             </div>
-            <div className="grid gap-3 md:grid-cols-2">
-              {overview.launching.map((product) => (
+
+            <div className="space-y-2.5">
+              {overview.newest.map((product, index) => (
                 <ProductCard
                   key={product.id}
                   product={product}
+                  rank={index + 1}
+                  variant="row"
                 />
               ))}
             </div>
           </section>
         )}
 
-        {/* Trending Nigerian Products */}
-        <section className="mt-8">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <h2 className="font-display text-lg font-bold text-ink">
-                Trending Nigerian Products
+        {/* Active Launches & Community Threads (Timeline-inspired clean list) */}
+        {launches.length > 0 && (
+          <section className="mt-9">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl font-bold text-ink">
+                Recent Launch Threads
               </h2>
-              {isPreview && <Badge variant="default">Dev Preview</Badge>}
+              <Link
+                href="/launches"
+                className="text-xs font-semibold text-ink-muted hover:text-emerald-deep transition-colors"
+              >
+                All threads
+              </Link>
             </div>
-            <Link
-              href="/explore?sort=trending"
-              className="text-xs font-semibold text-emerald-deep hover:underline"
-            >
-              Explore full catalogue &gt;
-            </Link>
-          </div>
 
-          <div className="grid gap-3 md:grid-cols-2">
-            {overview.trending.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
-            ))}
-          </div>
-        </section>
+            <div className="relative pl-6 space-y-3 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-px before:bg-border-subtle">
+              {launches.slice(0, 4).map((launch, index) => (
+                <Link
+                  key={launch.id}
+                  href={`/launches/${launch.slug}`}
+                  className="group relative block rounded-2xl border border-border-subtle bg-surface p-4 shadow-[0_2px_10px_rgba(13,17,14,0.03)] hover:border-emerald-deep/35 transition-all"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[22px] top-5 h-3 w-3 rounded-full border-2 ${
+                      index === 0
+                        ? "border-emerald-deep bg-emerald-deep"
+                        : "border-obsidian bg-surface"
+                    }`}
+                  />
+                  <div className="flex items-center gap-2 text-xs text-ink-muted">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-[10px] font-bold text-white">
+                      {launch.product.name.slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="font-semibold text-ink">
+                      {launch.product.name}
+                    </span>
+                    <span>·</span>
+                    <span className="text-emerald-deep font-medium">
+                      {launch.product.category_name}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-display text-sm font-bold text-ink group-hover:text-emerald-deep transition-colors">
+                    {launch.title}
+                  </p>
+                  <div className="mt-2.5 flex items-center gap-4 text-xs text-ink-muted">
+                    <span className="inline-flex items-center gap-1 font-mono font-semibold text-ink">
+                      <ChevronUp
+                        className="h-3.5 w-3.5 text-emerald-deep"
+                        aria-hidden="true"
+                      />
+                      {launch.vote_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                      Discuss
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
 
-        {/* Founder Call to Action */}
-        <section className="mt-10 rounded-3xl border border-border-subtle bg-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="font-display text-xl font-bold text-ink">
-              Building a Nigerian digital product?
-            </h2>
-            <p className="mt-1 text-sm text-ink-muted max-w-xl">
-              Standard directory listings are currently free to submit with no
-              hidden fees. Optional paid featured placements may be offered in
-              the future.
-            </p>
-          </div>
-          <Link
-            href="/dashboard/products/new"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-deep px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-forest transition-colors"
-          >
-            <Plus className="h-4 w-4" />
-            List Your Product
-          </Link>
-        </section>
+            <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
+              <Link
+                href="/launches"
+                className="flex flex-1 items-center justify-center rounded-full border border-border-subtle bg-surface py-2.5 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
+              >
+                View all launches
+              </Link>
+              <Link
+                href="/dashboard/products/new"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-obsidian py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Submit your product
+              </Link>
+            </div>
+          </section>
+        )}
       </main>
 
       <SiteFooter />
       <MobileBottomNav />
+      <ScrollToTopButton />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 
 export default async function DashboardPage() {
   const session = await requireAuthenticatedSession();
@@ -20,25 +21,32 @@ export default async function DashboardPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl font-bold text-ink">
-                Hello, {displayName}
-              </h1>
-              <Badge variant="emerald" className="uppercase">
-                {role}
-              </Badge>
+          <div className="flex items-center gap-3.5">
+            <Avatar
+              src={session.profile?.avatar_url}
+              name={displayName}
+              size="lg"
+            />
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="font-display text-2xl font-bold text-ink">
+                  Hello, {displayName}
+                </h1>
+                <Badge variant="emerald" className="uppercase">
+                  {role}
+                </Badge>
+              </div>
+              <p className="mt-1 text-sm text-ink-muted">
+                Manage your Nigerian digital product listings, launches, and
+                saved tools.
+              </p>
             </div>
-            <p className="mt-1 text-sm text-ink-muted">
-              Manage your Nigerian digital product listings, launches, and
-              saved tools.
-            </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <Link
               href="/dashboard/products/new"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-citron px-4 py-2.5 text-xs font-semibold text-ink hover:bg-citron-hover transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
             >
               <Plus className="h-4 w-4" />
               Submit Product (Free)

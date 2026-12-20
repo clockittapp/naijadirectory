@@ -97,7 +97,7 @@ export function ProductSubmissionTabs({
       {activeState.warning && (
         <div
           role="status"
-          className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800"
+          className="rounded-2xl border border-border-subtle bg-surface-muted px-4 py-3 text-xs text-ink"
         >
           {activeState.warning}
         </div>
@@ -325,7 +325,7 @@ export function ProductSubmissionTabs({
 
             <Button
               type="submit"
-              variant="citron"
+              variant="primary"
               size="lg"
               className="w-full"
               disabled={founderPending}

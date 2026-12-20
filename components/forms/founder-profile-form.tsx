@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { Camera, Trash2 } from "lucide-react";
 import type { Profile } from "@/types/domain";
 import {
   updateFounderProfileAction,
   type ProfileActionState,
 } from "@/app/dashboard/profile/actions";
+import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/card";
 
@@ -15,6 +17,7 @@ interface FounderProfileFormProps {
 }
 
 const initialState: ProfileActionState = {};
+const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
 export function FounderProfileForm({ profile }: FounderProfileFormProps) {
   const [state, formAction, isPending] = React.useActionState(
@@ -22,8 +25,159 @@ export function FounderProfileForm({ profile }: FounderProfileFormProps) {
     initialState
   );
 
+  const [avatarUrl, setAvatarUrl] = React.useState<string | null>(
+    profile?.avatar_url ?? null
+  );
+  const [uploadingAvatar, setUploadingAvatar] = React.useState(false);
+  const [avatarError, setAvatarError] = React.useState<string | null>(null);
+  const [avatarSuccess, setAvatarSuccess] = React.useState<string | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const displayName = profile?.display_name ?? "Builder";
+
+  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setAvatarError(null);
+    setAvatarSuccess(null);
+
+    if (!file.type.startsWith("image/")) {
+      setAvatarError("Please select a JPG, PNG, WebP, or GIF image.");
+      return;
+    }
+
+    if (file.size > MAX_AVATAR_BYTES) {
+      setAvatarError("Profile picture must be 2 MB or smaller.");
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+    const previousUrl = avatarUrl;
+    setAvatarUrl(previewUrl);
+    setUploadingAvatar(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/api/profile/avatar", {
+        method: "POST",
+        body: formData,
+      });
+
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        avatarUrl?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.ok || !payload.avatarUrl) {
+        setAvatarUrl(previousUrl);
+        setAvatarError(payload.error ?? "Could not upload profile picture.");
+        return;
+      }
+
+      setAvatarUrl(payload.avatarUrl);
+      setAvatarSuccess("Profile picture updated.");
+    } catch {
+      setAvatarUrl(previousUrl);
+      setAvatarError("Network error while uploading profile picture.");
+    } finally {
+      setUploadingAvatar(false);
+      URL.revokeObjectURL(previewUrl);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  }
+
+  async function handleRemoveAvatar() {
+    setAvatarError(null);
+    setAvatarSuccess(null);
+    setUploadingAvatar(true);
+
+    try {
+      const response = await fetch("/api/profile/avatar", {
+        method: "DELETE",
+      });
+      const payload = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !payload.ok) {
+        setAvatarError(payload.error ?? "Could not remove profile picture.");
+        return;
+      }
+      setAvatarUrl(null);
+      setAvatarSuccess("Profile picture removed.");
+    } catch {
+      setAvatarError("Network error while removing profile picture.");
+    } finally {
+      setUploadingAvatar(false);
+    }
+  }
+
   return (
     <Card className="p-6">
+      {/* Profile Picture Upload */}
+      <div className="mb-6 pb-6 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center gap-4">
+        <Avatar src={avatarUrl} name={displayName} size="lg" />
+
+        <div className="flex-1">
+          <h2 className="font-display text-sm font-semibold text-ink">
+            Profile picture
+          </h2>
+          <p className="text-xs text-ink-muted mt-0.5">
+            JPG, PNG, WebP, or GIF. Max 2 MB.
+          </p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              onChange={handleFileChange}
+              aria-label="Upload profile picture"
+              className="hidden"
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={uploadingAvatar}
+              onClick={() => fileInputRef.current?.click()}
+              className="rounded-full gap-1.5"
+            >
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+              {uploadingAvatar ? "Uploading..." : "Upload picture"}
+            </Button>
+
+            {avatarUrl && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={uploadingAvatar}
+                onClick={handleRemoveAvatar}
+                className="rounded-full gap-1.5 text-ink-muted hover:text-red-700"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Remove
+              </Button>
+            )}
+          </div>
+
+          {avatarError && (
+            <p role="alert" className="mt-2 text-xs text-red-700">
+              {avatarError}
+            </p>
+          )}
+          {avatarSuccess && (
+            <p role="status" className="mt-2 text-xs text-emerald-800">
+              {avatarSuccess}
+            </p>
+          )}
+        </div>
+      </div>
+
       {state.error && (
         <div
           role="alert"
@@ -153,6 +307,7 @@ export function FounderProfileForm({ profile }: FounderProfileFormProps) {
           variant="primary"
           size="lg"
           disabled={isPending}
+          className="rounded-full"
         >
           {isPending ? "Saving..." : "Save Profile"}
         </Button>

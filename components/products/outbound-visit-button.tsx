@@ -42,7 +42,7 @@ export function OutboundVisitButton({
       rel="noopener noreferrer"
       onClick={handleTrackOutbound}
       aria-label={`Visit ${productName} website`}
-      className="inline-flex items-center justify-center gap-2 rounded-xl bg-citron px-5 py-3 text-sm font-semibold text-ink hover:bg-citron-hover transition-colors shadow-xs"
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-deep transition-colors shadow-xs"
     >
       Visit Website
       <ArrowUpRight className="h-4 w-4" />

@@ -96,7 +96,7 @@ export function LaunchSubmissionForm({ products }: LaunchSubmissionFormProps) {
 
         <Button
           type="submit"
-          variant="citron"
+          variant="primary"
           size="lg"
           className="w-full"
           disabled={isPending}

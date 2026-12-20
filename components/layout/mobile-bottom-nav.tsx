@@ -19,7 +19,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed bottom-0 inset-x-0 z-50 border-t border-border-subtle bg-surface/95 backdrop-blur-md md:hidden"
+      className="fixed bottom-0 inset-x-0 z-50 border-t border-border-subtle bg-surface/95 backdrop-blur-md shadow-[0_-8px_30px_rgba(13,17,14,0.06)] md:hidden"
     >
       <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2">
         {items.map((item) => {
@@ -31,14 +31,11 @@ export function MobileBottomNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center justify-center -mt-4"
+                className="flex flex-col items-center justify-center -mt-6"
                 aria-label={item.label}
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-deep text-citron shadow-md border-4 border-canvas">
+                <span className="flex h-13 w-13 items-center justify-center rounded-full bg-obsidian text-white shadow-[0_8px_20px_rgba(13,17,14,0.28)] ring-4 ring-surface-muted transition-transform active:scale-95">
                   <Icon className="h-5 w-5" />
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-deep mt-0.5">
-                  {item.label}
                 </span>
               </Link>
             );
@@ -49,12 +46,19 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium transition-colors",
-                isActive ? "text-emerald-deep font-semibold" : "text-ink-muted"
+                "flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-2xl text-[11px] font-medium transition-colors",
+                isActive ? "text-ink font-semibold" : "text-ink-muted"
               )}
             >
-              <Icon className={cn("h-5 w-5", isActive && "text-emerald-deep")} />
-              <span>{item.label}</span>
+              <Icon
+                className={cn(
+                  "h-5 w-5 transition-colors",
+                  isActive ? "text-emerald-deep" : "text-ink-muted"
+                )}
+              />
+              {isActive && (
+                <span className="h-1 w-1 rounded-full bg-emerald-deep" />
+              )}
             </Link>
           );
         })}
@@ -62,4 +66,3 @@ export function MobileBottomNav() {
     </nav>
   );
 }
-

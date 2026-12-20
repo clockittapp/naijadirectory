@@ -20,7 +20,7 @@ export default function SignInPage() {
     <div className="min-h-screen bg-canvas flex flex-col justify-center px-4 py-12">
       <div className="mx-auto w-full max-w-md">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-8">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-deep text-citron font-display font-bold text-base">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian text-white font-display font-bold text-base">
             N
           </span>
           <span className="font-display text-lg font-bold text-ink">

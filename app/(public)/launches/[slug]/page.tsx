@@ -66,7 +66,7 @@ export default async function LaunchDetailPage({
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="citron" className="gap-1">
+                <Badge variant="dark" className="gap-1">
                   <Rocket className="h-3 w-3" />
                   Launch
                 </Badge>
@@ -90,7 +90,7 @@ export default async function LaunchDetailPage({
                   href={launch.product.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-citron px-4 py-2.5 text-xs font-semibold text-ink hover:bg-citron-hover"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
                 >
                   Visit {launch.product.name}
                   <ArrowUpRight className="h-3.5 w-3.5" />

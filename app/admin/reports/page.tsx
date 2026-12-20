@@ -56,7 +56,7 @@ export default async function AdminReportsPage() {
                     <Badge variant="default" className="capitalize">
                       {report.reason.replace(/_/g, " ")}
                     </Badge>
-                    <Badge variant="citron" className="capitalize">
+                    <Badge variant="dark" className="capitalize">
                       {report.status}
                     </Badge>
                   </div>

@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border-subtle bg-surface shadow-[0_1px_2px_rgba(11,59,36,0.04)]",
+        "rounded-3xl border border-border-subtle bg-surface shadow-[0_4px_20px_rgba(13,17,14,0.04)]",
         className
       )}
       {...props}
@@ -23,11 +23,10 @@ export function Input({
   return (
     <input
       className={cn(
-        "flex h-10 w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-deep focus-visible:border-emerald-deep disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 w-full rounded-2xl border border-border-subtle bg-surface px-4 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-deep focus-visible:border-emerald-deep disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
     />
   );
 }
-

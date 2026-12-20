@@ -177,7 +177,7 @@ export default async function ManageProductPage({
                 className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
-            <Button type="submit" variant="citron">
+            <Button type="submit" variant="primary">
               Publish Update
             </Button>
           </form>

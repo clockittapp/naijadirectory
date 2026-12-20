@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Bell } from "lucide-react";
+import { ArrowLeft, Bell, Clock, MessageSquare } from "lucide-react";
 import { requireAuthenticatedSession } from "@/modules/authentication/service";
 import { getUserNotifications } from "@/modules/notifications/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -8,14 +8,24 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { markNotificationReadAction } from "./actions";
 
+function formatShortDate(isoDate: string): string {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-NG", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export default async function DashboardNotificationsPage() {
   const session = await requireAuthenticatedSession();
   const notifications = await getUserNotifications(session.userId);
+  const unreadCount = notifications.filter((n) => !n.read_at).length;
 
   return (
     <div className="min-h-screen bg-canvas">
-      <SiteHeader session={session} />
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <SiteHeader session={session} unreadCount={unreadCount} />
+      <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
         <Link
           href="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-4"
@@ -25,12 +35,9 @@ export default async function DashboardNotificationsPage() {
         </Link>
 
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <Bell className="h-5 w-5 text-emerald-deep" />
-            <h1 className="font-display text-2xl font-bold text-ink">
-              Notifications
-            </h1>
-          </div>
+          <h1 className="font-display text-2xl font-bold text-ink">
+            Recent notifications
+          </h1>
           <Link
             href="/dashboard/settings"
             className="text-xs font-semibold text-emerald-deep hover:underline"
@@ -50,31 +57,51 @@ export default async function DashboardNotificationsPage() {
             </p>
           </Card>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-border-subtle/70">
             {notifications.map((item) => (
-              <Card
+              <div
                 key={item.id}
-                className="p-4 flex items-start justify-between gap-4"
+                className="py-5 flex items-start justify-between gap-4"
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="font-display text-sm font-bold text-ink">
-                      {item.title}
-                    </h2>
-                    {!item.read_at && <Badge variant="citron">New</Badge>}
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-muted border border-border-subtle text-emerald-deep">
+                    <Bell className="h-4 w-4" aria-hidden="true" />
+                  </span>
+
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="font-display text-sm font-bold text-ink">
+                        {item.title}
+                      </h2>
+                      {!item.read_at && <Badge variant="emerald">New</Badge>}
+                    </div>
+                    <p className="mt-1 text-xs text-ink-muted leading-relaxed">
+                      {item.body}
+                    </p>
+
+                    <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                      {item.target_url && (
+                        <Link
+                          href={item.target_url}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3.5 py-1 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
+                        >
+                          <MessageSquare
+                            className="h-3 w-3 text-ink-muted"
+                            aria-hidden="true"
+                          />
+                          View launch
+                        </Link>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {formatShortDate(item.created_at)}
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-1 text-xs text-ink-muted">{item.body}</p>
-                  {item.target_url && (
-                    <Link
-                      href={item.target_url}
-                      className="mt-2 inline-block text-xs font-semibold text-emerald-deep hover:underline"
-                    >
-                      Open →
-                    </Link>
-                  )}
                 </div>
+
                 {!item.read_at && (
-                  <form action={markNotificationReadAction}>
+                  <form action={markNotificationReadAction} className="shrink-0">
                     <input
                       type="hidden"
                       name="notificationId"
@@ -82,13 +109,13 @@ export default async function DashboardNotificationsPage() {
                     />
                     <button
                       type="submit"
-                      className="rounded-lg border border-border-subtle bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-muted hover:text-ink cursor-pointer"
+                      className="rounded-full border border-border-subtle bg-surface px-3 py-1 text-[11px] font-medium text-ink-muted hover:text-ink cursor-pointer"
                     >
                       Mark read
                     </button>
                   </form>
                 )}
-              </Card>
+              </div>
             ))}
           </div>
         )}

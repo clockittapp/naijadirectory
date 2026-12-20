@@ -116,7 +116,7 @@ export default async function ProductDetailPage({
                     {product.name}
                   </h1>
                   {product.verification_status === "verified" && (
-                    <Badge variant="sky" className="gap-1">
+                    <Badge variant="emerald" className="gap-1">
                       <BadgeCheck className="h-3.5 w-3.5" />
                       Verified Nigerian Product
                     </Badge>
@@ -218,7 +218,7 @@ export default async function ProductDetailPage({
                 </h2>
                 {showAggregateRating ? (
                   <div className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                    <Star className="h-4 w-4 fill-emerald-deep text-emerald-deep" />
                     <span>{product.rating_average?.toFixed(1)}</span>
                     <span className="text-xs font-normal text-ink-muted">
                       ({product.rating_count} reviews)
