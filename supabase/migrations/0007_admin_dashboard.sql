@@ -44,6 +44,7 @@ alter table public.launches
   add column if not exists admin_notes text;
 
 -- 7. Update SQL security helper functions to include super_admin
+-- Cast role::text so this migration can run in a single transaction alongside ALTER TYPE ... ADD VALUE
 create or replace function public.is_super_admin()
 returns boolean
 language sql
@@ -51,7 +52,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select coalesce((select role = 'super_admin' from public.profiles where id = auth.uid()), false);
+  select coalesce((select role::text = 'super_admin' from public.profiles where id = auth.uid()), false);
 $$;
 
 create or replace function public.is_admin()
@@ -61,7 +62,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select coalesce((select role in ('admin', 'super_admin') from public.profiles where id = auth.uid()), false);
+  select coalesce((select role::text in ('admin', 'super_admin') from public.profiles where id = auth.uid()), false);
 $$;
 
 create or replace function public.is_moderator_or_admin()
@@ -71,7 +72,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select coalesce((select role in ('moderator', 'admin', 'super_admin') from public.profiles where id = auth.uid()), false);
+  select coalesce((select role::text in ('moderator', 'admin', 'super_admin') from public.profiles where id = auth.uid()), false);
 $$;
 
 -- 8. Featured placements & spotlights
