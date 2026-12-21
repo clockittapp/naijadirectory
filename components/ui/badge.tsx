@@ -13,7 +13,7 @@ export function Badge({
   const variants: Record<NonNullable<BadgeProps["variant"]>, string> = {
     default: "bg-surface-muted text-ink-muted border border-border-subtle",
     emerald: "bg-emerald-soft text-emerald-deep border border-emerald-border",
-    dark: "bg-obsidian text-white border border-obsidian",
+    dark: "bg-surface-muted text-ink border border-border-subtle",
     outline: "bg-surface text-ink border border-border-subtle",
   };
 

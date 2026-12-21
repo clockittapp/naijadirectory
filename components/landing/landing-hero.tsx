@@ -6,7 +6,7 @@ import {
   ChevronUp,
   MessageSquare,
   ShieldCheck,
-  Sparkles,
+  Tag,
   TrendingUp,
 } from "lucide-react";
 import type { DirectoryOverview } from "@/modules/products/types";
@@ -34,61 +34,48 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
         className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-80 max-w-4xl rounded-full bg-[radial-gradient(circle,rgba(0,177,64,0.14)_0%,rgba(15,81,50,0.05)_48%,transparent_72%)] blur-2xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24">
+      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {/* Status Pill */}
         <div className="flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-border bg-emerald-soft/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-deep shadow-xs">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00B140] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00B140]" />
-            </span>
-            <span>Live Ecosystem • Nigerian Digital Products</span>
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-border bg-emerald-soft px-3 py-1 text-[11px] sm:text-xs font-semibold text-emerald-deep">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-deep" aria-hidden="true" />
+            <span className="truncate">Live Ecosystem · Nigerian Digital Products</span>
           </div>
         </div>
 
-        {/* High-Contrast Editorial Headline */}
-        <div className="mx-auto mt-6 max-w-3xl text-center">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
+        {/* Editorial Headline */}
+        <div className="mx-auto mt-4 max-w-3xl text-center">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
             Discover, Launch &amp;{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-emerald-deep">
-                Back Nigerian Tech.
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-1.5 h-3 bg-[#00B140]/15 -rotate-1 rounded-sm"
-              />
-            </span>
+            <span className="text-emerald-deep">Back Nigerian Tech.</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base text-ink-muted sm:text-lg leading-relaxed">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-muted sm:text-base leading-relaxed">
             The dedicated directory and launchpad for Nigerian-built SaaS,
             fintech APIs, AI tools, and mobile apps. Sign in or register to
             submit your product, upvote launches, and enter the workspace.
           </p>
 
           {/* Primary Auth-to-App CTAs */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/auth/sign-up"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-obsidian pl-6 pr-2 py-2.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(13,17,14,0.18)] hover:bg-emerald-deep transition-all"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-forest transition-colors"
             >
               <span>Create Free Account</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00B140] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             <Link
               href="/auth/sign-in"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-6 py-3 text-sm font-semibold text-ink shadow-xs hover:border-emerald-deep/40 hover:bg-surface-muted transition-all"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-emerald-deep/40 hover:bg-surface-muted transition-colors"
             >
               <span>Sign In to App</span>
               <ArrowRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
             </Link>
           </div>
 
-          <p className="mt-4 text-xs text-ink-muted">
+          <p className="mt-3 text-xs text-ink-muted">
             Standard listings are 100% free ·{" "}
             <Link
               href="/explore"
@@ -99,11 +86,11 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
           </p>
         </div>
 
-        {/* 3D Fanned Showcase + Spatial Callout Pins (Synthesizing Images 1, 2, 3, 4, 5) */}
-        <div className="relative mx-auto mt-14 max-w-5xl">
-          {/* Spatial Callout Pin — Top Left (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2.5 absolute -left-4 top-8 z-20 rounded-2xl border border-border-subtle bg-surface/95 backdrop-blur-md px-3.5 py-2.5 shadow-[0_10px_28px_rgba(13,17,14,0.08)]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-soft text-emerald-deep">
+        {/* Showcase */}
+        <div className="relative mx-auto mt-8 max-w-5xl">
+          {/* Callout Pin — Top Left (Desktop) */}
+          <div className="hidden lg:flex items-center gap-2.5 absolute -left-3 top-6 z-20 rounded-2xl border border-border-subtle bg-surface px-3 py-2 shadow-xs">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-soft text-emerald-deep">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
@@ -114,18 +101,10 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                 Vetted founder &amp; builder badges
               </p>
             </div>
-            <span
-              aria-hidden="true"
-              className="ml-1 h-2 w-2 rounded-full bg-[#00B140] ring-4 ring-[#00B140]/20"
-            />
           </div>
 
-          {/* Spatial Callout Pin — Bottom Right (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2.5 absolute -right-4 bottom-8 z-20 rounded-2xl border border-border-subtle bg-surface/95 backdrop-blur-md px-3.5 py-2.5 shadow-[0_10px_28px_rgba(13,17,14,0.08)]">
-            <span
-              aria-hidden="true"
-              className="mr-1 h-2 w-2 rounded-full bg-[#00B140] ring-4 ring-[#00B140]/20"
-            />
+          {/* Callout Pin — Bottom Right (Desktop) */}
+          <div className="hidden lg:flex items-center gap-2.5 absolute -right-3 bottom-6 z-20 rounded-2xl border border-border-subtle bg-surface px-3 py-2 shadow-xs">
             <div>
               <p className="text-[11px] font-bold text-ink">
                 Zero-Fee Discovery
@@ -134,92 +113,92 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                 Free to submit &amp; launch today
               </p>
             </div>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-obsidian text-white">
-              <Sparkles className="h-4 w-4 text-[#00B140]" aria-hidden="true" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-soft text-emerald-deep">
+              <Tag className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
-            {/* Left Tilted Satellite Card — Live Launch Thread */}
-            <div className="hidden md:block md:col-span-3 md:-rotate-3 transition-transform duration-300 hover:rotate-0">
-              <div className="rounded-3xl border border-border-subtle bg-surface p-5 shadow-[0_14px_34px_rgba(13,17,14,0.07)]">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-emerald-soft px-2.5 py-1 text-[10px] font-semibold text-emerald-deep">
+          <div className="grid grid-cols-1 items-stretch md:items-center gap-4 sm:grid-cols-2 md:grid-cols-12">
+            {/* Left Satellite Card — Live Launch Thread */}
+            <div className="order-2 sm:col-span-1 md:order-1 md:col-span-3">
+              <div className="h-full rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-emerald-soft px-2.5 py-0.5 text-[10px] font-semibold text-emerald-deep">
                     Launch Thread
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-obsidian px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                    <ChevronUp className="h-3 w-3 text-[#00B140]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
+                    <ChevronUp className="h-3 w-3 text-emerald-deep" aria-hidden="true" />
                     {topLaunch?.vote_count ?? 42}
                   </span>
                 </div>
-                <p className="mt-3 font-display text-sm font-bold text-ink line-clamp-2">
+                <p className="mt-2.5 font-display text-sm font-bold text-ink line-clamp-2">
                   {topLaunch?.title ??
                     "Introducing seamless Naira & USD API settlements"}
                 </p>
-                <p className="mt-1.5 text-xs text-ink-muted line-clamp-2">
+                <p className="mt-1 text-xs text-ink-muted line-clamp-2">
                   {topLaunch?.product.name ?? "Paystack"} ·{" "}
                   {topLaunch?.product.category_name ?? "Fintech & Payments"}
                 </p>
-                <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-ink-muted">
+                <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-ink-muted">
                   <MessageSquare className="h-3.5 w-3.5 text-emerald-deep" aria-hidden="true" />
                   <span>Join founder Q&amp;A</span>
                 </div>
               </div>
             </div>
 
-            {/* Centerpiece Dark-Wave App Window */}
-            <div className="md:col-span-6 relative z-10">
-              <div className="dark-wave-surface rounded-[28px] border border-white/10 p-5 sm:p-6 text-white shadow-[0_24px_60px_rgba(13,17,14,0.22)]">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+            {/* Centerpiece App Window */}
+            <div className="order-1 sm:col-span-2 md:order-2 md:col-span-6 relative z-10">
+              <div className="rounded-2xl border border-border-subtle bg-surface p-3.5 sm:p-5 text-ink shadow-sm">
+                <div className="flex items-center justify-between border-b border-border-subtle pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#00B140]" />
-                    <span className="text-xs font-semibold text-white/90">
+                    <span className="h-2 w-2 rounded-full bg-emerald-deep" />
+                    <span className="text-xs font-semibold text-ink">
                       NaijaDirectory App
                     </span>
                   </div>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] font-medium text-white/75">
+                  <span className="rounded-full border border-emerald-border bg-emerald-soft px-2.5 py-0.5 text-[10px] font-medium text-emerald-deep">
                     Live Feed
                   </span>
                 </div>
 
-                <div className="mt-4 space-y-2.5">
+                <div className="mt-3 space-y-2">
                   {spotlightProducts.map((product, index) => (
                     <Link
                       key={product.id}
                       href={`/products/${product.slug}`}
-                      className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 hover:bg-white/[0.08] hover:border-[#00B140]/50 transition-all"
+                      className="group flex items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-border-subtle bg-canvas p-2.5 hover:bg-surface-muted hover:border-emerald-deep/30 transition-colors"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-deep text-sm font-bold text-white border border-white/10">
+                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-soft text-sm font-bold text-emerald-deep border border-emerald-border">
                           {product.name.slice(0, 1).toUpperCase()}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <p className="truncate font-display text-sm font-bold text-white group-hover:text-[#00B140] transition-colors">
+                            <p className="truncate font-display text-sm font-bold text-ink group-hover:text-emerald-deep transition-colors">
                               {product.name}
                             </p>
                             {product.verification_status === "verified" && (
                               <CheckCircle2
-                                className="h-3.5 w-3.5 shrink-0 text-[#00B140]"
+                                className="h-3.5 w-3.5 shrink-0 text-emerald-deep"
                                 aria-label="Verified"
                               />
                             )}
                           </div>
-                          <p className="truncate text-xs text-white/65">
+                          <p className="truncate text-xs text-ink-muted">
                             {product.tagline}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 flex-col items-end gap-1">
-                        <span className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-obsidian px-2.5 py-1 font-mono text-xs font-bold text-white">
+                      <div className="flex shrink-0 flex-col items-end gap-0.5">
+                        <span className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2 py-0.5 font-mono text-xs font-semibold text-ink">
                           <ChevronUp
-                            className="h-3.5 w-3.5 text-[#00B140]"
+                            className="h-3.5 w-3.5 text-emerald-deep"
                             aria-hidden="true"
                           />
                           {product.vote_count}
                         </span>
-                        <span className="text-[10px] text-white/50">
+                        <span className="text-[10px] text-ink-muted">
                           #{index + 1} Today
                         </span>
                       </div>
@@ -227,11 +206,11 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between pt-2 text-[11px] text-white/70">
+                <div className="mt-3 flex flex-col gap-1.5 pt-1.5 text-[11px] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
                   <span>Sign in to upvote &amp; submit products</span>
                   <Link
                     href="/auth/sign-up"
-                    className="inline-flex items-center gap-1 font-semibold text-[#00B140] hover:underline"
+                    className="inline-flex w-fit items-center gap-1 font-semibold text-emerald-deep hover:underline"
                   >
                     Enter workspace
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -240,14 +219,14 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
               </div>
             </div>
 
-            {/* Right Tilted Satellite Card — Founder Analytics */}
-            <div className="hidden md:block md:col-span-3 md:rotate-3 transition-transform duration-300 hover:rotate-0">
-              <div className="rounded-3xl border border-border-subtle bg-surface p-5 shadow-[0_14px_34px_rgba(13,17,14,0.07)]">
+            {/* Right Satellite Card — Founder Analytics */}
+            <div className="order-3 sm:col-span-1 md:order-3 md:col-span-3">
+              <div className="h-full rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-ink-muted">
                     Founder Insights
                   </span>
-                  <TrendingUp className="h-4 w-4 text-[#00B140]" aria-hidden="true" />
+                  <TrendingUp className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
                 </div>
                 <p className="mt-2 font-display text-2xl font-extrabold text-ink">
                   +148%
@@ -266,6 +245,37 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                   <span className="w-full rounded-t-md bg-emerald-deep h-10" />
                   <span className="w-full rounded-t-md bg-[#00B140] h-12" />
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile & Tablet Trust Callouts */}
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:hidden">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-border-subtle bg-surface px-3.5 py-2.5 shadow-xs">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-soft text-emerald-deep">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-ink">
+                  Verified Nigerian Roots
+                </p>
+                <p className="text-[11px] text-ink-muted">
+                  Vetted founder &amp; builder badges
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 rounded-2xl border border-border-subtle bg-surface px-3.5 py-2.5 shadow-xs">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-soft text-emerald-deep">
+                <Tag className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-ink">
+                  Zero-Fee Discovery
+                </p>
+                <p className="text-[11px] text-ink-muted">
+                  Free to submit &amp; launch today
+                </p>
               </div>
             </div>
           </div>

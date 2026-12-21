@@ -25,7 +25,7 @@ export const DEV_PREVIEW_CATEGORIES: Category[] = [
     name: "AI & Automation",
     slug: "ai-automation",
     description: "AI-powered assistants, workflows, and vertical intelligence.",
-    icon: "Sparkles",
+    icon: "Cpu",
     is_active: true,
     sort_order: 3,
   },

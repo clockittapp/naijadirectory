@@ -93,10 +93,10 @@ export function UpvoteButton({
           aria-pressed={voted}
           aria-label={`${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`}
           className={cn(
-            "inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-xs font-semibold backdrop-blur-xs transition-colors cursor-pointer disabled:opacity-60",
+            "inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60",
             voted
-              ? "border-emerald-forest bg-emerald-deep text-white"
-              : "border-white/15 bg-white/10 text-white hover:bg-white/20"
+              ? "border-emerald-deep bg-emerald-deep text-white"
+              : "border-emerald-border bg-surface text-ink hover:border-emerald-deep"
           )}
         >
           <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function UpvoteButton({
         {errorMsg && (
           <span
             role="alert"
-            className="mt-1 rounded-lg bg-obsidian px-2 py-0.5 text-[10px] text-white shadow-sm"
+            className="mt-1 rounded-lg bg-surface-muted border border-border-subtle px-2 py-0.5 text-[10px] text-ink shadow-sm"
           >
             {errorMsg}
           </span>

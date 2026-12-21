@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Info, Rocket, Sparkles, Users } from "lucide-react";
+import { CheckCircle2, Globe, Info, Rocket, Users } from "lucide-react";
 import type { Category } from "@/types/domain";
 import type { FetchedProductMetadata } from "@/lib/metadata/fetch-product-metadata";
 import {
@@ -177,7 +177,7 @@ export function ProductSubmissionTabs({
       {/* URL Auto-Fill Bar */}
       <Card className="p-4 sm:p-5 bg-surface">
         <div className="flex items-center gap-2 mb-1">
-          <Sparkles className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
+          <Globe className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
           <h2 className="font-display text-sm font-bold text-ink">
             Quick Auto-Fill from Website URL
           </h2>
@@ -203,7 +203,6 @@ export function ProductSubmissionTabs({
             onClick={handleAutoFill}
             className="shrink-0 gap-1.5 rounded-xl"
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {fetchingMeta ? "Fetching..." : "Fetch Details"}
           </Button>
         </div>

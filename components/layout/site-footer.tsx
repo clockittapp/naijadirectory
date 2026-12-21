@@ -7,25 +7,25 @@ export function SiteFooter() {
   const categories = DEV_PREVIEW_CATEGORIES;
 
   return (
-    <footer className="bg-obsidian text-white mt-16">
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-        {/* Top Product Categories (Product Hunt dark footer style) */}
-        <section aria-label="Top Product Categories" className="mb-10">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/60 mb-3">
+    <footer className="border-t border-border-subtle bg-surface text-ink mt-10">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        {/* Top Product Categories */}
+        <section aria-label="Top Product Categories" className="mb-6">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
             Top Product Categories
           </h2>
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-border-subtle">
             {categories.map((cat) => (
-              <details key={cat.id} className="group py-3">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-white/90 hover:text-white transition-colors">
+              <details key={cat.id} className="group py-2.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink hover:text-emerald-deep transition-colors">
                   <span>{cat.name}</span>
-                  <ChevronDown className="h-4 w-4 text-white/50 transition-transform group-open:rotate-180" />
+                  <ChevronDown className="h-4 w-4 text-ink-muted transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="mt-2 flex flex-col gap-2 pl-1 text-xs text-white/70">
+                <div className="mt-2 flex flex-col gap-1.5 pl-1 text-xs text-ink-muted">
                   {cat.description && <p>{cat.description}</p>}
                   <Link
                     href={`/categories/${cat.slug}`}
-                    className="inline-flex items-center gap-1 font-semibold text-white hover:text-emerald-soft hover:underline w-fit"
+                    className="inline-flex items-center gap-1 font-semibold text-emerald-deep hover:underline w-fit"
                   >
                     Browse {cat.name} →
                   </Link>
@@ -35,10 +35,10 @@ export function SiteFooter() {
           </div>
         </section>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-border-subtle pt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <BrandLogo tone="dark" size="sm" />
-            <p className="mt-2 max-w-md text-xs text-white/65 leading-relaxed">
+            <BrandLogo tone="light" size="sm" />
+            <p className="mt-2 max-w-md text-xs text-ink-muted leading-relaxed">
               A free, community-supported discovery and launch platform for
               Nigerian-built SaaS products, mobile apps, APIs, and digital tools.
             </p>
@@ -46,36 +46,36 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-white/70"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-ink-muted"
           >
-            <Link href="/about" className="hover:text-white transition-colors">
+            <Link href="/about" className="hover:text-ink transition-colors">
               About
             </Link>
             <Link
               href="/guidelines"
-              className="hover:text-white transition-colors"
+              className="hover:text-ink transition-colors"
             >
               Eligibility &amp; Guidelines
             </Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link href="/privacy" className="hover:text-ink transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/cookies" className="hover:text-white transition-colors">
+            <Link href="/cookies" className="hover:text-ink transition-colors">
               Cookie Policy
             </Link>
             <Link
               href="/privacy#delete-data"
-              className="hover:text-white transition-colors"
+              className="hover:text-ink transition-colors"
             >
               Data Deletion
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-ink transition-colors">
               Terms
             </Link>
           </nav>
         </div>
 
-        <div className="mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-white/50">
+        <div className="mt-6 border-t border-border-subtle pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-ink-muted">
           <p>
             Standard listings are currently free to submit; optional paid
             featured placements may be introduced later with clear pricing.

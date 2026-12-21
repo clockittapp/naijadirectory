@@ -10,9 +10,7 @@ import {
   MessageSquare,
   Rocket,
   ShieldCheck,
-  Sparkles,
   UserCheck,
-  Zap,
 } from "lucide-react";
 import type { DirectoryOverview } from "@/modules/products/types";
 
@@ -26,28 +24,24 @@ const PROCESS_STEPS = [
     title: "Register",
     description:
       "Create your free account with Google or email in seconds to unlock the builder workspace.",
-    tilt: "lg:-rotate-2",
   },
   {
     step: "02",
     title: "Submit",
     description:
       "Add your SaaS, API, or mobile app with clear Nigerian founder or builder verification.",
-    tilt: "lg:rotate-1 lg:translate-y-3",
   },
   {
     step: "03",
     title: "Launch",
     description:
       "Go live on the daily launchpad, collect community upvotes, and host founder Q&A threads.",
-    tilt: "lg:-rotate-1",
   },
   {
     step: "04",
     title: "Grow",
     description:
       "Track privacy-first outbound clicks, gather peer feedback, and get discovered across Africa.",
-    tilt: "lg:rotate-2 lg:translate-y-3",
   },
 ] as const;
 
@@ -101,9 +95,9 @@ export function LandingSections({ overview }: LandingSectionsProps) {
       <section
         id="categories"
         aria-label="Product categories"
-        className="border-b border-border-subtle bg-surface py-5"
+        className="border-b border-border-subtle bg-surface py-3"
       >
-        <div className="mx-auto flex max-w-6xl items-center gap-3 overflow-x-auto px-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center gap-2.5 sm:gap-3 overflow-x-auto px-4 sm:px-6">
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
             Verticals
           </span>
@@ -112,7 +106,7 @@ export function LandingSections({ overview }: LandingSectionsProps) {
             <Link
               key={cat.id}
               href={`/categories/${cat.slug}`}
-              className="shrink-0 rounded-full border border-border-subtle bg-canvas px-4 py-1.5 text-xs font-medium text-ink-muted hover:border-emerald-deep/40 hover:bg-emerald-soft/60 hover:text-emerald-deep transition-colors"
+              className="shrink-0 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 sm:py-1 text-xs font-medium text-ink-muted hover:border-emerald-deep/40 hover:bg-emerald-soft/60 hover:text-emerald-deep transition-colors"
             >
               {cat.name}
             </Link>
@@ -120,38 +114,30 @@ export function LandingSections({ overview }: LandingSectionsProps) {
         </div>
       </section>
 
-      {/* Asymmetric Bento Grid — Mission & Ecosystem Proof (Images 2 & 5) */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      {/* Bento Grid — Mission & Ecosystem Proof */}
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
             <Layers className="h-3.5 w-3.5 text-emerald-deep" aria-hidden="true" />
             Why NaijaDirectory
           </span>
 
-          <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl leading-tight">
-            Built for builders{" "}
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-soft text-emerald-deep align-middle border border-emerald-border">
-              <Zap className="h-4 w-4" aria-hidden="true" />
-            </span>{" "}
-            shipping faster &amp;{" "}
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-obsidian text-[#00B140] align-middle">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            </span>{" "}
-            discovered globally
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl leading-tight">
+            Built for builders shipping faster &amp; discovered globally
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* Tall Dark-Wave Mission Card */}
-          <div className="dark-wave-surface lg:col-span-5 rounded-[28px] p-7 sm:p-8 text-white flex flex-col justify-between shadow-[0_18px_45px_rgba(13,17,14,0.16)]">
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* Mission Card */}
+          <div className="lg:col-span-5 rounded-2xl border border-emerald-border bg-emerald-soft p-5 sm:p-6 text-ink flex flex-col justify-between">
             <div>
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90">
+              <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-3 py-0.5 text-[11px] font-semibold text-emerald-deep">
                 Our Mission
               </span>
-              <h3 className="mt-5 font-display text-2xl font-bold leading-snug text-white">
+              <h3 className="mt-4 font-display text-xl font-bold leading-snug text-ink">
                 A dedicated home for Nigerian software—without the global noise.
               </h3>
-              <p className="mt-3 text-sm text-white/75 leading-relaxed">
+              <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
                 Great products built in Lagos, Abuja, Port Harcourt, and the
                 diaspora often get buried in generic feeds. NaijaDirectory gives
                 builders a verified, community-powered stage to launch, get
@@ -159,19 +145,17 @@ export function LandingSections({ overview }: LandingSectionsProps) {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-3">
+            <div className="mt-6 pt-4 border-t border-emerald-border flex flex-wrap items-center justify-between gap-3">
               <Link
                 href="/auth/sign-up"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-white pl-5 pr-2 py-2 text-xs font-bold text-obsidian hover:bg-emerald-soft transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
               >
                 <span>Join as a Founder</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/about"
-                className="text-xs font-medium text-white/70 hover:text-white transition-colors"
+                className="text-xs font-medium text-emerald-deep hover:underline"
               >
                 Read more →
               </Link>
@@ -179,16 +163,16 @@ export function LandingSections({ overview }: LandingSectionsProps) {
           </div>
 
           {/* 2x2 Bento Stat & Proof Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-border-subtle bg-surface p-6 shadow-xs flex flex-col justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <div className="lg:col-span-7 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:gap-4">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col justify-between">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Zero Barrier
               </span>
-              <div className="mt-6">
-                <p className="font-display text-4xl font-extrabold text-ink">
+              <div className="mt-3 sm:mt-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-ink">
                   100%
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-ink">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-ink">
                   Free Standard Listings
                 </p>
                 <p className="mt-1 text-xs text-ink-muted leading-relaxed">
@@ -198,15 +182,15 @@ export function LandingSections({ overview }: LandingSectionsProps) {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-emerald-border bg-emerald-soft p-6 flex flex-col justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-deep">
+            <div className="rounded-2xl border border-emerald-border bg-emerald-soft/60 p-4 sm:p-5 flex flex-col justify-between">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-deep">
                 Coverage
               </span>
-              <div className="mt-6">
-                <p className="font-display text-4xl font-extrabold text-emerald-deep">
+              <div className="mt-3 sm:mt-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-emerald-deep">
                   {overview.categories.length}+
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-ink">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-ink">
                   Core Tech Verticals
                 </p>
                 <p className="mt-1 text-xs text-ink-muted leading-relaxed">
@@ -216,15 +200,15 @@ export function LandingSections({ overview }: LandingSectionsProps) {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-border-subtle bg-surface p-6 shadow-xs flex flex-col justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col justify-between">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Authenticity
               </span>
-              <div className="mt-6">
-                <p className="font-display text-4xl font-extrabold text-ink">
+              <div className="mt-3 sm:mt-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-ink">
                   Verified
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-ink">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-ink">
                   Nigerian Connection Badges
                 </p>
                 <p className="mt-1 text-xs text-ink-muted leading-relaxed">
@@ -234,15 +218,15 @@ export function LandingSections({ overview }: LandingSectionsProps) {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-border-subtle bg-surface p-6 shadow-xs flex flex-col justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col justify-between">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Community Signal
               </span>
-              <div className="mt-6">
-                <p className="font-display text-4xl font-extrabold text-[#00B140]">
+              <div className="mt-3 sm:mt-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-emerald-deep">
                   Daily
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-ink">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-ink">
                   Launches &amp; Upvotes
                 </p>
                 <p className="mt-1 text-xs text-ink-muted leading-relaxed">
@@ -255,18 +239,18 @@ export function LandingSections({ overview }: LandingSectionsProps) {
         </div>
       </section>
 
-      {/* How It Works — 4 Staggered Process Cards (Inspired by Image 6) */}
+      {/* How It Works — 4 Process Cards */}
       <section
         id="how-it-works"
-        className="border-y border-border-subtle bg-surface py-16 sm:py-24 overflow-hidden"
+        className="border-y border-border-subtle bg-surface py-8 sm:py-12"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="inline-flex items-center rounded-full border border-border-subtle bg-canvas px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                 How it works
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 From signup to launch in four steps
               </h2>
             </div>
@@ -279,94 +263,70 @@ export function LandingSections({ overview }: LandingSectionsProps) {
             </Link>
           </div>
 
-          <div className="relative mt-12">
-            {/* Curved dashed connector line on desktop */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1100 120"
-              fill="none"
-              className="pointer-events-none absolute inset-x-0 top-12 hidden w-full lg:block"
-            >
-              <path
-                d="M 80 60 Q 260 5, 420 65 T 760 55 T 1020 65"
-                stroke="#C4E2D0"
-                strokeWidth="2"
-                strokeDasharray="6 6"
-              />
-            </svg>
-
-            <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className={`rounded-3xl border border-border-subtle bg-canvas p-6 shadow-[0_12px_30px_rgba(13,17,14,0.05)] transition-transform duration-300 hover:rotate-0 hover:translate-y-0 ${item.tilt}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-emerald-deep">
-                      {item.step}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 rounded-full bg-obsidian ring-4 ring-emerald-soft"
-                    />
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-ink-muted leading-relaxed">
-                    {item.description}
-                  </p>
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-border-subtle bg-canvas p-4 sm:p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-emerald-deep">
+                    {item.step}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-emerald-deep"
+                  />
                 </div>
-              ))}
-            </div>
+                <h3 className="mt-3 font-display text-base font-bold text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs text-ink-muted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Dark Obsidian Capabilities Grid (Inspired by Image 6 & 3) */}
-      <section id="capabilities" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="relative overflow-hidden rounded-[32px] bg-obsidian dark-grid-bg p-6 sm:p-10 lg:p-12 text-white shadow-[0_24px_60px_rgba(13,17,14,0.22)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,177,64,0.22)_0%,transparent_70%)] blur-2xl"
-          />
-
-          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      {/* Capabilities Grid */}
+      <section id="capabilities" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#00B140]">
+              <span className="inline-flex items-center rounded-full border border-emerald-border bg-emerald-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                 Inside the Application
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 Everything you need once you sign in
               </h2>
             </div>
 
             <Link
               href="/auth/sign-in"
-              className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-white pl-5 pr-2 py-2 text-xs font-bold text-obsidian hover:bg-emerald-soft transition-colors"
+              className="group inline-flex w-full sm:w-fit items-center justify-center gap-2 rounded-full bg-emerald-deep px-4 py-2.5 sm:py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
             >
               <span>Sign in to Workspace</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="relative mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
             {CAPABILITIES.map((cap) => {
               const Icon = cap.icon;
               return (
                 <div
                   key={cap.title}
-                  className="rounded-2xl border border-white/10 bg-obsidian-soft/90 p-6 hover:border-[#00B140]/50 transition-colors"
+                  className="rounded-xl border border-border-subtle bg-canvas p-4 hover:border-emerald-deep/30 transition-colors"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-deep/40 border border-[#00B140]/30 text-[#00B140]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-soft border border-emerald-border text-emerald-deep">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-white">
+                  <h3 className="mt-3 font-display text-sm font-bold text-ink">
                     {cap.title}
                   </h3>
-                  <p className="mt-2 text-xs text-white/65 leading-relaxed">
+                  <p className="mt-1.5 text-xs text-ink-muted leading-relaxed">
                     {cap.description}
                   </p>
                 </div>
@@ -378,10 +338,10 @@ export function LandingSections({ overview }: LandingSectionsProps) {
 
       {/* Live Products Preview Strip */}
       {previewProducts.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
+        <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-5">
             <div>
-              <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold text-ink">
                 Trending in the Directory
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
@@ -397,15 +357,15 @@ export function LandingSections({ overview }: LandingSectionsProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {previewProducts.map((product) => (
               <Link
                 key={product.id}
                 href={`/products/${product.slug}`}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs hover:border-emerald-deep/40 transition-all"
+                className="group flex items-center justify-between gap-3 sm:gap-4 rounded-2xl border border-border-subtle bg-surface p-3.5 sm:p-4 hover:border-emerald-deep/35 transition-colors"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-obsidian text-sm font-bold text-white group-hover:bg-emerald-deep transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-soft text-sm font-bold text-emerald-deep border border-emerald-border">
                     {product.name.slice(0, 1).toUpperCase()}
                   </span>
                   <div className="min-w-0">
@@ -415,7 +375,7 @@ export function LandingSections({ overview }: LandingSectionsProps) {
                       </p>
                       {product.verification_status === "verified" && (
                         <CheckCircle2
-                          className="h-3.5 w-3.5 shrink-0 text-[#00B140]"
+                          className="h-3.5 w-3.5 shrink-0 text-emerald-deep"
                           aria-label="Verified"
                         />
                       )}
@@ -426,7 +386,7 @@ export function LandingSections({ overview }: LandingSectionsProps) {
                   </div>
                 </div>
 
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border-subtle bg-canvas px-3 py-1.5 font-mono text-xs font-bold text-ink">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border-subtle bg-canvas px-3 py-1 font-mono text-xs font-semibold text-ink">
                   <ChevronUp
                     className="h-3.5 w-3.5 text-emerald-deep"
                     aria-hidden="true"
@@ -441,30 +401,28 @@ export function LandingSections({ overview }: LandingSectionsProps) {
 
       {/* Final Conversion Banner */}
       <section className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
-        <div className="dark-wave-surface rounded-[32px] px-6 py-12 text-center text-white sm:px-12 sm:py-16 shadow-[0_20px_50px_rgba(13,17,14,0.18)]">
-          <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <div className="rounded-2xl border border-emerald-border bg-emerald-soft px-4 py-7 text-center sm:px-8 sm:py-10">
+          <h2 className="mx-auto max-w-2xl font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             Ready to put your Nigerian product on the map?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-white/75 sm:text-base">
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-ink-muted sm:text-base">
             Create your free account or sign in to submit your listing, launch
             with the community, and access your founder dashboard.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/auth/sign-up"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#00B140] pl-6 pr-2 py-2.5 text-sm font-bold text-white hover:bg-emerald-forest transition-colors"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-emerald-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-forest transition-colors"
             >
               <span>Create Free Account</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-obsidian text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/auth/sign-in"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-muted transition-colors"
             >
               <span>Sign In</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
             </Link>
           </div>
         </div>

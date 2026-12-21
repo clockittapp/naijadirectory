@@ -36,23 +36,23 @@ export function ProductCard({
 
   if (variant === "featured") {
     return (
-      <div className="dark-wave-surface group relative flex flex-col justify-between rounded-[28px] p-6 text-white shadow-[0_14px_34px_rgba(13,17,14,0.16)] transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.99]">
+      <div className="group relative flex flex-col justify-between rounded-2xl border border-emerald-border bg-emerald-soft/70 p-5 text-ink transition-colors hover:border-emerald-deep/40">
         <Link
           href={`/products/${product.slug}`}
           aria-label={`View ${product.name}`}
-          className="absolute inset-0 z-0 rounded-[28px]"
+          className="absolute inset-0 z-0 rounded-2xl"
         />
         <div className="relative z-10 flex items-start justify-between gap-3 pointer-events-none">
           {product.logo_url ? (
             <img
               src={product.logo_url}
               alt={product.name}
-              className="h-12 w-12 shrink-0 rounded-full border border-white/15 object-cover bg-white"
+              className="h-11 w-11 shrink-0 rounded-full border border-border-subtle object-cover bg-surface"
             />
           ) : (
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-obsidian shadow-xs"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-border bg-surface font-display text-sm font-bold text-emerald-deep"
             >
               {product.name.slice(0, 2).toUpperCase()}
             </div>
@@ -69,34 +69,34 @@ export function ProductCard({
           </div>
         </div>
 
-        <div className="relative z-10 mt-6 pointer-events-none">
+        <div className="relative z-10 mt-4 pointer-events-none">
           <div className="flex items-center gap-1.5">
             <Link
               href={`/products/${product.slug}`}
-              className="font-display text-lg font-bold text-white hover:text-emerald-soft transition-colors truncate"
+              className="font-display text-base font-bold text-ink hover:text-emerald-deep transition-colors truncate"
             >
               {product.name}
             </Link>
             {product.verification_status === "verified" && (
               <BadgeCheck
-                className="h-4 w-4 shrink-0 text-emerald-soft"
+                className="h-4 w-4 shrink-0 text-emerald-deep"
                 aria-label="Verified Nigerian Digital Product"
               />
             )}
           </div>
-          <p className="mt-1.5 text-sm text-white/70 line-clamp-2 leading-relaxed">
+          <p className="mt-1 text-sm text-ink-muted line-clamp-2 leading-relaxed">
             {product.tagline}
           </p>
         </div>
 
-        <div className="relative z-10 mt-6 flex items-center justify-between gap-3 pointer-events-none">
+        <div className="relative z-10 mt-4 flex items-center justify-between gap-3 pointer-events-none">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full bg-emerald-deep/80 border border-emerald-forest/60 px-2.5 py-0.5 text-[11px] font-medium text-white">
+            <span className="rounded-full bg-surface border border-emerald-border px-2.5 py-0.5 text-[11px] font-medium text-emerald-deep">
               {product.category_name}
             </span>
             <Link
               href={`/products/${product.slug}#feedback`}
-              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90 hover:bg-white/20 active:scale-95 transition-all"
+              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
             >
               <MessageSquare className="h-3 w-3" aria-hidden="true" />
               Feedback
@@ -106,7 +106,7 @@ export function ProductCard({
           <Link
             href={`/products/${product.slug}`}
             aria-label={`Open ${product.name}`}
-            className="pointer-events-auto relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-obsidian shadow-sm transition-transform group-hover:scale-105"
+            className="pointer-events-auto relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-ink hover:border-emerald-deep hover:text-emerald-deep transition-colors"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

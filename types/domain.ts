@@ -1,4 +1,25 @@
-export type UserRole = "member" | "founder" | "moderator" | "admin";
+export type UserRole = "member" | "founder" | "moderator" | "admin" | "super_admin";
+
+export type AccountStatus = "active" | "suspended";
+
+export type ReviewModerationStatus = "active" | "pending" | "rejected" | "hidden" | "removed";
+
+export type AdminPermission =
+  | "view_overview"
+  | "manage_submissions"
+  | "publish_products"
+  | "manage_products"
+  | "moderate_reviews"
+  | "manage_users"
+  | "manage_categories"
+  | "manage_featured"
+  | "manage_launches"
+  | "view_analytics"
+  | "manage_notifications"
+  | "manage_content"
+  | "manage_settings"
+  | "view_logs"
+  | "manage_admins";
 
 export type PricingModel = "free" | "freemium" | "paid" | "open_source" | "contact";
 
@@ -47,6 +68,11 @@ export interface Profile {
   website_url: string | null;
   social_links: Record<string, string>;
   role: UserRole;
+  account_status?: AccountStatus;
+  suspended_reason?: string | null;
+  suspended_at?: string | null;
+  is_verified?: boolean;
+  last_active_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -57,6 +83,7 @@ export interface Category {
   slug: string;
   description: string | null;
   icon: string | null;
+  parent_id?: string | null;
   is_active: boolean;
   sort_order: number;
 }

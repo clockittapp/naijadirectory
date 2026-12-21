@@ -77,16 +77,16 @@ export default async function HomePage() {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 sm:px-6 sm:pt-7"
+        className="mx-auto w-full max-w-4xl flex-1 px-4 pt-4 sm:px-6 sm:pt-5"
       >
-        {/* Dark Wave Hero Header with Inset Search Bar (inspired by reference UI) */}
-        <section className="dark-wave-surface rounded-[28px] p-5 sm:p-7 text-white shadow-[0_16px_40px_rgba(13,17,14,0.14)]">
+        {/* Hero Header with Inset Search Bar */}
+        <section className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 text-ink">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-white/70">
+              <p className="text-xs font-medium text-ink-muted">
                 {session ? `Hey ${displayName}!` : "Welcome to NaijaDirectory"}
               </p>
-              <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white max-w-md leading-tight">
+              <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink max-w-md leading-tight">
                 Let&apos;s find your best Nigerian product!
               </h1>
             </div>
@@ -94,7 +94,7 @@ export default async function HomePage() {
             <Link
               href={session ? "/dashboard/profile" : "/auth/sign-in"}
               aria-label={session ? "My profile" : "Sign in"}
-              className="shrink-0 rounded-full ring-2 ring-white/20 hover:ring-emerald-forest transition-all"
+              className="shrink-0 rounded-full ring-1 ring-border-subtle hover:ring-emerald-deep transition-all"
             >
               <Avatar
                 src={session?.profile?.avatar_url}
@@ -107,7 +107,7 @@ export default async function HomePage() {
           <form
             action="/explore"
             method="GET"
-            className="mt-6 flex items-center gap-2 rounded-2xl bg-white p-1.5 pl-4 shadow-sm"
+            className="mt-4 flex items-center gap-2 rounded-xl border border-border-subtle bg-canvas p-1.5 pl-3.5"
           >
             <Search
               className="h-4 w-4 shrink-0 text-ink-muted"
@@ -118,12 +118,12 @@ export default async function HomePage() {
               name="q"
               placeholder="Search SaaS, APIs, fintech, AI tools..."
               aria-label="Search Nigerian digital products"
-              className="h-10 w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+              className="h-9 w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
             <Link
               href="/explore"
               aria-label="Open directory filters"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-obsidian text-white hover:bg-emerald-deep transition-colors"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-deep text-white hover:bg-emerald-forest transition-colors"
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Link>
@@ -131,10 +131,10 @@ export default async function HomePage() {
         </section>
 
         {/* Category Pills */}
-        <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1">
           <Link
             href="/explore"
-            className="shrink-0 rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+            className="shrink-0 rounded-full bg-emerald-deep px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
           >
             All Products
           </Link>
@@ -149,9 +149,9 @@ export default async function HomePage() {
           ))}
         </div>
 
-        {/* Top Products Launching Today (Featured Dark Wave + Clean White Cards) */}
+        {/* Top Products Launching Today */}
         {overview.launching.length > 0 && (
-          <section className="mt-8">
+          <section className="mt-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-xl font-bold text-ink">
@@ -193,7 +193,7 @@ export default async function HomePage() {
         )}
 
         {/* Trending Nigerian Products */}
-        <section className="mt-9">
+        <section className="mt-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-xl font-bold text-ink">
               Trending Products
@@ -238,10 +238,10 @@ export default async function HomePage() {
         </section>
 
         {/* Inline Digest Banner */}
-        <section className="mt-9 rounded-3xl border border-border-subtle bg-surface p-5 sm:p-6 shadow-[0_4px_20px_rgba(13,17,14,0.04)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section className="mt-6 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep border border-emerald-border">
-              <Mail className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-soft text-emerald-deep border border-emerald-border">
+              <Mail className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <h2 className="font-display text-sm font-bold text-ink">
@@ -254,7 +254,7 @@ export default async function HomePage() {
           </div>
           <Link
             href={session ? "/dashboard/settings" : "/auth/sign-up"}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
           >
             Subscribe
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -263,7 +263,7 @@ export default async function HomePage() {
 
         {/* Newest Products */}
         {overview.newest.length > 0 && (
-          <section className="mt-9">
+          <section className="mt-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl font-bold text-ink">
                 Newest Products
@@ -289,9 +289,9 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* Active Launches & Community Threads (Timeline-inspired clean list) */}
+        {/* Active Launches & Community Threads */}
         {launches.length > 0 && (
-          <section className="mt-9">
+          <section className="mt-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl font-bold text-ink">
                 Recent Launch Threads
@@ -320,7 +320,7 @@ export default async function HomePage() {
                     }`}
                   />
                   <div className="flex items-center gap-2 text-xs text-ink-muted">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-obsidian text-[10px] font-bold text-white">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-soft border border-emerald-border text-[10px] font-bold text-emerald-deep">
                       {launch.product.name.slice(0, 1).toUpperCase()}
                     </span>
                     <span className="font-semibold text-ink">
@@ -360,7 +360,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/dashboard/products/new"
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-obsidian py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-deep py-2.5 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Submit your product

@@ -118,7 +118,7 @@ export function SiteHeader({ session, unreadCount = 0 }: SiteHeaderProps) {
               </Link>
               <Link
                 href="/auth/sign-up"
-                className="inline-flex items-center rounded-full bg-obsidian px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+                className="inline-flex items-center rounded-full bg-emerald-deep px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
               >
                 Join
               </Link>
