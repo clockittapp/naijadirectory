@@ -5,12 +5,14 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { DataDeletionForm } from "@/components/privacy/data-deletion-form";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
     "How NaijaDirectory collects, uses, minimizes, and deletes personal data.",
-};
+  path: "/privacy",
+});
 
 export default async function PrivacyPage() {
   const session = await getCurrentSession();

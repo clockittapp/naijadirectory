@@ -1,9 +1,6 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Category, ProductSummary } from "@/types/domain";
-import {
-  DEV_PREVIEW_CATEGORIES,
-  DEV_PREVIEW_PRODUCT_DETAILS,
-} from "./dev-preview";
+import { DEV_PREVIEW_CATEGORIES } from "./dev-preview";
 import type {
   DirectoryOverview,
   DirectorySortView,
@@ -125,7 +122,7 @@ export function filterAndSortProducts(
     page: safePage,
     pageSize,
     totalPages,
-    source: products[0]?.source ?? "dev_preview",
+    source: products[0]?.source ?? "supabase",
   };
 }
 
@@ -205,10 +202,10 @@ function mapSupabaseRowToDetail(row: SupabaseProductRow): ProductDetail {
   };
 }
 
-async function fetchPublishedCatalog(): Promise<ProductDetail[]> {
+export async function fetchPublishedCatalog(): Promise<ProductDetail[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return DEV_PREVIEW_PRODUCT_DETAILS;
+    return [];
   }
 
   const { data, error } = await supabase
@@ -229,7 +226,7 @@ async function fetchPublishedCatalog(): Promise<ProductDetail[]> {
     .limit(200);
 
   if (error || !data || data.length === 0) {
-    return DEV_PREVIEW_PRODUCT_DETAILS;
+    return [];
   }
 
   return (data as unknown as SupabaseProductRow[]).map(mapSupabaseRowToDetail);
@@ -241,7 +238,7 @@ export async function getDirectoryOverview(): Promise<DirectoryOverview> {
     fetchPublishedCatalog(),
   ]);
 
-  const source = catalog[0]?.source ?? "dev_preview";
+  const source = catalog[0]?.source ?? "supabase";
 
   return {
     categories,

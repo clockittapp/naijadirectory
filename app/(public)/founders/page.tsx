@@ -9,12 +9,18 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
+import {
+  buildItemListJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Nigerian Founders & Builders",
   description:
     "Discover the Nigerian founders, engineers, and product teams behind SaaS and digital tools.",
-};
+  path: "/founders",
+});
 
 export default async function FoundersPage() {
   const [session, founders] = await Promise.all([
@@ -24,8 +30,29 @@ export default async function FoundersPage() {
 
   const isPreview = founders[0]?.source === "dev_preview";
 
+  const structuredData =
+    founders.length > 0
+      ? buildItemListJsonLd({
+          name: "Nigerian Founders & Builders",
+          description:
+            "Public profiles of Nigerian founders, engineers, and makers on NaijaDirectory.",
+          path: "/founders",
+          items: founders.map((f) => ({
+            name: f.display_name,
+            path: `/founders/${f.username}`,
+            description: f.bio ?? undefined,
+          })),
+        })
+      : null;
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+        />
+      )}
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">

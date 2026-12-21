@@ -1,33 +1,68 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAuthenticatedSession } from "@/modules/authentication/service";
+import { getCurrentSession } from "@/modules/authentication/service";
 import { commentSchema } from "@/lib/validation/community";
 import { postLaunchComment, toggleLaunchVote } from "@/modules/launches/service";
 
-export async function voteLaunchAction(formData: FormData) {
-  const session = await requireAuthenticatedSession();
-  const launchId = String(formData.get("launchId") ?? "");
-  const slug = String(formData.get("slug") ?? "");
-  if (!launchId) return;
-
-  await toggleLaunchVote(session.userId, launchId);
-  revalidatePath(`/launches/${slug}`);
-  revalidatePath("/launches");
+export interface LaunchVoteActionResult {
+  ok: boolean;
+  voted?: boolean;
+  error?: string;
 }
 
-export async function postCommentAction(formData: FormData) {
-  const session = await requireAuthenticatedSession();
-  const slug = String(formData.get("slug") ?? "");
+export interface LaunchCommentActionResult {
+  ok: boolean;
+  error?: string;
+}
+
+export async function voteLaunchAction(
+  launchId: string,
+  slug: string
+): Promise<LaunchVoteActionResult> {
+  const session = await getCurrentSession();
+  if (!session) {
+    return { ok: false, error: "Please sign in to upvote this launch." };
+  }
+  if (!launchId) {
+    return { ok: false, error: "Invalid launch." };
+  }
+
+  const result = await toggleLaunchVote(session.userId, launchId);
+  if (result.ok) {
+    revalidatePath(`/launches/${slug}`);
+    revalidatePath("/launches");
+  }
+  return result;
+}
+
+export async function postCommentAction(
+  launchId: string,
+  slug: string,
+  body: string,
+  parentCommentId?: string
+): Promise<LaunchCommentActionResult> {
+  const session = await getCurrentSession();
+  if (!session) {
+    return { ok: false, error: "Please sign in to post a comment." };
+  }
 
   const parsed = commentSchema.safeParse({
-    launchId: formData.get("launchId"),
-    body: formData.get("body"),
-    parentCommentId: formData.get("parentCommentId") || undefined,
+    launchId,
+    body,
+    parentCommentId: parentCommentId || undefined,
   });
 
-  if (!parsed.success) return;
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Please enter a valid comment.",
+    };
+  }
 
-  await postLaunchComment(session.userId, parsed.data);
-  revalidatePath(`/launches/${slug}`);
+  const result = await postLaunchComment(session.userId, parsed.data);
+  if (result.ok) {
+    revalidatePath(`/launches/${slug}`);
+  }
+  return result;
 }

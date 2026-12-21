@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/card";
 import { signInAction, type AuthActionResult } from "../actions";
@@ -19,13 +20,8 @@ export default function SignInPage() {
   return (
     <div className="min-h-screen bg-canvas flex flex-col justify-center px-4 py-12">
       <div className="mx-auto w-full max-w-md">
-        <Link href="/" className="inline-flex items-center gap-2.5 mb-8">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian text-white font-display font-bold text-base">
-            N
-          </span>
-          <span className="font-display text-lg font-bold text-ink">
-            NaijaDirectory
-          </span>
+        <Link href="/" className="inline-flex items-center mb-8">
+          <BrandLogo tone="light" size="md" />
         </Link>
 
         <Card className="p-6 sm:p-8">

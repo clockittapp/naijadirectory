@@ -7,12 +7,18 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
+import {
+  buildItemListJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Product Categories",
   description:
     "Browse Nigerian-built SaaS and digital products organized by industry and software category.",
-};
+  path: "/categories",
+});
 
 export default async function CategoriesPage() {
   const [session, categories] = await Promise.all([
@@ -20,8 +26,24 @@ export default async function CategoriesPage() {
     getActiveCategories(),
   ]);
 
+  const structuredData = buildItemListJsonLd({
+    name: "Nigerian Digital Product Categories",
+    description:
+      "Software and digital product categories on NaijaDirectory.",
+    path: "/categories",
+    items: categories.map((cat) => ({
+      name: cat.name,
+      path: `/categories/${cat.slug}`,
+      description: cat.description ?? undefined,
+    })),
+  });
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">

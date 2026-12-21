@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { DEV_PREVIEW_CATEGORIES } from "@/modules/products/dev-preview";
 
 export function SiteFooter() {
@@ -36,17 +37,7 @@ export function SiteFooter() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-deep text-white font-display font-bold text-sm"
-              >
-                N
-              </span>
-              <span className="font-display font-bold text-white">
-                NaijaDirectory
-              </span>
-            </div>
+            <BrandLogo tone="dark" size="sm" />
             <p className="mt-2 max-w-md text-xs text-white/65 leading-relaxed">
               A free, community-supported discovery and launch platform for
               Nigerian-built SaaS products, mobile apps, APIs, and digital tools.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentSession } from "@/modules/authentication/service";
+import { getUserVotedProductIds } from "@/modules/community/service";
 import {
   getActiveCategories,
   searchDirectoryProducts,
@@ -14,12 +15,14 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ExploreFilterBar } from "@/components/products/explore-filter-bar";
 import { ProductCard } from "@/components/products/product-card";
 import { Badge } from "@/components/ui/badge";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Explore Nigerian Digital Products",
   description:
     "Search and filter Nigerian-built SaaS platforms, mobile apps, APIs, fintech, and AI tools.",
-};
+  path: "/explore",
+});
 
 interface ExplorePageProps {
   searchParams: Promise<{
@@ -50,6 +53,8 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
       pageSize: 12,
     }),
   ]);
+
+  const votedIds = await getUserVotedProductIds(session?.userId);
 
   const isPreview = results.source === "dev_preview";
 
@@ -113,6 +118,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
               <ProductCard
                 key={product.id}
                 product={product}
+                initialVoted={votedIds.has(product.id)}
               />
             ))}
           </div>

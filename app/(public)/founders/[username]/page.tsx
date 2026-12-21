@@ -18,6 +18,12 @@ import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/products/product-card";
+import {
+  buildBreadcrumbJsonLd,
+  buildFounderProfileJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 interface FounderProfilePageProps {
   params: Promise<{ username: string }>;
@@ -29,14 +35,19 @@ export async function generateMetadata({
   const { username } = await params;
   const founder = await getPublicFounderByUsername(username);
   if (!founder) {
-    return { title: "Founder Not Found" };
+    return {
+      title: "Founder Not Found",
+      robots: { index: false, follow: false },
+    };
   }
-  return {
+  return buildPageMetadata({
     title: `${founder.display_name} (@${founder.username})`,
     description:
       founder.bio ??
       `Products and launches by ${founder.display_name} on NaijaDirectory.`,
-  };
+    path: `/founders/${founder.username}`,
+    type: "profile",
+  });
 }
 
 export default async function FounderProfilePage({
@@ -56,8 +67,21 @@ export default async function FounderProfilePage({
   const totalVotes = founder.products.reduce((sum, p) => sum + p.vote_count, 0);
   const socialLinks = founder.social_links ?? {};
 
+  const structuredData = [
+    buildFounderProfileJsonLd(founder),
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Founders", path: "/founders" },
+      { name: founder.display_name, path: `/founders/${founder.username}` },
+    ]),
+  ];
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6">
@@ -126,7 +150,7 @@ export default async function FounderProfilePage({
 
           {isOwnProfile && (
             <Link
-              href="/dashboard/profile"
+              href="/profile"
               className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-5 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />

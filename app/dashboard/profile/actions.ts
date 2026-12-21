@@ -38,6 +38,7 @@ export async function updateFounderProfileAction(
     return { error: result.error };
   }
 
+  revalidatePath("/profile");
   revalidatePath("/dashboard/profile");
   revalidatePath("/dashboard");
   revalidatePath(`/founders/${parsed.data.username}`);

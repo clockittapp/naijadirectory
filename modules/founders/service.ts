@@ -5,7 +5,6 @@ import type {
   FounderProfileInput,
   ProductUpdateInput,
 } from "@/lib/validation/founders";
-import { DEV_PREVIEW_PRODUCT_DETAILS } from "@/modules/products/dev-preview";
 import type { ProductSummary } from "@/types/domain";
 
 export interface PublicFounderProfile {
@@ -30,45 +29,6 @@ export interface ProductAnalyticsSummary {
   votes: number;
   shares: number;
 }
-
-const DEV_PREVIEW_FOUNDERS: PublicFounderProfile[] = [
-  {
-    id: "founder-1",
-    username: "shola",
-    display_name: "Shola Akinlade",
-    avatar_url: null,
-    bio: "Co-founder & CEO at Paystack. Building payments infrastructure for Africa.",
-    location: "Lagos, Nigeria",
-    website_url: "https://paystack.com",
-    social_links: { x: "shola" },
-    products: DEV_PREVIEW_PRODUCT_DETAILS.filter((p) => p.slug === "paystack"),
-    source: "dev_preview",
-  },
-  {
-    id: "founder-2",
-    username: "lodgehere_team",
-    display_name: "LodgeHere Team",
-    avatar_url: null,
-    bio: "Making student accommodation discovery transparent across Nigerian campuses.",
-    location: "Nsukka & Lagos, Nigeria",
-    website_url: "https://example.com/lodgehere",
-    social_links: {},
-    products: DEV_PREVIEW_PRODUCT_DETAILS.filter((p) => p.slug === "lodgehere"),
-    source: "dev_preview",
-  },
-  {
-    id: "founder-3",
-    username: "kelvin_bumpa",
-    display_name: "Kelvin Umechukwu",
-    avatar_url: null,
-    bio: "Co-founder & CEO at Bumpa. Empowering Nigerian SMEs with mobile-first commerce tools.",
-    location: "Lagos, Nigeria",
-    website_url: "https://getbumpa.com",
-    social_links: {},
-    products: DEV_PREVIEW_PRODUCT_DETAILS.filter((p) => p.slug === "bumpa"),
-    source: "dev_preview",
-  },
-];
 
 /**
  * Strips any private fields before returning founder profiles to public routes.
@@ -98,7 +58,7 @@ export function toPublicFounderSummary(row: {
 export async function getPublicFounders(): Promise<PublicFounderProfile[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return DEV_PREVIEW_FOUNDERS;
+    return [];
   }
 
   const { data, error } = await supabase
@@ -111,7 +71,7 @@ export async function getPublicFounders(): Promise<PublicFounderProfile[]> {
     .limit(50);
 
   if (error || !data || data.length === 0) {
-    return DEV_PREVIEW_FOUNDERS;
+    return [];
   }
 
   return data.map((row) => ({
@@ -128,9 +88,7 @@ export async function getPublicFounderByUsername(
   const supabase = await createSupabaseServerClient();
 
   if (!supabase) {
-    return (
-      DEV_PREVIEW_FOUNDERS.find((f) => f.username === normalized) ?? null
-    );
+    return null;
   }
 
   const { data: profile, error } = await supabase
@@ -142,9 +100,7 @@ export async function getPublicFounderByUsername(
     .maybeSingle();
 
   if (error || !profile) {
-    return (
-      DEV_PREVIEW_FOUNDERS.find((f) => f.username === normalized) ?? null
-    );
+    return null;
   }
 
   const { data: ownerships } = await supabase

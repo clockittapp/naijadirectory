@@ -5,12 +5,14 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { CookiePreferencesControl } from "@/components/privacy/cookie-preferences-control";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Cookie Policy",
   description:
     "Transparent details on essential cookies and optional analytics storage used by NaijaDirectory.",
-};
+  path: "/cookies",
+});
 
 export default async function CookiesPage() {
   const session = await getCurrentSession();

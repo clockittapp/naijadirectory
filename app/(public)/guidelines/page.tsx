@@ -4,12 +4,14 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Eligibility & Community Guidelines",
   description:
     "Product eligibility rules, Nigerian connection criteria, and community standards for NaijaDirectory.",
-};
+  path: "/guidelines",
+});
 
 export default async function GuidelinesPage() {
   const session = await getCurrentSession();

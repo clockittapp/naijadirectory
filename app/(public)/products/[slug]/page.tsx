@@ -6,12 +6,21 @@ import {
   BadgeCheck,
   Flag,
   Globe,
+  MessageSquare,
   Rocket,
-  Star,
   UserCheck,
 } from "lucide-react";
-import { getAppUrl } from "@/lib/env";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildSoftwareApplicationJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { getCurrentSession } from "@/modules/authentication/service";
+import {
+  getProductReviews,
+  getUserVotedProductIds,
+} from "@/modules/community/service";
 import { getPublishedProductBySlug } from "@/modules/products/queries";
 import {
   AVAILABILITY_LABELS,
@@ -26,6 +35,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { OutboundVisitButton } from "@/components/products/outbound-visit-button";
 import { ProductCard } from "@/components/products/product-card";
+import { UpvoteButton } from "@/components/products/upvote-button";
+import { ProductFeedbackSection } from "@/components/products/product-feedback-section";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -38,24 +49,23 @@ export async function generateMetadata({
   const { product } = await getPublishedProductBySlug(slug);
 
   if (!product) {
-    return { title: "Product Not Found" };
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  const canonicalUrl = `${getAppUrl()}/products/${product.slug}`;
-
-  return {
+  return buildPageMetadata({
     title: `${product.name} — ${product.tagline}`,
     description: product.short_description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: `${product.name} | NaijaDirectory`,
-      description: product.tagline,
-      url: canonicalUrl,
-      type: "website",
-    },
-  };
+    path: `/products/${product.slug}`,
+    keywords: [
+      product.name,
+      product.category_name,
+      "Nigerian software",
+      ...product.tags.map((t) => t.name),
+    ],
+  });
 }
 
 export default async function ProductDetailPage({
@@ -71,19 +81,34 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const isPreview = product.source === "dev_preview";
-  const showAggregateRating =
-    product.rating_count >= 3 && product.rating_average !== null;
+  const [reviews, votedIds] = await Promise.all([
+    getProductReviews(product.id),
+    getUserVotedProductIds(session?.userId),
+  ]);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: product.name,
-    description: product.short_description,
-    applicationCategory: product.category_name,
-    operatingSystem: product.platforms.join(", "),
-    url: product.website_url,
-  };
+  const isPreview = product.source === "dev_preview";
+  const effectiveRatingCount =
+    reviews.length > 0 ? reviews.length : product.rating_count;
+  const effectiveRatingAverage =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : product.rating_average;
+  const showAggregateRating =
+    effectiveRatingCount >= 3 && effectiveRatingAverage !== null;
+
+  const jsonLd = [
+    buildSoftwareApplicationJsonLd(product, {
+      ratingAverage: effectiveRatingAverage,
+      ratingCount: effectiveRatingCount,
+      showAggregateRating,
+    }),
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Categories", path: "/categories" },
+      { name: product.category_name, path: `/categories/${product.category_slug}` },
+      { name: product.name, path: `/products/${product.slug}` },
+    ]),
+  ];
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
@@ -91,7 +116,7 @@ export default async function ProductDetailPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
@@ -151,11 +176,27 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="flex flex-col sm:items-end gap-2 shrink-0">
-              <OutboundVisitButton
-                productId={product.id}
-                websiteUrl={product.website_url}
-                productName={product.name}
-              />
+              <div className="flex flex-wrap items-center gap-2">
+                <UpvoteButton
+                  productId={product.id}
+                  productName={product.name}
+                  initialVotes={product.vote_count}
+                  initialVoted={votedIds.has(product.id)}
+                  variant="detail"
+                />
+                <a
+                  href="#feedback"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-3 text-sm font-semibold text-ink hover:border-emerald-deep hover:bg-emerald-soft transition-colors"
+                >
+                  <MessageSquare className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
+                  Feedback
+                </a>
+                <OutboundVisitButton
+                  productId={product.id}
+                  websiteUrl={product.website_url}
+                  productName={product.name}
+                />
+              </div>
               <span className="font-mono text-[11px] text-ink-muted flex items-center gap-1">
                 <Globe className="h-3 w-3" />
                 {new URL(product.website_url).hostname.replace(/^www\./, "")}
@@ -210,37 +251,22 @@ export default async function ProductDetailPage({
               </p>
             </Card>
 
-            {/* Reviews Section */}
-            <Card className="p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-base font-bold text-ink">
-                  Community Reviews
-                </h2>
-                {showAggregateRating ? (
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                    <Star className="h-4 w-4 fill-emerald-deep text-emerald-deep" />
-                    <span>{product.rating_average?.toFixed(1)}</span>
-                    <span className="text-xs font-normal text-ink-muted">
-                      ({product.rating_count} reviews)
-                    </span>
-                  </div>
-                ) : (
-                  <span className="text-xs text-ink-muted">
-                    Not enough reviews for aggregate rating yet
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 text-xs text-ink-muted">
-                Registered community members can submit ratings and reviews in
-                Phase 5.
-              </p>
-            </Card>
+            {/* Product Feedback & Reviews Section */}
+            <ProductFeedbackSection
+              productId={product.id}
+              productName={product.name}
+              reviews={reviews}
+              isAuthenticated={Boolean(session)}
+              ratingAverage={effectiveRatingAverage}
+              ratingCount={effectiveRatingCount}
+              showAggregateRating={showAggregateRating}
+            />
           </div>
 
           {/* Sidebar */}
           <div className="space-y-4">
             {product.active_launch && (
-              <Card className="p-5 border-emerald-deep/30 bg-[#F9FCF5]">
+              <Card className="p-5 border-emerald-border bg-emerald-soft/60">
                 <div className="flex items-center gap-2 text-emerald-deep font-display font-bold text-sm">
                   <Rocket className="h-4 w-4" />
                   Active Launch

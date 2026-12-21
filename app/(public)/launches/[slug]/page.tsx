@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
-  ChevronUp,
   MessageSquare,
   Rocket,
 } from "lucide-react";
@@ -15,8 +14,14 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { postCommentAction, voteLaunchAction } from "./actions";
+import { LaunchVoteButton } from "@/components/launches/launch-vote-button";
+import { LaunchCommentForm } from "@/components/launches/launch-comment-form";
+import {
+  buildBreadcrumbJsonLd,
+  buildLaunchArticleJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 interface LaunchDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -28,12 +33,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const { launch } = await getLaunchBySlug(slug);
   if (!launch) {
-    return { title: "Launch Not Found" };
+    return {
+      title: "Launch Not Found",
+      robots: { index: false, follow: false },
+    };
   }
-  return {
+  return buildPageMetadata({
     title: `${launch.title} — ${launch.product.name} Launch`,
     description: launch.description.slice(0, 155),
-  };
+    path: `/launches/${launch.slug}`,
+    type: "article",
+  });
 }
 
 export default async function LaunchDetailPage({
@@ -49,8 +59,21 @@ export default async function LaunchDetailPage({
     notFound();
   }
 
+  const structuredData = [
+    buildLaunchArticleJsonLd(launch, comments.length),
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Launches", path: "/launches" },
+      { name: launch.title, path: `/launches/${launch.slug}` },
+    ]),
+  ];
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 space-y-6">
@@ -104,22 +127,12 @@ export default async function LaunchDetailPage({
               </div>
             </div>
 
-            <form action={voteLaunchAction}>
-              <input type="hidden" name="launchId" value={launch.id} />
-              <input type="hidden" name="slug" value={launch.slug} />
-              <button
-                type="submit"
-                className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-canvas px-5 py-3 hover:border-emerald-deep cursor-pointer"
-              >
-                <ChevronUp className="h-5 w-5 text-emerald-deep" />
-                <span className="font-mono text-sm font-bold text-ink">
-                  {launch.vote_count}
-                </span>
-                <span className="text-[10px] text-ink-muted uppercase mt-0.5">
-                  Upvote
-                </span>
-              </button>
-            </form>
+            <LaunchVoteButton
+              launchId={launch.id}
+              slug={launch.slug}
+              initialCount={launch.vote_count}
+              isAuthenticated={Boolean(session)}
+            />
           </div>
         </Card>
 
@@ -131,20 +144,7 @@ export default async function LaunchDetailPage({
           </h2>
 
           {session ? (
-            <form action={postCommentAction} className="mt-4 space-y-3">
-              <input type="hidden" name="launchId" value={launch.id} />
-              <input type="hidden" name="slug" value={launch.slug} />
-              <textarea
-                name="body"
-                required
-                rows={3}
-                placeholder="Share constructive feedback, ask the founder a question, or congratulate the team..."
-                className="w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
-              />
-              <Button type="submit" variant="primary" size="sm">
-                Post Comment
-              </Button>
-            </form>
+            <LaunchCommentForm launchId={launch.id} slug={launch.slug} />
           ) : (
             <p className="mt-3 text-xs text-ink-muted">
               <Link

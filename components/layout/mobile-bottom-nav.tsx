@@ -13,7 +13,7 @@ export function MobileBottomNav() {
     { href: "/explore", label: "Explore", icon: Compass },
     { href: "/dashboard/products/new", label: "Submit", icon: Plus, accent: true },
     { href: "/launches", label: "Launches", icon: Rocket },
-    { href: "/dashboard", label: "Profile", icon: User },
+    { href: "/profile", label: "Profile", icon: User },
   ];
 
   return (

@@ -3,10 +3,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
-  ChevronUp,
+  MessageSquare,
   Rocket,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { UpvoteButton } from "@/components/products/upvote-button";
 import { cn } from "@/lib/utils";
 import type { ProductSummary } from "@/types/domain";
 
@@ -14,6 +15,7 @@ interface ProductCardProps {
   product: ProductSummary;
   rank?: number;
   variant?: "card" | "row" | "featured";
+  initialVoted?: boolean;
 }
 
 const PRICING_LABELS: Record<ProductSummary["pricing_model"], string> = {
@@ -28,13 +30,19 @@ export function ProductCard({
   product,
   rank,
   variant = "card",
+  initialVoted = false,
 }: ProductCardProps) {
   const votes = product.vote_count;
 
   if (variant === "featured") {
     return (
-      <div className="dark-wave-surface group relative flex flex-col justify-between rounded-[28px] p-6 text-white shadow-[0_14px_34px_rgba(13,17,14,0.16)] transition-transform hover:-translate-y-0.5">
-        <div className="flex items-start justify-between gap-3">
+      <div className="dark-wave-surface group relative flex flex-col justify-between rounded-[28px] p-6 text-white shadow-[0_14px_34px_rgba(13,17,14,0.16)] transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.99]">
+        <Link
+          href={`/products/${product.slug}`}
+          aria-label={`View ${product.name}`}
+          className="absolute inset-0 z-0 rounded-[28px]"
+        />
+        <div className="relative z-10 flex items-start justify-between gap-3 pointer-events-none">
           {product.logo_url ? (
             <img
               src={product.logo_url}
@@ -50,17 +58,18 @@ export function ProductCard({
             </div>
           )}
 
-          <Link
-            href={`/products/${product.slug}`}
-            aria-label={`${votes} upvotes for ${product.name}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-colors"
-          >
-            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-            {votes}
-          </Link>
+          <div className="pointer-events-auto relative z-10">
+            <UpvoteButton
+              productId={product.id}
+              productName={product.name}
+              initialVotes={votes}
+              initialVoted={initialVoted}
+              variant="featured"
+            />
+          </div>
         </div>
 
-        <div className="mt-6">
+        <div className="relative z-10 mt-6 pointer-events-none">
           <div className="flex items-center gap-1.5">
             <Link
               href={`/products/${product.slug}`}
@@ -80,20 +89,24 @@ export function ProductCard({
           </p>
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-3">
+        <div className="relative z-10 mt-6 flex items-center justify-between gap-3 pointer-events-none">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-emerald-deep/80 border border-emerald-forest/60 px-2.5 py-0.5 text-[11px] font-medium text-white">
               {product.category_name}
             </span>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/80">
-              {PRICING_LABELS[product.pricing_model]}
-            </span>
+            <Link
+              href={`/products/${product.slug}#feedback`}
+              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90 hover:bg-white/20 active:scale-95 transition-all"
+            >
+              <MessageSquare className="h-3 w-3" aria-hidden="true" />
+              Feedback
+            </Link>
           </div>
 
           <Link
             href={`/products/${product.slug}`}
             aria-label={`Open ${product.name}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-obsidian shadow-sm transition-transform group-hover:scale-105"
+            className="pointer-events-auto relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-obsidian shadow-sm transition-transform group-hover:scale-105"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -107,13 +120,21 @@ export function ProductCard({
   return (
     <div
       className={cn(
-        "group relative flex items-center justify-between gap-4 transition-all",
+        "group relative flex items-center justify-between gap-4 transition-all duration-150 active:scale-[0.99]",
         isRow
           ? "rounded-2xl border border-border-subtle bg-surface px-4 py-3.5 shadow-[0_2px_10px_rgba(13,17,14,0.03)] hover:border-emerald-deep/35 hover:shadow-[0_6px_20px_rgba(13,17,14,0.06)]"
           : "rounded-3xl border border-border-subtle bg-surface p-5 shadow-[0_4px_20px_rgba(13,17,14,0.04)] hover:border-emerald-deep/35 hover:shadow-[0_8px_28px_rgba(13,17,14,0.07)]"
       )}
     >
-      <div className="flex items-start gap-3.5 min-w-0">
+      <Link
+        href={`/products/${product.slug}`}
+        aria-label={`View ${product.name}`}
+        className={cn(
+          "absolute inset-0 z-0",
+          isRow ? "rounded-2xl" : "rounded-3xl"
+        )}
+      />
+      <div className="relative z-10 flex items-start gap-3.5 min-w-0 pointer-events-none">
         {product.logo_url ? (
           <img
             src={product.logo_url}
@@ -177,12 +198,19 @@ export function ProductCard({
                   {platform}
                 </span>
               ))}
+            <Link
+              href={`/products/${product.slug}#feedback`}
+              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted hover:border-emerald-deep/40 hover:text-emerald-deep active:scale-95 transition-all ml-0.5"
+            >
+              <MessageSquare className="h-3 w-3" aria-hidden="true" />
+              Feedback
+            </Link>
             <a
               href={product.website_url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${product.name} website (opens in a new tab)`}
-              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-ink-muted hover:text-emerald-deep ml-1"
+              className="pointer-events-auto relative z-10 inline-flex items-center gap-0.5 text-[11px] font-medium text-ink-muted hover:text-emerald-deep ml-1"
             >
               Visit <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
@@ -190,14 +218,15 @@ export function ProductCard({
         </div>
       </div>
 
-      <Link
-        href={`/products/${product.slug}`}
-        aria-label={`${votes} upvotes for ${product.name}`}
-        className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted/60 px-3 py-2 min-w-[54px] text-ink hover:border-emerald-deep hover:bg-emerald-soft transition-colors"
-      >
-        <ChevronUp className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
-        <span className="font-mono text-xs font-bold">{votes}</span>
-      </Link>
+      <div className="relative z-10 shrink-0">
+        <UpvoteButton
+          productId={product.id}
+          productName={product.name}
+          initialVotes={votes}
+          initialVoted={initialVoted}
+          variant="card"
+        />
+      </div>
     </div>
   );
 }

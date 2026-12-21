@@ -7,12 +7,14 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Curated Collections",
   description:
     "Explore curated public collections of Nigerian SaaS products and developer tools.",
-};
+  path: "/collections",
+});
 
 export default async function CollectionsPage() {
   const [session, collections] = await Promise.all([

@@ -3,6 +3,7 @@ import { Plus, Bell, ShieldCheck } from "lucide-react";
 import type { SessionContext } from "@/modules/authentication/service";
 import { canAccessAdmin } from "@/lib/permissions/roles";
 import { Avatar } from "@/components/ui/avatar";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { NavDrawer } from "./nav-drawer";
 
 interface SiteHeaderProps {
@@ -20,16 +21,13 @@ export function SiteHeader({ session, unreadCount = 0 }: SiteHeaderProps) {
         <div className="flex items-center gap-3 sm:gap-5">
           <NavDrawer session={session} unreadCount={unreadCount} />
 
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian text-white font-display font-bold text-base shadow-xs transition-transform group-hover:scale-105"
-            >
-              N
-            </span>
-            <span className="hidden sm:inline font-display text-base font-bold tracking-tight text-ink">
-              NaijaDirectory
-            </span>
+          <Link href="/" className="flex items-center group">
+            <BrandLogo
+              tone="light"
+              size="md"
+              textClassName="hidden sm:inline"
+              className="[&_svg]:transition-transform group-hover:[&_svg]:scale-105"
+            />
           </Link>
 
           <nav
@@ -98,7 +96,7 @@ export function SiteHeader({ session, unreadCount = 0 }: SiteHeaderProps) {
                 </Link>
               )}
               <Link
-                href="/dashboard/profile"
+                href="/profile"
                 aria-label="My profile"
                 title={displayName}
                 className="rounded-full hover:ring-2 hover:ring-emerald-deep/30 transition-all"

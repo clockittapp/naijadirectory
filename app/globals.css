@@ -38,6 +38,14 @@
     outline: 2px solid var(--color-emerald-deep);
     outline-offset: 2px;
   }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  summary {
+    touch-action: manipulation;
+  }
 }
 
 /* Signature dark wave-textured surface inspired by reference UI (black + deep green only) */
@@ -56,4 +64,18 @@
   background-image:
     radial-gradient(at 88% 18%, rgba(15, 81, 50, 0.45) 0px, transparent 50%),
     radial-gradient(at 15% 85%, rgba(21, 106, 66, 0.35) 0px, transparent 55%);
+}
+
+.landing-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(227, 232, 229, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(227, 232, 229, 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
 }

@@ -4,11 +4,13 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description: "Terms of service for NaijaDirectory users and founders.",
-};
+  path: "/terms",
+});
 
 export default async function TermsPage() {
   const session = await getCurrentSession();

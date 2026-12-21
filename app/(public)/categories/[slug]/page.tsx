@@ -11,6 +11,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ProductCard } from "@/components/products/product-card";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 interface CategoryDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -24,15 +30,19 @@ export async function generateMetadata({
   const category = categories.find((c) => c.slug === slug);
 
   if (!category) {
-    return { title: "Category Not Found" };
+    return {
+      title: "Category Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${category.name} — Nigerian Digital Products`,
     description:
       category.description ??
       `Discover Nigerian-built SaaS and digital products in ${category.name}.`,
-  };
+    path: `/categories/${category.slug}`,
+  });
 }
 
 export default async function CategoryDetailPage({
@@ -50,8 +60,30 @@ export default async function CategoryDetailPage({
     notFound();
   }
 
+  const structuredData = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Categories", path: "/categories" },
+      { name: category.name, path: `/categories/${category.slug}` },
+    ]),
+    buildItemListJsonLd({
+      name: `${category.name} — Nigerian Digital Products`,
+      description: category.description ?? undefined,
+      path: `/categories/${category.slug}`,
+      items: results.items.map((p) => ({
+        name: p.name,
+        path: `/products/${p.slug}`,
+        description: p.tagline,
+      })),
+    }),
+  ];
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">

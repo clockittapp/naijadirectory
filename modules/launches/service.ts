@@ -38,53 +38,10 @@ export interface LaunchComment {
   };
 }
 
-const DEV_PREVIEW_LAUNCHES: LaunchSummary[] = [
-  {
-    id: "launch-preview-1",
-    product_id: "preview-2",
-    slug: "lodgehere-campus-launch",
-    title: "LodgeHere 2.0 — Campus Housing Discovery",
-    description:
-      "We rebuilt LodgeHere from the ground up with verified hostel inspections, transparent utility breakdowns, and instant campus proximity filtering.",
-    launch_date: "2026-12-19",
-    status: "published",
-    vote_count: 64,
-    product: {
-      name: "LodgeHere",
-      slug: "lodgehere",
-      tagline:
-        "Verified student accommodation discovery and booking around Nigerian campuses.",
-      website_url: "https://example.com/lodgehere",
-      category_name: "PropTech & Housing",
-    },
-    source: "dev_preview",
-  },
-  {
-    id: "launch-preview-2",
-    product_id: "preview-4",
-    slug: "bumpa-pos-sync",
-    title: "Bumpa Inventory & Terminal Sync",
-    description:
-      "Real-time stock synchronization across Instagram, WhatsApp, storefront, and in-store terminal checkouts for Nigerian retail SMEs.",
-    launch_date: "2026-12-19",
-    status: "published",
-    vote_count: 51,
-    product: {
-      name: "Bumpa",
-      slug: "bumpa",
-      tagline:
-        "Commerce operating system for Nigerian SMEs to manage inventory, orders, and WhatsApp sales.",
-      website_url: "https://getbumpa.com",
-      category_name: "Commerce & Retail",
-    },
-    source: "dev_preview",
-  },
-];
-
 export async function getPublicLaunches(): Promise<LaunchSummary[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return DEV_PREVIEW_LAUNCHES;
+    return [];
   }
 
   const { data, error } = await supabase
@@ -104,7 +61,7 @@ export async function getPublicLaunches(): Promise<LaunchSummary[]> {
     .limit(50);
 
   if (error || !data || data.length === 0) {
-    return DEV_PREVIEW_LAUNCHES;
+    return [];
   }
 
   return (data as unknown as {

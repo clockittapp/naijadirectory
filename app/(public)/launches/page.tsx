@@ -8,12 +8,18 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  buildItemListJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Product Launches",
   description:
     "Discover new Nigerian SaaS products and startups launching on NaijaDirectory.",
-};
+  path: "/launches",
+});
 
 export default async function LaunchesPage() {
   const [session, launches] = await Promise.all([
@@ -23,8 +29,29 @@ export default async function LaunchesPage() {
 
   const isPreview = launches[0]?.source === "dev_preview";
 
+  const structuredData =
+    launches.length > 0
+      ? buildItemListJsonLd({
+          name: "Nigerian Product Launches",
+          description:
+            "Active and recent launches of Nigerian digital products on NaijaDirectory.",
+          path: "/launches",
+          items: launches.map((l) => ({
+            name: `${l.title} — ${l.product.name}`,
+            path: `/launches/${l.slug}`,
+            description: l.description.slice(0, 140),
+          })),
+        })
+      : null;
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+        />
+      )}
       <SiteHeader session={session} />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
@@ -55,13 +82,18 @@ export default async function LaunchesPage() {
           {launches.map((launch) => (
             <Card
               key={launch.id}
-              className="p-5 flex items-start justify-between gap-4 hover:border-emerald-deep/30 transition-colors"
+              className="group relative p-5 flex items-start justify-between gap-4 hover:border-emerald-deep/35 hover:shadow-[0_6px_20px_rgba(13,17,14,0.06)] active:scale-[0.99] transition-all duration-150"
             >
-              <div className="min-w-0 flex-1">
+              <Link
+                href={`/launches/${launch.slug}`}
+                aria-label={`View ${launch.title}`}
+                className="absolute inset-0 z-0 rounded-3xl"
+              />
+              <div className="relative z-10 min-w-0 flex-1 pointer-events-none">
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/launches/${launch.slug}`}
-                    className="font-display text-lg font-bold text-ink hover:text-emerald-deep transition-colors"
+                    className="font-display text-lg font-bold text-ink group-hover:text-emerald-deep transition-colors"
                   >
                     {launch.title}
                   </Link>
@@ -78,7 +110,7 @@ export default async function LaunchesPage() {
                 <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
                   <Link
                     href={`/products/${launch.product.slug}`}
-                    className="font-semibold text-emerald-deep hover:underline"
+                    className="pointer-events-auto relative z-10 font-semibold text-emerald-deep hover:underline"
                   >
                     {launch.product.name}
                   </Link>
@@ -89,7 +121,7 @@ export default async function LaunchesPage() {
                     href={launch.product.website_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 hover:text-ink"
+                    className="pointer-events-auto relative z-10 inline-flex items-center gap-0.5 hover:text-ink"
                   >
                     Visit site <ArrowUpRight className="h-3 w-3" />
                   </a>
@@ -98,7 +130,7 @@ export default async function LaunchesPage() {
 
               <Link
                 href={`/launches/${launch.slug}`}
-                className="flex shrink-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 min-w-[56px] hover:border-emerald-deep/40"
+                className="relative z-10 flex shrink-0 flex-col items-center justify-center rounded-xl border border-border-subtle bg-canvas px-3.5 py-2 min-w-[56px] hover:border-emerald-deep/40 hover:bg-emerald-soft active:scale-95 transition-all"
               >
                 <ChevronUp className="h-4 w-4 text-emerald-deep" />
                 <span className="font-mono text-xs font-semibold text-ink">

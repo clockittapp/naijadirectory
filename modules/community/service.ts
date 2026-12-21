@@ -18,31 +18,6 @@ export interface PublicCollectionSummary {
   source: "supabase" | "dev_preview";
 }
 
-const DEV_PREVIEW_COLLECTIONS: PublicCollectionSummary[] = [
-  {
-    id: "col-preview-1",
-    name: "Nigerian Fintech Infrastructure",
-    slug: "nigerian-fintech-infrastructure",
-    description:
-      "Core payment gateways, open-banking APIs, and treasury tools built in Nigeria.",
-    visibility: "public",
-    owner_username: "naijadirectory",
-    product_count: 2,
-    source: "dev_preview",
-  },
-  {
-    id: "col-preview-2",
-    name: "Tools for Nigerian SMEs",
-    slug: "tools-for-nigerian-smes",
-    description:
-      "Commerce, payroll, and daily operations software helping local businesses scale.",
-    visibility: "public",
-    owner_username: "naijadirectory",
-    product_count: 2,
-    source: "dev_preview",
-  },
-];
-
 export function canViewCollection(params: {
   visibility: "public" | "private";
   ownerProfileId: string;
@@ -50,6 +25,100 @@ export function canViewCollection(params: {
 }): boolean {
   if (params.visibility === "public") return true;
   return Boolean(params.viewerUserId && params.viewerUserId === params.ownerProfileId);
+}
+
+export async function getUserVotedProductIds(
+  userId: string | null | undefined
+): Promise<Set<string>> {
+  if (!userId) return new Set();
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return new Set();
+
+  const { data } = await supabase
+    .from("product_votes")
+    .select("product_id")
+    .eq("profile_id", userId);
+
+  return new Set(
+    (data ?? []).map((row) => String((row as { product_id: string }).product_id))
+  );
+}
+
+export interface ProductReviewItem {
+  id: string;
+  product_id: string;
+  profile_id: string;
+  rating: number;
+  title: string;
+  body: string;
+  usage_context: string | null;
+  founder_response: string | null;
+  founder_response_at: string | null;
+  created_at: string;
+  author_name: string;
+  author_username: string;
+  author_avatar_url: string | null;
+}
+
+export async function getProductReviews(
+  productId: string
+): Promise<ProductReviewItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from("reviews")
+    .select(
+      `
+      id, product_id, profile_id, rating, title, body, usage_context,
+      founder_response, founder_response_at, created_at,
+      author:profile_id (username, display_name, avatar_url)
+    `
+    )
+    .eq("product_id", productId)
+    .eq("status", "active")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (
+    data as unknown as {
+      id: string;
+      product_id: string;
+      profile_id: string;
+      rating: number;
+      title: string;
+      body: string;
+      usage_context: string | null;
+      founder_response: string | null;
+      founder_response_at: string | null;
+      created_at: string;
+      author: {
+        username: string;
+        display_name: string;
+        avatar_url: string | null;
+      } | null;
+    }[]
+  ).map((row) => ({
+    id: row.id,
+    product_id: row.product_id,
+    profile_id: row.profile_id,
+    rating: row.rating,
+    title: row.title,
+    body: row.body,
+    usage_context: row.usage_context,
+    founder_response: row.founder_response,
+    founder_response_at: row.founder_response_at,
+    created_at: row.created_at,
+    author_name: row.author?.display_name ?? "Community Member",
+    author_username: row.author?.username ?? "member",
+    author_avatar_url: row.author?.avatar_url ?? null,
+  }));
 }
 
 export async function toggleProductVote(
@@ -269,7 +338,7 @@ export async function createCollection(
 export async function getPublicCollections(): Promise<PublicCollectionSummary[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return DEV_PREVIEW_COLLECTIONS;
+    return [];
   }
 
   const { data, error } = await supabase
@@ -286,7 +355,7 @@ export async function getPublicCollections(): Promise<PublicCollectionSummary[]>
     .limit(50);
 
   if (error || !data || data.length === 0) {
-    return DEV_PREVIEW_COLLECTIONS;
+    return [];
   }
 
   return (data as unknown as {

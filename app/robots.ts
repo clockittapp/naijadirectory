@@ -1,17 +1,62 @@
 import type { MetadataRoute } from "next";
-import { getAppUrl } from "@/lib/env";
+import { buildCanonicalUrl } from "@/lib/seo";
+
+const PUBLIC_ALLOW_PATHS = [
+  "/",
+  "/explore",
+  "/categories",
+  "/products",
+  "/launches",
+  "/founders",
+  "/collections",
+  "/about",
+  "/guidelines",
+  "/privacy",
+  "/terms",
+  "/cookies",
+  "/llms.txt",
+  "/llms-full.txt",
+];
+
+const PRIVATE_DISALLOW_PATHS = [
+  "/dashboard",
+  "/admin",
+  "/api",
+  "/auth",
+  "/profile",
+];
+
+const AI_CRAWLER_USER_AGENTS = [
+  "Googlebot",
+  "Google-Extended",
+  "Bingbot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-Web",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Applebot-Extended",
+  "Meta-ExternalAgent",
+  "CCBot",
+];
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getAppUrl();
-
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/explore", "/categories", "/products", "/about", "/guidelines"],
-        disallow: ["/dashboard", "/admin", "/api", "/auth"],
+        allow: PUBLIC_ALLOW_PATHS,
+        disallow: PRIVATE_DISALLOW_PATHS,
       },
+      ...AI_CRAWLER_USER_AGENTS.map((userAgent) => ({
+        userAgent,
+        allow: PUBLIC_ALLOW_PATHS,
+        disallow: PRIVATE_DISALLOW_PATHS,
+      })),
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: buildCanonicalUrl("/sitemap.xml"),
+    host: buildCanonicalUrl("/").replace(/\/$/, ""),
   };
 }

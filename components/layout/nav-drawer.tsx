@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import type { SessionContext } from "@/modules/authentication/service";
 import { canAccessAdmin } from "@/lib/permissions/roles";
 
@@ -76,14 +77,9 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
               <Link
                 href="/"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2"
+                className="flex items-center"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-deep text-citron font-display font-bold text-sm">
-                  N
-                </span>
-                <span className="font-display text-base font-bold text-ink">
-                  NaijaDirectory
-                </span>
+                <BrandLogo tone="light" size="sm" />
               </Link>
             </div>
 
@@ -106,7 +102,7 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-deep px-1 text-[10px] font-bold text-citron">
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-deep px-1 text-[10px] font-bold text-white">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
@@ -114,7 +110,7 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
 
               {session ? (
                 <Link
-                  href="/dashboard/profile"
+                  href="/profile"
                   onClick={() => setOpen(false)}
                   aria-label="My profile"
                 >
@@ -277,7 +273,7 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
               </Link>
 
               <Link
-                href={session ? "/dashboard/profile" : "/auth/sign-in"}
+                href={session ? "/profile" : "/auth/sign-in"}
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
               >

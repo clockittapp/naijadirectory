@@ -19,6 +19,13 @@ import { ScrollToTopButton } from "@/components/layout/scroll-to-top-button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { ProductCard } from "@/components/products/product-card";
+import {
+  buildItemListJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
+import { LandingPage } from "@/components/landing/landing-page";
 
 export default async function HomePage() {
   const [session, overview, launches] = await Promise.all([
@@ -27,18 +34,45 @@ export default async function HomePage() {
     getPublicLaunches(),
   ]);
 
-  const unreadCount = session
-    ? (await getUserNotifications(session.userId)).filter((n) => !n.read_at)
-        .length
-    : 0;
+  if (!session) {
+    return <LandingPage overview={overview} launches={launches} />;
+  }
+
+  const unreadCount = (await getUserNotifications(session.userId)).filter(
+    (n) => !n.read_at
+  ).length;
 
   const isPreview = overview.source === "dev_preview";
   const displayName = session?.profile?.display_name ?? "Builder";
   const featuredLaunches = overview.launching.slice(0, 2);
   const moreLaunches = overview.launching.slice(2);
 
+  const structuredData = [
+    buildOrganizationJsonLd(),
+    buildWebSiteJsonLd(),
+    ...(overview.trending.length > 0
+      ? [
+          buildItemListJsonLd({
+            name: "Trending Nigerian Digital Products",
+            description:
+              "Top-trending Nigerian-built SaaS products, mobile apps, APIs, and digital tools on NaijaDirectory.",
+            path: "/",
+            items: overview.trending.map((p) => ({
+              name: p.name,
+              path: `/products/${p.slug}`,
+              description: p.tagline,
+            })),
+          }),
+        ]
+      : []),
+  ];
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} unreadCount={unreadCount} />
 
       <main
@@ -172,16 +206,35 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="space-y-2.5">
-            {overview.trending.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                rank={index + 1}
-                variant="row"
-              />
-            ))}
-          </div>
+          {overview.trending.length === 0 ? (
+            <div className="rounded-3xl border border-border-subtle bg-surface p-8 text-center shadow-[0_4px_20px_rgba(13,17,14,0.04)]">
+              <p className="font-display text-base font-semibold text-ink">
+                No products published yet
+              </p>
+              <p className="mt-1 text-xs text-ink-muted max-w-md mx-auto">
+                Be the first Nigerian founder to submit a SaaS, API, or digital
+                product to NaijaDirectory.
+              </p>
+              <Link
+                href="/dashboard/products/new"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-deep px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Submit your product
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {overview.trending.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  rank={index + 1}
+                  variant="row"
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Inline Digest Banner */}
