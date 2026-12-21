@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { buildCanonicalUrl } from "@/lib/seo";
 import { getPublicFounders } from "@/modules/founders/service";
 import { getPublicLaunches } from "@/modules/launches/service";
+import { getPublishedBlogPosts } from "@/modules/blog/service";
+import { getAllBlogPosts } from "@/modules/blog/posts";
 import {
   fetchPublishedCatalog,
   getActiveCategories,
@@ -10,12 +12,14 @@ import {
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categories, products, launches, founders] = await Promise.all([
-    getActiveCategories(),
-    fetchPublishedCatalog(),
-    getPublicLaunches(),
-    getPublicFounders(),
-  ]);
+  const [categories, products, launches, founders, blogPosts] =
+    await Promise.all([
+      getActiveCategories(),
+      fetchPublishedCatalog(),
+      getPublicLaunches(),
+      getPublicFounders(),
+      getPublishedBlogPosts(),
+    ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: buildCanonicalUrl("/"), changeFrequency: "daily", priority: 1.0 },
@@ -24,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: buildCanonicalUrl("/categories"), changeFrequency: "weekly", priority: 0.8 },
     { url: buildCanonicalUrl("/founders"), changeFrequency: "weekly", priority: 0.8 },
     { url: buildCanonicalUrl("/collections"), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildCanonicalUrl("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: buildCanonicalUrl("/about"), changeFrequency: "monthly", priority: 0.5 },
     { url: buildCanonicalUrl("/guidelines"), changeFrequency: "monthly", priority: 0.6 },
     { url: buildCanonicalUrl("/privacy"), changeFrequency: "monthly", priority: 0.3 },
@@ -65,11 +70,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
   }));
 
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: buildCanonicalUrl(`/blog/${post.slug}`),
+    lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T00:00:00Z`),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
+    url: buildCanonicalUrl(`/blog/${post.slug}`),
+    lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T00:00:00Z`),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticRoutes,
     ...categoryRoutes,
     ...productRoutes,
     ...launchRoutes,
     ...founderRoutes,
+    ...blogRoutes,
   ];
 }

@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "historyId": "e4f10859-4f51-4d84-94e7-c38f7e140bf0",
+  "currentRevision": "53ce754f-ba81-405f-bd47-be57a9a8c880",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "assets/images/scene-1-discovery.jpg": {
+      "hash": "a24cf32388ba94513d2f984985e40487a6f2ddc6a4daa7bf95424a1deb05d2d2",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\a2\\a24cf32388ba94513d2f984985e40487a6f2ddc6a4daa7bf95424a1deb05d2d2"
+    },
+    "assets/images/scene-2-big-idea.jpg": {
+      "hash": "22f38e132a181a0c416f9bcfe90c3d31f853f075cfa2579448e5abd00c4f8ddc",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\22\\22f38e132a181a0c416f9bcfe90c3d31f853f075cfa2579448e5abd00c4f8ddc"
+    },
+    "assets/images/scene-4-connection.jpg": {
+      "hash": "f88d9178586fe2c2603a0bf3d7861d0291a28ef562c57ecf4e66734da510b1fa",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\f8\\f88d9178586fe2c2603a0bf3d7861d0291a28ef562c57ecf4e66734da510b1fa"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\94\\94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/impact/impactSoft_medium_001.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\76\\7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/interface/bong_001.ogg": {
+      "hash": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\d2\\d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710"
+    },
+    "assets/sfx/interface/click_003.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\2f\\2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/interface/drop_001.ogg": {
+      "hash": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\69\\692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "3870951f1782059401cf7e6236340028c42c7f53d099328bae2518dbdcd7975a",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\38\\3870951f1782059401cf7e6236340028c42c7f53d099328bae2518dbdcd7975a"
+    },
+    "meta.json": {
+      "hash": "bc0a7356fe7115cc7a9e9ba7cba70c2863726ba914200c411637e6c3b8c7294f",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\bc\\bc0a7356fe7115cc7a9e9ba7cba70c2863726ba914200c411637e6c3b8c7294f"
+    },
+    "package.json": {
+      "hash": "4a84b1ce0cea1d22e4b6baa7d52025ebd2d675201de815b534f8eb9546933916",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\4a\\4a84b1ce0cea1d22e4b6baa7d52025ebd2d675201de815b534f8eb9546933916"
+    },
+    "assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3": {
+      "hash": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "content": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\58\\5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1"
+    }
+  },
+  "revisions": {
+    "53ce754f-ba81-405f-bd47-be57a9a8c880": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797873406608,
+      "endedAt": 1797873406613,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\e9\\e98fe0b79d2b128a3710e746cf843919b491c1effebf9ea71e558b612e72d846",
+          "after": "C:\\Users\\Daniel\\.cache\\hyperframes\\history\\e4f10859-4f51-4d84-94e7-c38f7e140bf0\\blobs\\38\\3870951f1782059401cf7e6236340028c42c7f53d099328bae2518dbdcd7975a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "53ce754f-ba81-405f-bd47-be57a9a8c880",
+      "id": "bf013edc-6ad4-4179-bfc9-1d61fba270d4"
+    },
+    "revisions": {
+      "53ce754f-ba81-405f-bd47-be57a9a8c880": [
+        {
+          "id": "bf013edc-6ad4-4179-bfc9-1d61fba270d4",
+          "scope": "project",
+          "report": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\bf013edc-6ad4-4179-bfc9-1d61fba270d4.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797873436856,
+          "contentHash": "dd234c4c98419915cf689de448fb71189b09721be78316ad97f1494672ea0641",
+          "revision": "53ce754f-ba81-405f-bd47-be57a9a8c880",
+          "inputFingerprint": "8093d2923c4ff50ece1962deee33055e3218ea342e93385d548b872ddc066731",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "a5c82916-664d-4fcf-8099-8b47462c0b95",
+        "scope": "project",
+        "report": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\a5c82916-664d-4fcf-8099-8b47462c0b95.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797873374407,
+        "contentHash": "47679e5725dacb26d23b719e874af84cdd443ea02c6e4a25bf4938f3b68c6001",
+        "revision": null,
+        "inputFingerprint": "01481ed44d02885568e13283862c9ae1812f94da02aaf54bb9f3b3ae20d11aa6",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "8f69365e-6764-4612-a31e-f3aee3f34bed",
+      "completedAt": 1797873804732,
+      "output": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\brag.mp4",
+      "status": "completed",
+      "revision": "53ce754f-ba81-405f-bd47-be57a9a8c880"
+    },
+    "retainedRevisions": [
+      "53ce754f-ba81-405f-bd47-be57a9a8c880"
+    ]
+  }
+}

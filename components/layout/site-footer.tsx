@@ -48,6 +48,9 @@ export function SiteFooter() {
             aria-label="Footer navigation"
             className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-ink-muted"
           >
+            <Link href="/blog" className="hover:text-ink transition-colors">
+              Blog
+            </Link>
             <Link href="/about" className="hover:text-ink transition-colors">
               About
             </Link>

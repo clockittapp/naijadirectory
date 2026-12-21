@@ -24,6 +24,9 @@ export async function voteLaunchAction(
   if (!session) {
     return { ok: false, error: "Please sign in to upvote this launch." };
   }
+  if (session.profile?.account_status === "suspended") {
+    return { ok: false, error: "Your account is currently suspended." };
+  }
   if (!launchId) {
     return { ok: false, error: "Invalid launch." };
   }
@@ -45,6 +48,9 @@ export async function postCommentAction(
   const session = await getCurrentSession();
   if (!session) {
     return { ok: false, error: "Please sign in to post a comment." };
+  }
+  if (session.profile?.account_status === "suspended") {
+    return { ok: false, error: "Your account is currently suspended." };
   }
 
   const parsed = commentSchema.safeParse({

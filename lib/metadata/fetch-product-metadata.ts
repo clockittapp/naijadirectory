@@ -333,16 +333,41 @@ export async function fetchProductMetadataFromUrl(
   }
 
   try {
-    const response = await fetch(safeUrl, {
-      method: "GET",
-      redirect: "follow",
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; NaijaDirectoryBot/1.0; +https://naijadirectory.ng)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-    });
+    let currentUrl = safeUrl;
+    let response: Response | null = null;
+
+    for (let hops = 0; hops < 4; hops++) {
+      response = await fetch(currentUrl, {
+        method: "GET",
+        redirect: "manual",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (compatible; NaijaDirectoryBot/1.0; +https://naijadirectory.ng)",
+          Accept: "text/html,application/xhtml+xml",
+        },
+      });
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get("location");
+        if (!location) break;
+        const resolved = new URL(location, currentUrl).toString();
+        const safeRedirect = isPublicHttpUrl(resolved);
+        if (!safeRedirect) {
+          return {
+            ok: false,
+            error: "Redirect target is not a valid public URL.",
+          };
+        }
+        currentUrl = safeRedirect;
+        continue;
+      }
+      break;
+    }
+
+    if (!response) {
+      return { ok: false, error: "Could not fetch website metadata." };
+    }
 
     if (!response.ok) {
       return {

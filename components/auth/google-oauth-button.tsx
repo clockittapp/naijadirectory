@@ -10,7 +10,7 @@ interface GoogleOAuthButtonProps {
 
 export function GoogleOAuthButton({
   label = "Continue with Google",
-  nextPath = "/dashboard",
+  nextPath = "/",
 }: GoogleOAuthButtonProps) {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -30,7 +30,7 @@ export function GoogleOAuthButton({
       const safeNext =
         nextPath.startsWith("/") && !nextPath.startsWith("//")
           ? nextPath
-          : "/dashboard";
+          : "/";
 
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",

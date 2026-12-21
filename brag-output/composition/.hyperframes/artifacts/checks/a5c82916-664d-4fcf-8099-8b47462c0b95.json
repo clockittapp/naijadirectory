@@ -1,0 +1,1006 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-1\" runs from 4.2s to 4.65s, past its enclosing clip's window (0s to 4.5s), so it is still animating when the beat ends.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 4.5s, or extend the enclosing clip's data-duration to cover 4.65s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-2\" runs from 8.7s to 9.15s, past its enclosing clip's window (4.5s to 9s), so it is still animating when the beat ends.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 9s, or extend the enclosing clip's data-duration to cover 9.15s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-3\" runs from 14.7s to 15.15s, past its enclosing clip's window (9s to 15s), so it is still animating when the beat ends.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 15s, or extend the enclosing clip's data-duration to cover 15.15s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-4\" runs from 19.25s to 19.7s, past its enclosing clip's window (15s to 19.5s), so it is still animating when the beat ends.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 19.5s, or extend the enclosing clip's data-duration to cover 19.7s."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 556 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-5\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> is a timeline element that contains nested <img id=\"s1-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> is a timeline element that contains nested <img id=\"s2-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> is a timeline element that contains nested <img id=\"s4-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-5\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Daniel\\Downloads\\naijadirectory\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-burst\" is 0.18s but its slot (data-duration) is 1.00s — the slot is shortened to the media length when rendered. Set data-duration to ~0.18s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-ui-open\" is 0.11s but its slot (data-duration) is 0.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-upvote\" is 0.01s but its slot (data-duration) is 0.50s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-connect\" is 0.12s but its slot (data-duration) is 1.00s — the slot is shortened to the media length when rendered. Set data-duration to ~0.12s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-finale\" is 1.48s but its slot (data-duration) is 2.00s — the slot is shortened to the media length when rendered. Set data-duration to ~1.48s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 9.333,
+        "selector": "div.ui-bg-glow",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 260,
+          "top": -220,
+          "right": 1660,
+          "bottom": 480,
+          "width": 1400,
+          "height": 700
+        },
+        "containerSelector": "#scene-3",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 220
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 260,
+          "y": -220,
+          "width": 1400,
+          "height": 700
+        },
+        "firstSeen": 9.333,
+        "lastSeen": 14.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.333,
+        "selector": "#s4-title",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 110,
+          "top": 741.13,
+          "right": 1413.97,
+          "bottom": 900.56,
+          "width": 1303.97,
+          "height": 159.43
+        },
+        "containerSelector": "#s4-arc-2",
+        "text": "Nigerian Founders & Builders, Connected Worldwide.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 420,
+          "top": 456.27,
+          "right": 1560,
+          "bottom": 760,
+          "width": 1140,
+          "height": 303.73
+        },
+        "lifetime": {
+          "start": 15,
+          "end": 19.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 741.13,
+          "width": 1303.97,
+          "height": 159.43
+        },
+        "firstSeen": 17.333,
+        "lastSeen": 17.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 20,
+        "selector": "#scene-5 > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": -40,
+          "right": 1960,
+          "bottom": 1120,
+          "width": 2000,
+          "height": 1160
+        },
+        "containerSelector": "#scene-5",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40,
+          "top": 40,
+          "bottom": 40
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-3",
+          "data-hf-authored-opacity": "0.22"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -40,
+          "y": -40,
+          "width": 2000,
+          "height": 1160
+        },
+        "firstSeen": 20,
+        "lastSeen": 23.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667,
+          23.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.333,
+        "selector": "#s1-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -56.4,
+          "top": -47.77,
+          "right": 1970.4,
+          "bottom": 1127.77,
+          "width": 2026.8,
+          "height": 1175.54
+        },
+        "containerSelector": "#scene-1",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 56.4,
+          "right": 50.4,
+          "top": 47.77,
+          "bottom": 47.77
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s1-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -56.4,
+          "y": -47.77,
+          "width": 2026.8,
+          "height": 1175.54
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.667,
+        "selector": "#s2-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -69.6,
+          "top": -57.37,
+          "right": 1989.6,
+          "bottom": 1136.97,
+          "width": 2059.2,
+          "height": 1194.34
+        },
+        "containerSelector": "#scene-2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 69.6,
+          "right": 69.6,
+          "top": 57.37,
+          "bottom": 56.97
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s2-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -69.6,
+          "y": -57.37,
+          "width": 2059.2,
+          "height": 1194.34
+        },
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 17.333,
+        "selector": "#s4-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -70.11,
+          "top": -57.75,
+          "right": 1991.09,
+          "bottom": 1137.75,
+          "width": 2061.2,
+          "height": 1195.5
+        },
+        "containerSelector": "#scene-4",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 70.11,
+          "right": 71.09,
+          "top": 57.75,
+          "bottom": 57.75
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s4-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -70.11,
+          "y": -57.75,
+          "width": 2061.2,
+          "height": 1195.5
+        },
+        "firstSeen": 17.333,
+        "lastSeen": 17.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.333
+        ]
+      }
+    ],
+    "duration": 24,
+    "samples": [
+      1.333,
+      4,
+      6.667,
+      9.333,
+      12,
+      14.667,
+      17.333,
+      20,
+      22.667,
+      23.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.85:1; WCAG AA requires 3:1.",
+        "text": "Directory",
+        "fg": "rgb(0,177,64)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 2.85,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(0,172,62)",
+        "large": true,
+        "selector": "#s3-window > div:nth-of-type(1) > div:nth-of-type(1) > span > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 411.515625,
+          "y": 245,
+          "width": 168.796875,
+          "height": 47
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.333,
+      6.667,
+      12,
+      17.333,
+      22.667
+    ],
+    "checked": 45,
+    "passed": 44
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 25 text elements stay under it for 0.5 s or more, the smallest \"Verified Nigerian Roots\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Verified Nigerian Roots",
+        "selector": "#s3-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 540.61,
+          "y": 468.6,
+          "width": 180.44,
+          "height": 20
+        },
+        "time": 10,
+        "times": [
+          0.375,
+          4.875,
+          5,
+          5.5,
+          6.125,
+          9.125,
+          9.125,
+          9.125,
+          9.125,
+          9.125,
+          9.125,
+          10,
+          10,
+          10,
+          10,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          11.125,
+          11.125,
+          11.125,
+          11.125,
+          15.375,
+          21.125
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 5,
+        "elements": [
+          {
+            "selector": "#s3-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Verified Nigerian Roots",
+            "fontPx": 16,
+            "time": 10,
+            "seconds": 5
+          },
+          {
+            "selector": "#s3-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Fintech & Payments",
+            "fontPx": 16,
+            "time": 10,
+            "seconds": 5
+          },
+          {
+            "selector": "#s3-card-2 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Verified Nigerian Roots",
+            "fontPx": 16,
+            "time": 10.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-card-2 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Developer Tools & APIs",
+            "fontPx": 16,
+            "time": 10.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-card-3 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Verified Nigerian Roots",
+            "fontPx": 16,
+            "time": 11.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s3-card-3 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "PropTech & Housing",
+            "fontPx": 16,
+            "time": 11.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.live-pill > span:nth-of-type(2)",
+            "text": "Live Discovery Platform",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "span.cat-pill.active",
+            "text": "All Products",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s3-cats > span:nth-of-type(2)",
+            "text": "Fintech & Payments",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s3-cats > span:nth-of-type(3)",
+            "text": "Developer Tools & APIs",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s3-cats > span:nth-of-type(4)",
+            "text": "AI & Automation",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s3-cats > span:nth-of-type(5)",
+            "text": "PropTech & Housing",
+            "fontPx": 19.72,
+            "time": 9.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s1-pill > span:nth-of-type(2)",
+            "text": "The Hidden World of Nigerian Innovation",
+            "fontPx": 20,
+            "time": 0.375,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#s2-pill > span:nth-of-type(2)",
+            "text": "The Big Idea",
+            "fontPx": 20,
+            "time": 4.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#s4-pill > span:nth-of-type(2)",
+            "text": "The Connection",
+            "fontPx": 20,
+            "time": 15.375,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#s2-chip-1 > span:nth-of-type(2)",
+            "text": "Fintech & Payments",
+            "fontPx": 20.94,
+            "time": 5,
+            "seconds": 4
+          },
+          {
+            "selector": "#s2-chip-3 > span:nth-of-type(2)",
+            "text": "Developer Tools & APIs",
+            "fontPx": 20.94,
+            "time": 6.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#s2-chip-2 > span:nth-of-type(2)",
+            "text": "AI & Automation",
+            "fontPx": 21.34,
+            "time": 5.5,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#s3-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Modern online and offline payments infrastructure for African businesses.",
+            "fontPx": 22,
+            "time": 10,
+            "seconds": 5
+          },
+          {
+            "selector": "#s3-card-2 > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Open banking APIs for financial data, direct debit, and identity verification.",
+            "fontPx": 22,
+            "time": 10.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-card-3 > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Verified student accommodation discovery and booking around Nigerian campuses.",
+            "fontPx": 22,
+            "time": 11.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s5-url",
+            "text": "naijadirectory.com",
+            "fontPx": 22,
+            "time": 21.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#s3-upvote-count",
+            "text": "148",
+            "fontPx": 26,
+            "time": 10,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#s3-card-2 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "117",
+            "fontPx": 26,
+            "time": 10.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-card-3 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "92",
+            "fontPx": 26,
+            "time": 11.125,
+            "seconds": 3.875
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 192
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -21,6 +21,7 @@ import {
   getProductReviews,
   getUserVotedProductIds,
 } from "@/modules/community/service";
+import { isVerifiedProductOwner } from "@/modules/founders/service";
 import { getPublishedProductBySlug } from "@/modules/products/queries";
 import {
   AVAILABILITY_LABELS,
@@ -81,9 +82,12 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const [reviews, votedIds] = await Promise.all([
+  const [reviews, votedIds, isOwner] = await Promise.all([
     getProductReviews(product.id),
     getUserVotedProductIds(session?.userId),
+    session?.userId
+      ? isVerifiedProductOwner(session.userId, product.id)
+      : Promise.resolve(false),
   ]);
 
   const isPreview = product.source === "dev_preview";
@@ -182,6 +186,7 @@ export default async function ProductDetailPage({
                   productName={product.name}
                   initialVotes={product.vote_count}
                   initialVoted={votedIds.has(product.id)}
+                  isOwner={isOwner}
                   variant="detail"
                 />
                 <a

@@ -10,6 +10,7 @@ interface UpvoteButtonProps {
   productName: string;
   initialVotes: number;
   initialVoted?: boolean;
+  isOwner?: boolean;
   variant?: "card" | "featured" | "detail";
 }
 
@@ -18,6 +19,7 @@ export function UpvoteButton({
   productName,
   initialVotes,
   initialVoted = false,
+  isOwner = false,
   variant = "card",
 }: UpvoteButtonProps) {
   const router = useRouter();
@@ -34,7 +36,7 @@ export function UpvoteButton({
   async function handleToggle(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
     e.stopPropagation();
-    if (pending) return;
+    if (pending || isOwner) return;
 
     const nextVoted = !voted;
     const prevVoted = voted;
@@ -89,14 +91,23 @@ export function UpvoteButton({
         <button
           type="button"
           onClick={handleToggle}
-          disabled={pending}
+          disabled={pending || isOwner}
           aria-pressed={voted}
-          aria-label={`${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`}
+          title={isOwner ? "Founders cannot upvote their own products" : undefined}
+          aria-label={
+            isOwner
+              ? `${productName} has ${votes} upvotes (your product)`
+              : `${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`
+          }
           className={cn(
-            "inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60",
-            voted
-              ? "border-emerald-deep bg-emerald-deep text-white"
-              : "border-emerald-border bg-surface text-ink hover:border-emerald-deep"
+            "inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-xs font-semibold transition-colors",
+            isOwner
+              ? "border-border-subtle bg-surface-muted text-ink-muted cursor-not-allowed opacity-75"
+              : "cursor-pointer disabled:opacity-60",
+            !isOwner &&
+              (voted
+                ? "border-emerald-deep bg-emerald-deep text-white"
+                : "border-emerald-border bg-surface text-ink hover:border-emerald-deep")
           )}
         >
           <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,21 +131,37 @@ export function UpvoteButton({
         <button
           type="button"
           onClick={handleToggle}
-          disabled={pending}
+          disabled={pending || isOwner}
           aria-pressed={voted}
-          aria-label={`${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`}
+          title={isOwner ? "Founders cannot upvote their own products" : undefined}
+          aria-label={
+            isOwner
+              ? `${productName} has ${votes} upvotes (your product)`
+              : `${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`
+          }
           className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60",
-            voted
-              ? "border-emerald-deep bg-emerald-deep text-white"
-              : "border-border-subtle bg-surface text-ink hover:border-emerald-deep hover:bg-emerald-soft"
+            "inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors",
+            isOwner
+              ? "border-border-subtle bg-surface-muted text-ink-muted cursor-not-allowed opacity-80"
+              : "cursor-pointer disabled:opacity-60",
+            !isOwner &&
+              (voted
+                ? "border-emerald-deep bg-emerald-deep text-white"
+                : "border-border-subtle bg-surface text-ink hover:border-emerald-deep hover:bg-emerald-soft")
           )}
         >
           <ChevronUp
-            className={cn("h-4 w-4", voted ? "text-white" : "text-emerald-deep")}
+            className={cn(
+              "h-4 w-4",
+              isOwner
+                ? "text-ink-muted"
+                : voted
+                ? "text-white"
+                : "text-emerald-deep"
+            )}
             aria-hidden="true"
           />
-          <span>{voted ? "Upvoted" : "Upvote"}</span>
+          <span>{isOwner ? "Your Product" : voted ? "Upvoted" : "Upvote"}</span>
           <span className="font-mono text-xs opacity-90">{votes}</span>
         </button>
         {errorMsg && (
@@ -151,18 +178,34 @@ export function UpvoteButton({
       <button
         type="button"
         onClick={handleToggle}
-        disabled={pending}
+        disabled={pending || isOwner}
         aria-pressed={voted}
-        aria-label={`${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`}
+        title={isOwner ? "Founders cannot upvote their own products" : undefined}
+        aria-label={
+          isOwner
+            ? `${productName} has ${votes} upvotes (your product)`
+            : `${voted ? "Remove upvote from" : "Upvote"} ${productName} (${votes})`
+        }
         className={cn(
-          "flex shrink-0 flex-col items-center justify-center rounded-2xl border px-3 py-2 min-w-[54px] transition-colors cursor-pointer disabled:opacity-60",
-          voted
-            ? "border-emerald-deep bg-emerald-deep text-white"
-            : "border-border-subtle bg-surface-muted/60 text-ink hover:border-emerald-deep hover:bg-emerald-soft"
+          "flex shrink-0 flex-col items-center justify-center rounded-2xl border px-3 py-2 min-w-[54px] transition-colors",
+          isOwner
+            ? "border-border-subtle bg-surface-muted text-ink-muted cursor-not-allowed opacity-75"
+            : "cursor-pointer disabled:opacity-60",
+          !isOwner &&
+            (voted
+              ? "border-emerald-deep bg-emerald-deep text-white"
+              : "border-border-subtle bg-surface-muted/60 text-ink hover:border-emerald-deep hover:bg-emerald-soft")
         )}
       >
         <ChevronUp
-          className={cn("h-4 w-4", voted ? "text-white" : "text-emerald-deep")}
+          className={cn(
+            "h-4 w-4",
+            isOwner
+              ? "text-ink-muted"
+              : voted
+              ? "text-white"
+              : "text-emerald-deep"
+          )}
           aria-hidden="true"
         />
         <span className="font-mono text-xs font-bold">{votes}</span>

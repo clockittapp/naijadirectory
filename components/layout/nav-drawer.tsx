@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   Menu,
@@ -11,6 +12,7 @@ import {
   Plus,
   Bell,
   Award,
+  BookOpen,
   Layers,
   Rocket,
   Compass,
@@ -37,11 +39,16 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
 
   React.useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   return (
@@ -56,13 +63,15 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
         <Menu className="h-5 w-5" />
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-surface overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation menu"
-        >
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex flex-col bg-surface overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+          >
           {/* Drawer Top Bar */}
           <div className="flex h-16 items-center justify-between border-b border-border-subtle px-4 sm:px-6 shrink-0">
             <div className="flex items-center gap-3">
@@ -261,6 +270,18 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
               </Link>
 
               <Link
+                href="/blog"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
+              >
+                <span className="inline-flex items-center gap-3">
+                  <BookOpen className="h-4 w-4 text-ink-muted" />
+                  Blog
+                </span>
+                <ChevronRight className="h-4 w-4 text-ink-muted" />
+              </Link>
+
+              <Link
                 href="/guidelines"
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
@@ -299,8 +320,9 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
               )}
             </nav>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

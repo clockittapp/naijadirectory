@@ -16,6 +16,7 @@ interface ProductCardProps {
   rank?: number;
   variant?: "card" | "row" | "featured";
   initialVoted?: boolean;
+  isOwner?: boolean;
 }
 
 const PRICING_LABELS: Record<ProductSummary["pricing_model"], string> = {
@@ -31,6 +32,7 @@ export function ProductCard({
   rank,
   variant = "card",
   initialVoted = false,
+  isOwner = false,
 }: ProductCardProps) {
   const votes = product.vote_count;
 
@@ -64,6 +66,7 @@ export function ProductCard({
               productName={product.name}
               initialVotes={votes}
               initialVoted={initialVoted}
+              isOwner={isOwner}
               variant="featured"
             />
           </div>
@@ -224,6 +227,7 @@ export function ProductCard({
           productName={product.name}
           initialVotes={votes}
           initialVoted={initialVoted}
+          isOwner={isOwner}
           variant="card"
         />
       </div>

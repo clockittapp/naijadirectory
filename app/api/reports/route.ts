@@ -8,6 +8,12 @@ export async function POST(request: Request) {
   if (!session) {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   }
+  if (session.profile?.account_status === "suspended") {
+    return NextResponse.json(
+      { error: "Your account is currently suspended." },
+      { status: 403 }
+    );
+  }
 
   try {
     const body = await request.json();

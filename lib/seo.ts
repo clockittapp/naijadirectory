@@ -339,3 +339,52 @@ export function buildFaqPageJsonLd(
     })),
   };
 }
+
+export function buildBlogPostingJsonLd(
+  input: {
+    headline: string;
+    description: string;
+    path: string;
+    imagePath: string;
+    datePublished: string;
+    dateModified?: string;
+    authorName: string;
+    category: string;
+    keywords: string[];
+    wordCount?: number;
+  },
+  baseUrl = getAppUrl()
+) {
+  const articleUrl = buildCanonicalUrl(input.path, baseUrl);
+  const imageUrl = buildCanonicalUrl(input.imagePath, baseUrl);
+  const siteUrl = buildCanonicalUrl("/", baseUrl);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: input.headline,
+    description: input.description,
+    url: articleUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    image: [imageUrl],
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    articleSection: input.category,
+    keywords: input.keywords.join(", "),
+    ...(input.wordCount ? { wordCount: input.wordCount } : {}),
+    inLanguage: "en-NG",
+    author: {
+      "@type": "Organization",
+      name: input.authorName,
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+  };
+}

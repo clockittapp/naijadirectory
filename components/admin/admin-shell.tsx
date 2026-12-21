@@ -15,6 +15,7 @@ import {
   BarChart3,
   Bell,
   FileEdit,
+  BookOpen,
   Settings,
   ScrollText,
   PanelLeftClose,
@@ -74,6 +75,7 @@ const ROUTE_LABELS: Record<string, string> = {
   reports: "Abuse Reports",
   notifications: "Notifications",
   content: "Website Content",
+  blog: "Blog CMS",
   settings: "Settings",
   logs: "Admin Activity Logs",
 };
@@ -168,6 +170,12 @@ export function AdminShell({
       icon: Bell,
       permission: "manage_notifications",
       badgeCount: unreadNotificationsCount,
+    },
+    {
+      label: "Blog CMS",
+      href: "/admin/blog",
+      icon: BookOpen,
+      permission: "manage_content",
     },
     {
       label: "Website Content",

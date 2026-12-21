@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>NaijaDirectory — The Hidden World of Nigerian Innovation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --canvas: #f8faf9;
+        --surface: #ffffff;
+        --surface-muted: #f0f3f1;
+        --border-subtle: #e3e8e5;
+        --emerald-deep: #0f5132;
+        --emerald-forest: #156a42;
+        --emerald-brand: #00b140;
+        --emerald-soft: #e9f5ee;
+        --emerald-border: #c4e2d0;
+        --obsidian: #0d110e;
+        --obsidian-soft: #171d19;
+        --ink: #0d110e;
+        --ink-muted: #4b5650;
+        --gold-warm: #f59e0b;
+        --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--obsidian);
+        font-family: var(--font-sans);
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--obsidian);
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        opacity: 0;
+      }
+
+      .bg-artwork {
+        position: absolute;
+        inset: -40px;
+        width: 2000px;
+        height: 1160px;
+        object-fit: cover;
+        transform-origin: center center;
+        will-change: transform;
+      }
+
+      .scrim-bottom {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(13, 17, 14, 0.15) 0%,
+          rgba(13, 17, 14, 0.35) 52%,
+          rgba(13, 17, 14, 0.88) 100%
+        );
+      }
+
+      .scrim-radial-gold {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 58%,
+          rgba(245, 158, 11, 0.24) 0%,
+          rgba(0, 177, 64, 0.16) 36%,
+          rgba(13, 17, 14, 0.55) 75%
+        );
+        mix-blend-mode: screen;
+        opacity: 0.85;
+      }
+
+      .caption-box {
+        position: absolute;
+        left: 110px;
+        right: 110px;
+        bottom: 86px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: rgba(15, 81, 50, 0.94);
+        border: 1.5px solid #4ade80;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .eyebrow-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #4ade80;
+      }
+
+      .scene-title {
+        font-family: var(--font-display);
+        font-size: 68px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        max-width: 1320px;
+        text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+      }
+
+      .scene-subtitle {
+        font-family: var(--font-sans);
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #e9f5ee;
+        max-width: 1050px;
+      }
+
+      /* Floating 3D-feel chips in Scene 2 */
+      .float-chip {
+        position: absolute;
+        z-index: 8;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: rgba(13, 17, 14, 0.86);
+        border: 1.5px solid rgba(196, 226, 208, 0.7);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .float-chip-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--emerald-brand);
+      }
+
+      /* Scene 3: NaijaDirectory Live UI */
+      #scene-3 {
+        background: var(--canvas);
+        color: var(--ink);
+      }
+
+      .ui-bg-glow {
+        position: absolute;
+        top: -220px;
+        left: 50%;
+        width: 1400px;
+        height: 700px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 177, 64, 0.16) 0%,
+          rgba(15, 81, 50, 0.06) 50%,
+          transparent 72%
+        );
+      }
+
+      .ui-stage {
+        position: relative;
+        z-index: 5;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 120px;
+        gap: 32px;
+      }
+
+      .ui-window {
+        width: 1520px;
+        border-radius: 36px;
+        background: var(--surface);
+        border: 2px solid var(--border-subtle);
+        box-shadow: 0 36px 90px rgba(13, 17, 14, 0.14);
+        padding: 40px 48px;
+      }
+
+      .ui-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 28px;
+        border-bottom: 2px solid var(--border-subtle);
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+
+      .brand-naija-light {
+        color: var(--ink);
+      }
+
+      .brand-naija-dark {
+        color: #ffffff;
+      }
+
+      .brand-dir {
+        color: #009e38;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: var(--emerald-soft);
+        border: 1.5px solid var(--emerald-border);
+        color: var(--emerald-deep);
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .ui-categories {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 26px;
+      }
+
+      .cat-pill {
+        padding: 12px 24px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-subtle);
+        background: var(--canvas);
+        color: var(--ink-muted);
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .cat-pill.active {
+        background: var(--emerald-deep);
+        border-color: var(--emerald-deep);
+        color: #ffffff;
+      }
+
+      .ui-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .product-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding: 24px 30px;
+        border-radius: 24px;
+        background: var(--canvas);
+        border: 2px solid var(--border-subtle);
+      }
+
+      .product-row.highlighted {
+        background: #ffffff;
+        border-color: var(--emerald-deep);
+        box-shadow: 0 14px 36px rgba(15, 81, 50, 0.12);
+      }
+
+      .product-left {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        min-width: 0;
+      }
+
+      .product-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: var(--emerald-soft);
+        border: 2px solid var(--emerald-border);
+        color: var(--emerald-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .product-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .product-name-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .product-name {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: var(--emerald-soft);
+        border: 1px solid var(--emerald-border);
+        color: var(--emerald-deep);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .category-tag {
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        color: var(--ink-muted);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .product-tagline {
+        font-size: 22px;
+        color: var(--ink-muted);
+      }
+
+      .upvote-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 26px;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 2px solid var(--border-subtle);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .upvote-btn.upvoted {
+        background: var(--emerald-deep);
+        border-color: var(--emerald-deep);
+        color: #ffffff;
+      }
+
+      .cursor-pointer-svg {
+        position: absolute;
+        z-index: 20;
+        width: 48px;
+        height: 48px;
+        pointer-events: none;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+      }
+
+      /* Scene 4 SVG Arcs */
+      .connection-arcs {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      /* Scene 5 Finale */
+      #scene-5 {
+        background: var(--obsidian);
+      }
+
+      .finale-backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(0, 177, 64, 0.22) 0%, rgba(15, 81, 50, 0.1) 42%, rgba(13, 17, 14, 0.96) 76%),
+          var(--obsidian);
+      }
+
+      .finale-content {
+        position: relative;
+        z-index: 10;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px;
+        gap: 34px;
+      }
+
+      .finale-logo-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 24px;
+        padding: 26px 46px;
+        border-radius: 32px;
+        background: rgba(23, 29, 25, 0.92);
+        border: 2px solid rgba(0, 177, 64, 0.55);
+        box-shadow: 0 28px 80px rgba(0, 177, 64, 0.22);
+      }
+
+      .finale-wordmark {
+        font-family: var(--font-display);
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .finale-headline {
+        font-family: var(--font-display);
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: #ffffff;
+      }
+
+      .finale-subline {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #4ade80;
+      }
+
+      .finale-url-pill {
+        margin-top: 8px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: rgba(15, 81, 50, 0.9);
+        border: 1.5px solid #4ade80;
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Scene 1: The Discovery (0.0s - 4.5s) -->
+      <section id="scene-1" class="scene" data-start="0" data-duration="4.5">
+        <img
+          id="s1-img"
+          class="bg-artwork"
+          src="assets/images/scene-1-discovery.jpg"
+          alt="Young Nigerian entrepreneur scrolling endlessly on his laptop in a golden-hour Nigerian city"
+        />
+        <div class="scrim-bottom"></div>
+        <div class="caption-box">
+          <div id="s1-pill" class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>The Hidden World of Nigerian Innovation</span>
+          </div>
+          <h1 id="s1-title" class="scene-title">
+            Great Nigerian software shouldn&apos;t feel buried.
+          </h1>
+          <p id="s1-sub" class="scene-subtitle">
+            SaaS, fintech APIs, and local apps are everywhere — if you know where to look.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scene 2: The Big Idea (4.5s - 9.0s) -->
+      <section id="scene-2" class="scene" data-start="4.5" data-duration="4.5">
+        <img
+          id="s2-img"
+          class="bg-artwork"
+          src="assets/images/scene-2-big-idea.jpg"
+          alt="Warm golden and emerald light bursting from laptop with floating 3D app icons"
+        />
+        <div id="s2-glow" class="scrim-radial-gold"></div>
+        <div class="scrim-bottom"></div>
+
+        <div id="s2-chip-1" class="float-chip" style="top: 150px; left: 160px;">
+          <span class="float-chip-dot"></span>
+          <span>Fintech &amp; Payments</span>
+        </div>
+        <div id="s2-chip-2" class="float-chip" style="top: 220px; right: 180px;">
+          <span class="float-chip-dot" style="background: #f59e0b;"></span>
+          <span>AI &amp; Automation</span>
+        </div>
+        <div id="s2-chip-3" class="float-chip" style="top: 390px; left: 260px;">
+          <span class="float-chip-dot"></span>
+          <span>Developer Tools &amp; APIs</span>
+        </div>
+
+        <div class="caption-box">
+          <div id="s2-pill" class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>The Big Idea</span>
+          </div>
+          <h2 id="s2-title" class="scene-title">
+            Hundreds of Nigerian-built tools — ready to surface.
+          </h2>
+        </div>
+      </section>
+
+      <!-- Scene 3: Enter NaijaDirectory (9.0s - 15.0s) -->
+      <section id="scene-3" class="scene" data-start="9.0" data-duration="6.0">
+        <div class="ui-bg-glow"></div>
+        <div class="ui-stage">
+          <div id="s3-window" class="ui-window" style="position: relative;">
+            <div class="ui-topbar">
+              <div class="brand-lockup">
+                <svg width="56" height="52" viewBox="0 0 100 92" fill="none" aria-hidden="true">
+                  <path
+                    d="M14 6H36.5C40.4 6 43.9 7.8 46.2 10.8L49.4 15C50.7 16.7 52.7 17.7 54.8 17.7H86C91.5 17.7 96 22.2 96 27.7V76C96 81.5 91.5 86 86 86H14C8.5 86 4 81.5 4 76V16C4 10.5 8.5 6 14 6Z"
+                    fill="#00B140"
+                  />
+                  <path
+                    d="M10 66.5C10 63.2 12.2 60.5 15.2 59.5C18.5 58.4 20.8 55.3 20.8 51.8V41.5C20.8 34.6 26.4 29 33.3 29H40.5C43.5 29 46.3 30.3 48.3 32.5L67.8 54.2C69.4 56 72.3 54.9 72.3 52.5V35.5C72.3 31.9 75.2 29 78.8 29H82C85.9 29 89 32.1 89 36V65.5C89 72.4 83.4 78 76.5 78H67.2C63.8 78 60.6 76.5 58.4 73.9L37.8 49.5C36.2 47.6 33.2 48.8 33.2 51.2V67C33.2 70.3 30.5 73 27.2 73H16.5C12.9 73 10 70.1 10 66.5Z"
+                    fill="#FFFFFF"
+                  />
+                </svg>
+                <span class="brand-wordmark">
+                  <span class="brand-naija-light">Naija</span><span class="brand-dir">Directory</span>
+                </span>
+              </div>
+              <div class="live-pill">
+                <span class="eyebrow-dot" style="background: #0f5132;"></span>
+                <span>Live Discovery Platform</span>
+              </div>
+            </div>
+
+            <div id="s3-cats" class="ui-categories">
+              <span class="cat-pill active">All Products</span>
+              <span class="cat-pill">Fintech &amp; Payments</span>
+              <span class="cat-pill">Developer Tools &amp; APIs</span>
+              <span class="cat-pill">AI &amp; Automation</span>
+              <span class="cat-pill">PropTech &amp; Housing</span>
+            </div>
+
+            <div class="ui-cards">
+              <div id="s3-card-1" class="product-row highlighted">
+                <div class="product-left">
+                  <div class="product-avatar">P</div>
+                  <div class="product-meta">
+                    <div class="product-name-line">
+                      <span class="product-name">Paystack</span>
+                      <span class="verified-badge">Verified Nigerian Roots</span>
+                      <span class="category-tag">Fintech &amp; Payments</span>
+                    </div>
+                    <p class="product-tagline">
+                      Modern online and offline payments infrastructure for African businesses.
+                    </p>
+                  </div>
+                </div>
+                <div id="s3-upvote-btn" class="upvote-btn">
+                  <span>▲</span>
+                  <span id="s3-upvote-count">148</span>
+                </div>
+              </div>
+
+              <div id="s3-card-2" class="product-row">
+                <div class="product-left">
+                  <div class="product-avatar">M</div>
+                  <div class="product-meta">
+                    <div class="product-name-line">
+                      <span class="product-name">Mono Connect</span>
+                      <span class="verified-badge">Verified Nigerian Roots</span>
+                      <span class="category-tag">Developer Tools &amp; APIs</span>
+                    </div>
+                    <p class="product-tagline">
+                      Open banking APIs for financial data, direct debit, and identity verification.
+                    </p>
+                  </div>
+                </div>
+                <div class="upvote-btn">
+                  <span>▲</span>
+                  <span>117</span>
+                </div>
+              </div>
+
+              <div id="s3-card-3" class="product-row">
+                <div class="product-left">
+                  <div class="product-avatar">L</div>
+                  <div class="product-meta">
+                    <div class="product-name-line">
+                      <span class="product-name">LodgeHere</span>
+                      <span class="verified-badge">Verified Nigerian Roots</span>
+                      <span class="category-tag">PropTech &amp; Housing</span>
+                    </div>
+                    <p class="product-tagline">
+                      Verified student accommodation discovery and booking around Nigerian campuses.
+                    </p>
+                  </div>
+                </div>
+                <div class="upvote-btn">
+                  <span>▲</span>
+                  <span>92</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulated cursor for upvote interaction -->
+            <svg
+              id="s3-cursor"
+              class="cursor-pointer-svg"
+              style="right: 110px; top: 340px;"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 3L19 12L12 14L9 21L5 3Z"
+                fill="#0D110E"
+                stroke="#FFFFFF"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: The Connection (15.0s - 19.5s) -->
+      <section id="scene-4" class="scene" data-start="15.0" data-duration="4.5">
+        <img
+          id="s4-img"
+          class="bg-artwork"
+          src="assets/images/scene-4-connection.jpg"
+          alt="Nigerian founders and developers celebrating as glowing lines connect users globally"
+        />
+        <svg class="connection-arcs" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+          <path
+            id="s4-arc-1"
+            d="M 280 480 Q 960 90 1640 360"
+            stroke="#4ade80"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-dasharray="1800"
+            stroke-dashoffset="1800"
+          />
+          <path
+            id="s4-arc-2"
+            d="M 420 520 Q 1020 140 1560 440"
+            stroke="#f59e0b"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-dasharray="1600"
+            stroke-dashoffset="1600"
+          />
+        </svg>
+        <div class="scrim-bottom"></div>
+        <div class="caption-box">
+          <div id="s4-pill" class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>The Connection</span>
+          </div>
+          <h2 id="s4-title" class="scene-title">
+            Nigerian Founders &amp; Builders, Connected Worldwide.
+          </h2>
+          <p id="s4-sub" class="scene-subtitle">
+            Every upvote, launch thread, and discovery sparks a new customer across the globe.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scene 5: The Grand Finale (19.5s - 24.0s) -->
+      <section id="scene-5" class="scene" data-start="19.5" data-duration="4.5">
+        <img
+          class="bg-artwork"
+          style="opacity: 0.22; filter: blur(4px);"
+          src="assets/images/scene-4-connection.jpg"
+          alt=""
+        />
+        <div id="s5-backdrop" class="finale-backdrop"></div>
+        <div class="finale-content">
+          <div id="s5-logo" class="finale-logo-card">
+            <svg width="88" height="82" viewBox="0 0 100 92" fill="none" aria-hidden="true">
+              <path
+                d="M14 6H36.5C40.4 6 43.9 7.8 46.2 10.8L49.4 15C50.7 16.7 52.7 17.7 54.8 17.7H86C91.5 17.7 96 22.2 96 27.7V76C96 81.5 91.5 86 86 86H14C8.5 86 4 81.5 4 76V16C4 10.5 8.5 6 14 6Z"
+                fill="#00B140"
+              />
+              <path
+                d="M10 66.5C10 63.2 12.2 60.5 15.2 59.5C18.5 58.4 20.8 55.3 20.8 51.8V41.5C20.8 34.6 26.4 29 33.3 29H40.5C43.5 29 46.3 30.3 48.3 32.5L67.8 54.2C69.4 56 72.3 54.9 72.3 52.5V35.5C72.3 31.9 75.2 29 78.8 29H82C85.9 29 89 32.1 89 36V65.5C89 72.4 83.4 78 76.5 78H67.2C63.8 78 60.6 76.5 58.4 73.9L37.8 49.5C36.2 47.6 33.2 48.8 33.2 51.2V67C33.2 70.3 30.5 73 27.2 73H16.5C12.9 73 10 70.1 10 66.5Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+            <span class="finale-wordmark">
+              <span class="brand-naija-dark">Naija</span><span class="brand-dir">Directory</span>
+            </span>
+          </div>
+
+          <h2 id="s5-headline" class="finale-headline">
+            Discover Nigerian Innovation.
+          </h2>
+          <p id="s5-subline" class="finale-subline">
+            Built in Nigeria. Ready for the World.
+          </p>
+          <div id="s5-url" class="finale-url-pill">
+            naijadirectory.com
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Tracks -->
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="24"
+        data-track-index="10"
+        data-volume="0.34"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+      <audio
+        id="sfx-burst"
+        data-start="4.5"
+        data-duration="1.0"
+        data-track-index="11"
+        data-volume="0.72"
+        src="assets/sfx/impact/impactSoft_medium_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-ui-open"
+        data-start="9.05"
+        data-duration="0.8"
+        data-track-index="12"
+        data-volume="0.7"
+        src="assets/sfx/interface/drop_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-upvote"
+        data-start="13.11"
+        data-duration="0.5"
+        data-track-index="13"
+        data-volume="0.78"
+        src="assets/sfx/interface/click_003.ogg"
+      ></audio>
+      <audio
+        id="sfx-connect"
+        data-start="15.1"
+        data-duration="1.0"
+        data-track-index="14"
+        data-volume="0.68"
+        src="assets/sfx/interface/bong_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-finale"
+        data-start="19.66"
+        data-duration="2.0"
+        data-track-index="15"
+        data-volume="0.75"
+        src="assets/sfx/impact/impactBell_heavy_000.ogg"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1: The Discovery (0.0s - 4.5s)
+      tl.set("#scene-1", { opacity: 1 }, 0);
+      tl.fromTo(
+        "#s1-img",
+        { scale: 1.0, x: 0 },
+        { scale: 1.08, x: -18, duration: 4.5, ease: "power1.inOut" },
+        0
+      );
+      tl.fromTo(
+        "#s1-pill",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        0.25
+      );
+      tl.fromTo(
+        "#s1-title",
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.45
+      );
+      tl.fromTo(
+        "#s1-sub",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        0.75
+      );
+      tl.to("#scene-1", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 4.1);
+
+      // Scene 2: The Big Idea (4.5s - 9.0s)
+      tl.fromTo(
+        "#scene-2",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: "power2.out" },
+        4.35
+      );
+      tl.fromTo(
+        "#s2-img",
+        { scale: 1.06, y: 14 },
+        { scale: 1.0, y: -14, duration: 4.6, ease: "power1.inOut" },
+        4.35
+      );
+      tl.fromTo(
+        "#s2-chip-1",
+        { opacity: 0, y: 36, scale: 0.9 },
+        { opacity: 1, y: -10, scale: 1, duration: 0.7, ease: "back.out(1.4)" },
+        4.9
+      );
+      tl.fromTo(
+        "#s2-chip-2",
+        { opacity: 0, y: 40, scale: 0.9 },
+        { opacity: 1, y: -14, scale: 1, duration: 0.7, ease: "back.out(1.4)" },
+        5.35 // beat-grid aligned
+      );
+      tl.fromTo(
+        "#s2-chip-3",
+        { opacity: 0, y: 34, scale: 0.9 },
+        { opacity: 1, y: -8, scale: 1, duration: 0.7, ease: "back.out(1.4)" },
+        6.0 // beat-grid aligned
+      );
+      tl.fromTo(
+        "#s2-pill",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+        4.75
+      );
+      tl.fromTo(
+        "#s2-title",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        5.0
+      );
+      tl.to("#scene-2", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 8.6);
+
+      // Scene 3: Enter NaijaDirectory (9.0s - 15.0s) — beat-locked near strongCue 8.74s & 13.11s
+      tl.fromTo(
+        "#scene-3",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, ease: "power2.out" },
+        8.85
+      );
+      tl.fromTo(
+        "#s3-window",
+        { opacity: 0, y: 40, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out" },
+        8.9
+      );
+      // beat-grid: card 1 at 9.83s, card 2 at 10.37s, card 3 at 10.93s
+      tl.fromTo(
+        "#s3-card-1",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        9.83
+      );
+      tl.fromTo(
+        "#s3-card-2",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        10.37
+      );
+      tl.fromTo(
+        "#s3-card-3",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        10.93
+      );
+      // Cursor moves to Paystack upvote button & clicks at 13.11s (// beat-locked: 13.11s)
+      tl.fromTo(
+        "#s3-cursor",
+        { opacity: 0, x: 60, y: 80 },
+        { opacity: 1, x: 0, y: 0, duration: 0.75, ease: "power2.inOut" },
+        12.2
+      );
+      tl.to("#s3-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 13.06);
+      tl.to("#s3-cursor", { scale: 1, duration: 0.12, ease: "power2.out" }, 13.14);
+      tl.to(
+        "#s3-upvote-btn",
+        {
+          backgroundColor: "#0F5132",
+          borderColor: "#0F5132",
+          color: "#FFFFFF",
+          scale: 1.08,
+          duration: 0.18,
+          ease: "back.out(2)",
+        },
+        13.11
+      );
+      tl.to("#s3-upvote-btn", { scale: 1, duration: 0.2, ease: "power2.out" }, 13.3);
+      tl.call(
+        () => {
+          const el = document.getElementById("s3-upvote-count");
+          if (el) el.textContent = tl.time() >= 13.11 ? "149" : "148";
+        },
+        [],
+        13.11
+      );
+      tl.to("#scene-3", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 14.6);
+
+      // Scene 4: The Connection (15.0s - 19.5s)
+      tl.fromTo(
+        "#scene-4",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: "power2.out" },
+        14.85
+      );
+      tl.fromTo(
+        "#s4-img",
+        { scale: 1.07, x: 14 },
+        { scale: 1.0, x: -10, duration: 4.6, ease: "power1.inOut" },
+        14.85
+      );
+      tl.to(
+        "#s4-arc-1",
+        { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+        15.2
+      );
+      tl.to(
+        "#s4-arc-2",
+        { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+        15.6
+      );
+      tl.fromTo(
+        "#s4-pill",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        15.25
+      );
+      tl.fromTo(
+        "#s4-title",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        15.45
+      );
+      tl.fromTo(
+        "#s4-sub",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        15.85
+      );
+      tl.to("#scene-4", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 19.1);
+
+      // Scene 5: The Grand Finale (19.5s - 24.0s) — beat-locked to strongCue 19.66s
+      tl.fromTo(
+        "#scene-5",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, ease: "power2.out" },
+        19.35
+      );
+      // // beat-locked: 19.66s
+      tl.fromTo(
+        "#s5-logo",
+        { opacity: 0, scale: 0.86, y: 24 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" },
+        19.66
+      );
+      tl.fromTo(
+        "#s5-headline",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        20.15
+      );
+      tl.fromTo(
+        "#s5-subline",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        20.55
+      );
+      tl.fromTo(
+        "#s5-url",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        20.95
+      );
+      // Pad timeline to full 24s duration
+      tl.to({}, { duration: 0.1 }, 23.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -17,6 +17,12 @@ export async function POST(
       { status: 401 }
     );
   }
+  if (session.profile?.account_status === "suspended") {
+    return NextResponse.json(
+      { ok: false, error: "Your account is currently suspended." },
+      { status: 403 }
+    );
+  }
 
   const { id } = await context.params;
   const parsed = productIdSchema.safeParse(id);
