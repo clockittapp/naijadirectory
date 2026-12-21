@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Plus, Rocket, Package, LogOut, Settings } from "lucide-react";
+import { Plus, Rocket, Package, LogOut, Settings, ShieldCheck } from "lucide-react";
 import { requireAuthenticatedSession } from "@/modules/authentication/service";
+import { canAccessAdmin } from "@/lib/permissions/roles";
 import { getDashboardStats } from "@/modules/directory/service";
 import { signOutAction } from "@/app/(auth)/auth/actions";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -44,6 +45,15 @@ export default async function DashboardPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            {canAccessAdmin(session.profile?.role) && (
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-deep px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                Admin Dashboard
+              </Link>
+            )}
             <Link
               href="/dashboard/products/new"
               className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"

@@ -34,10 +34,27 @@ export async function getCurrentSession(): Promise<SessionContext | null> {
     .eq("id", user.id)
     .maybeSingle();
 
+  let resolvedProfile = (profile as Profile | null) ?? null;
+
+  if (!resolvedProfile) {
+    try {
+      const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
+      const adminClient = createSupabaseAdminClient();
+      const { data: adminProfile } = await adminClient
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+      resolvedProfile = (adminProfile as Profile | null) ?? null;
+    } catch {
+      // Admin client unavailable
+    }
+  }
+
   return {
     userId: user.id,
     email: user.email ?? null,
-    profile: (profile as Profile | null) ?? null,
+    profile: resolvedProfile,
   };
 }
 

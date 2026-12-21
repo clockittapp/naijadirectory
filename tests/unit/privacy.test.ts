@@ -35,4 +35,15 @@ describe("Privacy, Cookie Consent & Data Deletion", () => {
     expect(providerSource).toContain("hasAnalyticsConsent()");
     expect(providerSource).not.toContain("data.user.email");
   });
+
+  it("requires confirmation, retention option, and deletion reason before submitting account deletion", () => {
+    const formSource = fs.readFileSync(
+      path.resolve(process.cwd(), "components/privacy/data-deletion-form.tsx"),
+      "utf8"
+    );
+    expect(formSource).toContain("Are you sure you want to delete your account?");
+    expect(formSource).toContain("Keep My Account");
+    expect(formSource).toContain("Why do you want to delete your account?");
+    expect(formSource).toContain("Yes, Delete My Account");
+  });
 });

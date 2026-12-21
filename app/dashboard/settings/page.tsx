@@ -5,6 +5,7 @@ import { getNotificationPreferences } from "@/modules/notifications/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { NotificationSettingsForm } from "@/components/forms/notification-settings-form";
+import { DataDeletionForm } from "@/components/privacy/data-deletion-form";
 
 export default async function DashboardSettingsPage() {
   const session = await requireAuthenticatedSession();
@@ -30,6 +31,22 @@ export default async function DashboardSettingsPage() {
         </div>
 
         <NotificationSettingsForm initialPrefs={prefs} email={session.email} />
+
+        <section className="mt-8 space-y-3" aria-labelledby="delete-data-heading">
+          <div>
+            <h2
+              id="delete-data-heading"
+              className="font-display text-lg font-bold text-ink"
+            >
+              Delete Account
+            </h2>
+            <p className="text-xs text-ink-muted mt-0.5">
+              Need to close your account? You can submit an account deletion
+              request below.
+            </p>
+          </div>
+          <DataDeletionForm defaultEmail={session.email ?? ""} />
+        </section>
       </main>
       <MobileBottomNav />
     </div>
