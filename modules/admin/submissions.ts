@@ -6,7 +6,70 @@ import {
   isValidSubmissionTransition,
 } from "@/modules/submissions/lifecycle";
 import { dispatchAdminNotification, recordAuditLog } from "@/modules/admin/audit";
+import { DEV_PREVIEW_CATEGORIES } from "@/modules/products/dev-preview";
 import type { SubmissionStatus, UserRole } from "@/types/domain";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value: string): boolean {
+  return UUID_REGEX.test(value);
+}
+
+async function resolvePrimaryCategoryUuid(
+  adminClient: ReturnType<typeof createSupabaseAdminClient>,
+  rawCategoryId: string
+): Promise<string | null> {
+  if (isUuid(rawCategoryId)) {
+    return rawCategoryId;
+  }
+
+  const previewMatch = DEV_PREVIEW_CATEGORIES.find(
+    (c) => c.id === rawCategoryId || c.slug === rawCategoryId
+  );
+  const slug = previewMatch?.slug ?? rawCategoryId.replace(/^cat-/, "");
+
+  const { data: existing } = await adminClient
+    .from("categories")
+    .select("id")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (existing?.id) {
+    return existing.id as string;
+  }
+
+  if (previewMatch) {
+    const { data: created } = await adminClient
+      .from("categories")
+      .upsert(
+        {
+          name: previewMatch.name,
+          slug: previewMatch.slug,
+          description: previewMatch.description,
+          icon: previewMatch.icon,
+          is_active: true,
+          sort_order: previewMatch.sort_order,
+        },
+        { onConflict: "slug" }
+      )
+      .select("id")
+      .single();
+
+    if (created?.id) {
+      return created.id as string;
+    }
+  }
+
+  const { data: firstCat } = await adminClient
+    .from("categories")
+    .select("id")
+    .order("sort_order", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  return (firstCat?.id as string | undefined) ?? null;
+}
 
 export interface AdminSubmissionRow {
   id: string;
@@ -80,6 +143,9 @@ export async function getAdminSubmissionsList(query: SubmissionListQuery): Promi
   ]);
 
   const catMap = new Map<string, string>();
+  for (const c of DEV_PREVIEW_CATEGORIES) {
+    catMap.set(c.id, c.name);
+  }
   for (const c of categories ?? []) {
     catMap.set(c.id as string, c.name as string);
   }
@@ -166,13 +232,21 @@ export async function getAdminSubmissionDetail(id: string): Promise<{
   const canonicalDomain = String(payload.canonicalDomain ?? "");
 
   const [catRes, prodRes, dupRes, auditRes] = await Promise.all([
-    catId
+    catId && isUuid(catId)
       ? adminClient
           .from("categories")
           .select("name")
           .eq("id", catId)
           .maybeSingle()
-      : Promise.resolve({ data: null }),
+      : Promise.resolve({
+          data: catId
+            ? {
+                name:
+                  DEV_PREVIEW_CATEGORIES.find((c) => c.id === catId)?.name ??
+                  null,
+              }
+            : null,
+        }),
     typed.product_id
       ? adminClient
           .from("products")
@@ -294,6 +368,19 @@ export async function executeSubmissionModeration(params: {
     const seoDescription = shortDesc.slice(0, 160);
 
     if (!productId) {
+      const resolvedCategoryId = await resolvePrimaryCategoryUuid(
+        adminClient,
+        String(payload.primaryCategoryId ?? "")
+      );
+
+      if (!resolvedCategoryId) {
+        return {
+          ok: false,
+          error:
+            "No valid category found. Please create or seed categories first.",
+        };
+      }
+
       const { data: createdProduct, error: productError } = await adminClient
         .from("products")
         .insert({
@@ -312,7 +399,7 @@ export async function executeSubmissionModeration(params: {
           seo_description: seoDescription,
           website_url: canonical?.normalizedUrl ?? websiteUrl,
           canonical_domain: canonical?.canonicalDomain ?? "",
-          primary_category_id: String(payload.primaryCategoryId),
+          primary_category_id: resolvedCategoryId,
           pricing_model: String(payload.pricingModel ?? "freemium"),
           platforms: Array.isArray(payload.platforms) ? payload.platforms : ["web"],
           availability_status: String(payload.availabilityStatus ?? "live"),

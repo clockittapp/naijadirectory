@@ -6,8 +6,58 @@ import {
   isModerationDecisionRequiringNotes,
   isValidSubmissionTransition,
 } from "@/modules/submissions/lifecycle";
+import { DEV_PREVIEW_CATEGORIES } from "@/modules/products/dev-preview";
 import type { SubmissionRecord } from "@/modules/submissions/service";
 import type { SubmissionStatus, UserRole } from "@/types/domain";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function resolveCategoryUuid(
+  adminClient: ReturnType<typeof createSupabaseAdminClient>,
+  rawCategoryId: string
+): Promise<string> {
+  if (UUID_REGEX.test(rawCategoryId)) {
+    return rawCategoryId;
+  }
+  const preview = DEV_PREVIEW_CATEGORIES.find(
+    (c) => c.id === rawCategoryId || c.slug === rawCategoryId
+  );
+  const slug = preview?.slug ?? rawCategoryId.replace(/^cat-/, "");
+  const { data: existing } = await adminClient
+    .from("categories")
+    .select("id")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (existing?.id) return existing.id as string;
+
+  if (preview) {
+    const { data: created } = await adminClient
+      .from("categories")
+      .upsert(
+        {
+          name: preview.name,
+          slug: preview.slug,
+          description: preview.description,
+          icon: preview.icon,
+          is_active: true,
+          sort_order: preview.sort_order,
+        },
+        { onConflict: "slug" }
+      )
+      .select("id")
+      .single();
+    if (created?.id) return created.id as string;
+  }
+
+  const { data: firstCat } = await adminClient
+    .from("categories")
+    .select("id")
+    .order("sort_order", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return (firstCat?.id as string | undefined) ?? rawCategoryId;
+}
 
 export interface ModerationQueueItem extends SubmissionRecord {
   submitter?: {
@@ -113,6 +163,10 @@ export async function applyModerationDecision(params: {
       params.nextStatus === "published" ? "published" : "approved";
 
     if (!productId) {
+      const resolvedCategoryId = await resolveCategoryUuid(
+        adminClient,
+        String(payload.primaryCategoryId ?? "")
+      );
       const { data: createdProduct, error: productError } = await adminClient
         .from("products")
         .insert({
@@ -127,7 +181,7 @@ export async function applyModerationDecision(params: {
           ),
           website_url: canonical?.normalizedUrl ?? websiteUrl,
           canonical_domain: canonical?.canonicalDomain ?? "",
-          primary_category_id: String(payload.primaryCategoryId),
+          primary_category_id: resolvedCategoryId,
           pricing_model: String(payload.pricingModel ?? "freemium"),
           platforms: Array.isArray(payload.platforms)
             ? payload.platforms
