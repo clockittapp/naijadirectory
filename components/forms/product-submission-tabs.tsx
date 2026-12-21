@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Info, Rocket, Users } from "lucide-react";
+import { CheckCircle2, Info, Rocket, Sparkles, Users } from "lucide-react";
 import type { Category } from "@/types/domain";
+import type { FetchedProductMetadata } from "@/lib/metadata/fetch-product-metadata";
 import {
   submitCommunitySuggestionAction,
   submitFounderProductAction,
@@ -31,7 +32,95 @@ export function ProductSubmissionTabs({
   const [communityState, communityAction, communityPending] =
     React.useActionState(submitCommunitySuggestionAction, initialState);
 
+  // Shared auto-fill & controlled form state
+  const [lookupUrl, setLookupUrl] = React.useState("");
+  const [fetchingMeta, setFetchingMeta] = React.useState(false);
+  const [fetchError, setFetchError] = React.useState<string | null>(null);
+  const [fetchSuccess, setFetchSuccess] = React.useState<string | null>(null);
+
+  const [name, setName] = React.useState("");
+  const [websiteUrl, setWebsiteUrl] = React.useState("");
+  const [tagline, setTagline] = React.useState("");
+  const [shortDescription, setShortDescription] = React.useState("");
+  const [fullDescription, setFullDescription] = React.useState("");
+  const [primaryCategoryId, setPrimaryCategoryId] = React.useState("");
+  const [pricingModel, setPricingModel] = React.useState<
+    "free" | "freemium" | "paid" | "open_source" | "contact"
+  >("freemium");
+  const [platforms, setPlatforms] = React.useState<string[]>(["web"]);
+
   const activeState = tab === "founder" ? founderState : communityState;
+
+  function togglePlatform(platform: string) {
+    setPlatforms((prev) =>
+      prev.includes(platform)
+        ? prev.filter((p) => p !== platform)
+        : [...prev, platform]
+    );
+  }
+
+  async function handleAutoFill() {
+    const targetUrl = (lookupUrl || websiteUrl).trim();
+    if (!targetUrl) {
+      setFetchError("Paste your startup or product website URL first.");
+      return;
+    }
+
+    setFetchError(null);
+    setFetchSuccess(null);
+    setFetchingMeta(true);
+
+    try {
+      const response = await fetch("/api/products/fetch-metadata", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: targetUrl }),
+      });
+
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        data?: FetchedProductMetadata;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.ok || !payload.data) {
+        setFetchError(
+          payload.error ?? "Could not fetch details from that URL."
+        );
+        return;
+      }
+
+      const meta = payload.data;
+      setLookupUrl(meta.websiteUrl);
+      setWebsiteUrl(meta.websiteUrl);
+      setName(meta.name);
+      setTagline(meta.tagline);
+      setShortDescription(meta.shortDescription);
+      setFullDescription(meta.fullDescription);
+      setPricingModel(meta.pricingModel);
+      if (meta.platforms.length > 0) {
+        setPlatforms(meta.platforms);
+      }
+
+      if (meta.suggestedCategorySlug) {
+        const matched = categories.find(
+          (c) => c.slug === meta.suggestedCategorySlug
+        );
+        if (matched) {
+          setPrimaryCategoryId(matched.id);
+        }
+      }
+
+      const host = new URL(meta.websiteUrl).hostname.replace(/^www\./, "");
+      setFetchSuccess(
+        `Auto-filled product details from ${host}. Review and adjust anything below before submitting.`
+      );
+    } catch {
+      setFetchError("Network error while fetching product metadata.");
+    } finally {
+      setFetchingMeta(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -85,6 +174,52 @@ export function ProductSubmissionTabs({
         </button>
       </div>
 
+      {/* URL Auto-Fill Bar */}
+      <Card className="p-4 sm:p-5 bg-surface">
+        <div className="flex items-center gap-2 mb-1">
+          <Sparkles className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
+          <h2 className="font-display text-sm font-bold text-ink">
+            Quick Auto-Fill from Website URL
+          </h2>
+        </div>
+        <p className="text-xs text-ink-muted mb-3">
+          Paste your startup&apos;s website link and we&apos;ll automatically pull
+          your product name, tagline, descriptions, category, and platforms.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Input
+            type="url"
+            value={lookupUrl}
+            onChange={(e) => setLookupUrl(e.target.value)}
+            placeholder="https://yourstartup.com"
+            aria-label="Startup website URL to auto-fill"
+            className="flex-1"
+          />
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={fetchingMeta}
+            onClick={handleAutoFill}
+            className="shrink-0 gap-1.5 rounded-xl"
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {fetchingMeta ? "Fetching..." : "Fetch Details"}
+          </Button>
+        </div>
+
+        {fetchError && (
+          <p role="alert" className="mt-2.5 text-xs text-red-700">
+            {fetchError}
+          </p>
+        )}
+        {fetchSuccess && (
+          <p role="status" className="mt-2.5 text-xs text-emerald-800 font-medium">
+            {fetchSuccess}
+          </p>
+        )}
+      </Card>
+
       {activeState.error && (
         <div
           role="alert"
@@ -129,7 +264,13 @@ export function ProductSubmissionTabs({
                 <label className="block text-xs font-medium text-ink mb-1.5">
                   Product name *
                 </label>
-                <Input name="name" required placeholder="e.g. Paystack" />
+                <Input
+                  name="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Paystack"
+                />
               </div>
               <div>
                 <label className="block text-xs font-medium text-ink mb-1.5">
@@ -139,6 +280,8 @@ export function ProductSubmissionTabs({
                   name="websiteUrl"
                   type="url"
                   required
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
                   placeholder="https://yourproduct.com"
                 />
               </div>
@@ -152,6 +295,8 @@ export function ProductSubmissionTabs({
                 name="tagline"
                 required
                 maxLength={140}
+                value={tagline}
+                onChange={(e) => setTagline(e.target.value)}
                 placeholder="One-line summary of what your product does"
               />
             </div>
@@ -165,6 +310,8 @@ export function ProductSubmissionTabs({
                 required
                 rows={2}
                 maxLength={300}
+                value={shortDescription}
+                onChange={(e) => setShortDescription(e.target.value)}
                 placeholder="Brief overview shown in previews and search snippets..."
                 className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
               />
@@ -178,6 +325,8 @@ export function ProductSubmissionTabs({
                 name="fullDescription"
                 required
                 rows={4}
+                value={fullDescription}
+                onChange={(e) => setFullDescription(e.target.value)}
                 placeholder="Explain key features, who it is built for, and how it works..."
                 className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
               />
@@ -191,6 +340,8 @@ export function ProductSubmissionTabs({
                 <select
                   name="primaryCategoryId"
                   required
+                  value={primaryCategoryId}
+                  onChange={(e) => setPrimaryCategoryId(e.target.value)}
                   className="h-10 w-full rounded-xl border border-border-subtle bg-surface px-3 text-sm text-ink"
                 >
                   <option value="">Select category</option>
@@ -208,7 +359,17 @@ export function ProductSubmissionTabs({
                 </label>
                 <select
                   name="pricingModel"
-                  defaultValue="freemium"
+                  value={pricingModel}
+                  onChange={(e) =>
+                    setPricingModel(
+                      e.target.value as
+                        | "free"
+                        | "freemium"
+                        | "paid"
+                        | "open_source"
+                        | "contact"
+                    )
+                  }
                   className="h-10 w-full rounded-xl border border-border-subtle bg-surface px-3 text-sm text-ink"
                 >
                   <option value="free">Free</option>
@@ -250,7 +411,8 @@ export function ProductSubmissionTabs({
                       type="checkbox"
                       name="platforms"
                       value={platform}
-                      defaultChecked={platform === "web"}
+                      checked={platforms.includes(platform)}
+                      onChange={() => togglePlatform(platform)}
                       className="accent-emerald-deep"
                     />
                     <span className="uppercase font-mono">{platform}</span>
@@ -346,7 +508,13 @@ export function ProductSubmissionTabs({
                 <label className="block text-xs font-medium text-ink mb-1.5">
                   Product name *
                 </label>
-                <Input name="name" required placeholder="Product name" />
+                <Input
+                  name="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Product name"
+                />
               </div>
               <div>
                 <label className="block text-xs font-medium text-ink mb-1.5">
@@ -356,6 +524,8 @@ export function ProductSubmissionTabs({
                   name="websiteUrl"
                   type="url"
                   required
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
                   placeholder="https://example.com"
                 />
               </div>
@@ -368,6 +538,8 @@ export function ProductSubmissionTabs({
               <select
                 name="primaryCategoryId"
                 required
+                value={primaryCategoryId}
+                onChange={(e) => setPrimaryCategoryId(e.target.value)}
                 className="h-10 w-full rounded-xl border border-border-subtle bg-surface px-3 text-sm text-ink"
               >
                 <option value="">Select category</option>
@@ -387,6 +559,8 @@ export function ProductSubmissionTabs({
                 name="shortDescription"
                 required
                 rows={2}
+                value={shortDescription}
+                onChange={(e) => setShortDescription(e.target.value)}
                 placeholder="Short explanation of the digital product..."
                 className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
               />

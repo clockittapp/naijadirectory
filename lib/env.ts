@@ -9,8 +9,20 @@ export function getPublicSupabaseEnv() {
   return { url, anonKey };
 }
 
+const DEFAULT_APP_URL = "https://naijadirectory.vercel.app";
+
 export function getAppUrl(): string {
-  return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProdUrl) {
+    return `https://${vercelProdUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  return DEFAULT_APP_URL;
 }
 
 export function getServiceRoleKey(): string {
