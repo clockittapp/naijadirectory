@@ -7,10 +7,7 @@ import {
   Menu,
   X,
   Search,
-  ChevronDown,
   ChevronRight,
-  Plus,
-  Bell,
   Award,
   BookOpen,
   Layers,
@@ -20,9 +17,8 @@ import {
   BadgeCheck,
   User,
   ShieldCheck,
+  Grid2x2,
 } from "lucide-react";
-import { Avatar } from "@/components/ui/avatar";
-import { BrandLogo } from "@/components/ui/brand-logo";
 import type { SessionContext } from "@/modules/authentication/service";
 import { canAccessAdmin } from "@/lib/permissions/roles";
 
@@ -31,11 +27,16 @@ interface NavDrawerProps {
   unreadCount?: number;
 }
 
-export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
+const PRIMARY_LINKS = [
+  { href: "/launches", label: "Launches", icon: Rocket },
+  { href: "/explore", label: "Explore", icon: Compass },
+  { href: "/founders", label: "Founders", icon: Users },
+  { href: "/categories", label: "Categories", icon: Grid2x2 },
+] as const;
+
+export function NavDrawer({ session }: NavDrawerProps) {
   const [open, setOpen] = React.useState(false);
-  const [bestOpen, setBestOpen] = React.useState(true);
   const isAdmin = canAccessAdmin(session?.profile?.role);
-  const displayName = session?.profile?.display_name ?? "Builder";
 
   React.useEffect(() => {
     if (!open) return;
@@ -55,272 +56,162 @@ export function NavDrawer({ session, unreadCount = 0 }: NavDrawerProps) {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open navigation menu"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
+        aria-controls="mobile-nav-dropdown"
         className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink hover:bg-surface-muted transition-colors cursor-pointer"
       >
-        <Menu className="h-5 w-5" />
+        {open ? (
+          <X className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        )}
       </button>
 
       {open &&
         typeof document !== "undefined" &&
         createPortal(
-          <div
-            className="fixed inset-0 z-50 flex flex-col bg-surface overflow-y-auto"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
-          >
-          {/* Drawer Top Bar */}
-          <div className="flex h-16 items-center justify-between border-b border-border-subtle px-4 sm:px-6 shrink-0">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink hover:bg-surface-muted transition-colors cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="flex items-center"
-              >
-                <BrandLogo tone="light" size="sm" />
-              </Link>
-            </div>
+          <div className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col">
+            {/* Backdrop */}
+            <div
+              className="fixed inset-x-0 top-16 bottom-0 bg-obsidian/40 backdrop-blur-xs"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
 
-            <div className="flex items-center gap-2">
-              <Link
-                href="/dashboard/products/new"
-                onClick={() => setOpen(false)}
-                aria-label="Submit a product"
-                className="inline-flex h-9 items-center justify-center gap-1 rounded-full border border-border-subtle bg-surface px-3 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
-              >
-                <Plus className="h-4 w-4" />
-                <span className="hidden sm:inline">Submit</span>
-              </Link>
-
-              <Link
-                href={session ? "/dashboard/notifications" : "/auth/sign-in"}
-                onClick={() => setOpen(false)}
-                aria-label="Notifications"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface text-ink hover:bg-surface-muted transition-colors"
-              >
-                <Bell className="h-4 w-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-deep px-1 text-[10px] font-bold text-white">
-                    {unreadCount > 9 ? "9+" : unreadCount}
-                  </span>
-                )}
-              </Link>
-
-              {session ? (
-                <Link
-                  href="/profile"
-                  onClick={() => setOpen(false)}
-                  aria-label="My profile"
+            {/* Dropdown Panel */}
+            <div
+              id="mobile-nav-dropdown"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              className="relative z-10 w-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border-subtle bg-surface shadow-xl"
+            >
+              <div className="mx-auto w-full max-w-2xl px-4 py-4 sm:px-6 space-y-4">
+                {/* Primary Desktop-Equivalent Nav Links (always visible first) */}
+                <nav
+                  aria-label="Primary mobile navigation"
+                  className="grid grid-cols-1 divide-y divide-border-subtle/70"
                 >
-                  <Avatar
-                    src={session.profile?.avatar_url}
-                    name={displayName}
-                    size="sm"
-                  />
-                </Link>
-              ) : (
-                <Link
-                  href="/auth/sign-in"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex items-center rounded-full bg-emerald-deep px-3.5 py-1.5 text-xs font-semibold text-white"
+                  {PRIMARY_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between py-3 text-sm font-semibold text-ink hover:text-emerald-deep transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-3">
+                          <Icon className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
+                          {item.label}
+                        </span>
+                        <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                {/* Search */}
+                <form action="/explore" method="GET" onSubmit={() => setOpen(false)}>
+                  <div className="relative">
+                    <Search
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      name="q"
+                      placeholder="Search Nigerian products, APIs, founders..."
+                      aria-label="Search Nigerian products"
+                      className="h-10 w-full rounded-full border border-border-subtle bg-surface-muted/70 pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-emerald-deep"
+                    />
+                  </div>
+                </form>
+
+                {/* Secondary Links */}
+                <nav
+                  aria-label="More navigation"
+                  className="divide-y divide-border-subtle/70 border-t border-border-subtle"
                 >
-                  Sign in
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Drawer Body */}
-          <div className="mx-auto w-full max-w-2xl flex-1 px-5 py-6 space-y-6">
-            {/* Search */}
-            <form action="/explore" method="GET" onSubmit={() => setOpen(false)}>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  name="q"
-                  placeholder="Search Nigerian products, APIs, founders..."
-                  aria-label="Search Nigerian products"
-                  className="h-11 w-full rounded-full border border-border-subtle bg-surface-muted/70 pl-11 pr-4 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-emerald-deep"
-                />
-              </div>
-            </form>
-
-            {/* Best Products Accordion */}
-            <div>
-              <button
-                type="button"
-                onClick={() => setBestOpen((prev) => !prev)}
-                className="flex w-full items-center justify-between py-2 text-left font-display text-base font-bold text-ink cursor-pointer"
-              >
-                <span>Best Products</span>
-                <ChevronDown
-                  className={`h-4 w-4 text-ink-muted transition-transform ${
-                    bestOpen ? "rotate-0" : "-rotate-90"
-                  }`}
-                />
-              </button>
-
-              {bestOpen && (
-                <div className="mt-2 space-y-3 pl-1">
                   <Link
                     href="/explore?sort=most_upvoted"
                     onClick={() => setOpen(false)}
-                    className="flex items-start gap-3 rounded-2xl p-2 hover:bg-surface-muted transition-colors"
+                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F1FAD4] text-emerald-deep">
-                      <Award className="h-5 w-5" />
+                    <span className="inline-flex items-center gap-3">
+                      <Award className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      Top Upvoted Products
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-ink">
-                        Top Upvoted Products
-                      </p>
-                      <p className="text-xs text-ink-muted">
-                        Community-ranked Nigerian software and tools
-                      </p>
-                    </div>
+                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   </Link>
 
                   <Link
-                    href="/categories"
+                    href="/collections"
                     onClick={() => setOpen(false)}
-                    className="flex items-start gap-3 rounded-2xl p-2 hover:bg-surface-muted transition-colors"
+                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EA] text-emerald-deep">
-                      <Layers className="h-5 w-5" />
+                    <span className="inline-flex items-center gap-3">
+                      <Layers className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      Collections
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-ink">
-                        Categories
-                      </p>
-                      <p className="text-xs text-ink-muted">
-                        Fintech, Developer Tools, AI, EdTech &amp; more
-                      </p>
-                    </div>
+                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   </Link>
-                </div>
-              )}
+
+                  <Link
+                    href="/blog"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <BookOpen className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      Blog
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                  </Link>
+
+                  <Link
+                    href="/guidelines"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <BadgeCheck className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      Eligibility &amp; Guidelines
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                  </Link>
+
+                  <Link
+                    href={session ? "/profile" : "/auth/sign-in"}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <User className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      {session ? "My profile" : "Sign in"}
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                  </Link>
+
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between py-3 text-sm font-semibold text-emerald-deep"
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        Admin Dashboard
+                      </span>
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </nav>
+              </div>
             </div>
-
-            {/* Primary Nav Links */}
-            <nav
-              aria-label="Drawer navigation"
-              className="divide-y divide-border-subtle/70 border-t border-border-subtle"
-            >
-              <Link
-                href="/launches"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Rocket className="h-4 w-4 text-ink-muted" />
-                  Launches
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href="/explore"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Compass className="h-4 w-4 text-ink-muted" />
-                  Explore Directory
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href="/founders"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Users className="h-4 w-4 text-ink-muted" />
-                  Founders
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href="/collections"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Layers className="h-4 w-4 text-ink-muted" />
-                  Collections
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href="/blog"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <BookOpen className="h-4 w-4 text-ink-muted" />
-                  Blog
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href="/guidelines"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <BadgeCheck className="h-4 w-4 text-ink-muted" />
-                  Eligibility &amp; Guidelines
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              <Link
-                href={session ? "/profile" : "/auth/sign-in"}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 text-base font-semibold text-ink hover:text-emerald-deep transition-colors"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <User className="h-4 w-4 text-ink-muted" />
-                  {session ? "My profile" : "Sign in"}
-                </span>
-                <ChevronRight className="h-4 w-4 text-ink-muted" />
-              </Link>
-
-              {isAdmin && (
-                <Link
-                  href="/admin"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-4 text-base font-semibold text-emerald-deep"
-                >
-                  <span className="inline-flex items-center gap-3">
-                    <ShieldCheck className="h-4 w-4" />
-                    Admin Moderation
-                  </span>
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-              )}
-            </nav>
-          </div>
-        </div>,
+          </div>,
           document.body
         )}
     </>
