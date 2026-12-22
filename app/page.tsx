@@ -14,6 +14,7 @@ import { getCurrentSession } from "@/modules/authentication/service";
 import { getDirectoryOverview } from "@/modules/products/queries";
 import { getPublicLaunches } from "@/modules/launches/service";
 import { getUserNotifications } from "@/modules/notifications/service";
+import { getHomepageSponsoredSlot } from "@/modules/sponsored/service";
 import {
   getUserOwnedProductIds,
   getUserVotedProductIds,
@@ -33,10 +34,11 @@ import {
 import { LandingPage } from "@/components/landing/landing-page";
 
 export default async function HomePage() {
-  const [session, overview, launches] = await Promise.all([
+  const [session, overview, launches, sponsoredSlot] = await Promise.all([
     getCurrentSession(),
     getDirectoryOverview(),
     getPublicLaunches(),
+    getHomepageSponsoredSlot(),
   ]);
 
   if (!session) {
@@ -237,46 +239,51 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Sponsored Placement Slot */}
-        <section
-          aria-label="Sponsored placement"
-          className="mt-6 rounded-2xl border border-emerald-border bg-emerald-soft/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-        >
-          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <Image
-              src="/images/sponsored/lodgehere-logo.png"
-              alt="LodgeHere logo"
-              width={48}
-              height={48}
-              className="h-12 w-12 shrink-0 rounded-xl border border-emerald-border bg-surface object-cover"
-            />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">
-                  Sponsored
-                </span>
-                <span className="text-[11px] font-medium text-ink-muted">
-                  Featured Product
-                </span>
-              </div>
-              <h2 className="mt-1 font-display text-sm sm:text-base font-bold text-ink leading-snug">
-                LodgeHere — Accommodation Discovery Platform
-              </h2>
-              <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
-                LodgeHere makes finding your next place easier by connecting people with available accommodation and property owners in one convenient platform.
-              </p>
-            </div>
-          </div>
-          <a
-            href="https://www.lodgehere.com.ng/"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+        {/* Sponsored Placement Slot (editable from /admin/featured) */}
+        {sponsoredSlot && (
+          <section
+            aria-label="Sponsored placement"
+            className="mt-6 rounded-2xl border border-emerald-border bg-emerald-soft/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
           >
-            Visit LodgeHere
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </section>
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <Image
+                src={sponsoredSlot.logoUrl}
+                alt={`${sponsoredSlot.title} logo`}
+                width={48}
+                height={48}
+                unoptimized
+                className="h-12 w-12 shrink-0 rounded-xl border border-emerald-border bg-surface object-cover"
+              />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">
+                    {sponsoredSlot.badgeText}
+                  </span>
+                  {sponsoredSlot.labelText && (
+                    <span className="text-[11px] font-medium text-ink-muted">
+                      {sponsoredSlot.labelText}
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-1 font-display text-sm sm:text-base font-bold text-ink leading-snug">
+                  {sponsoredSlot.title}
+                </h2>
+                <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
+                  {sponsoredSlot.description}
+                </p>
+              </div>
+            </div>
+            <a
+              href={sponsoredSlot.ctaUrl}
+              target={sponsoredSlot.ctaUrl.startsWith("http") ? "_blank" : undefined}
+              rel={sponsoredSlot.ctaUrl.startsWith("http") ? "noopener noreferrer sponsored" : undefined}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+            >
+              {sponsoredSlot.ctaLabel}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </section>
+        )}
 
         {/* Newest Products */}
         {overview.newest.length > 0 && (

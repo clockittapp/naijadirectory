@@ -8,6 +8,10 @@ import {
   updateFeaturedPlacementOrder,
   type PlacementType,
 } from "@/modules/admin/featured";
+import {
+  saveHomepageSponsoredSlot,
+  type SponsoredSlotData,
+} from "@/modules/sponsored/service";
 
 export async function createFeaturedServerAction(params: {
   productId: string;
@@ -55,6 +59,20 @@ export async function updateFeaturedOrderServerAction(params: {
   const res = await updateFeaturedPlacementOrder({
     actorUserId: session.userId,
     ...params,
+  });
+
+  if (res.ok) {
+    revalidatePath("/admin/featured");
+    revalidatePath("/");
+  }
+  return res;
+}
+
+export async function saveSponsoredSlotServerAction(input: SponsoredSlotData) {
+  const session = await requireAdminPermission("manage_featured");
+  const res = await saveHomepageSponsoredSlot({
+    actorUserId: session.userId,
+    input,
   });
 
   if (res.ok) {
