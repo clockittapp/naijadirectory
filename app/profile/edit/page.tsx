@@ -38,7 +38,7 @@ export default async function EditProfilePage() {
           <UserCog className="h-5 w-5 text-emerald-deep" aria-hidden="true" />
           <div>
             <h1 className="font-display text-2xl font-bold text-ink">
-              Profile Details &amp; Picture
+              Edit Your Profile Details
             </h1>
             <p className="text-xs text-ink-muted mt-0.5">
               Update your display name, username, bio, links, and profile
