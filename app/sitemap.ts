@@ -3,7 +3,6 @@ import { buildCanonicalUrl } from "@/lib/seo";
 import { getPublicFounders } from "@/modules/founders/service";
 import { getPublicLaunches } from "@/modules/launches/service";
 import { getPublishedBlogPosts } from "@/modules/blog/service";
-import { getAllBlogPosts } from "@/modules/blog/posts";
 import {
   fetchPublishedCatalog,
   getActiveCategories,
@@ -71,13 +70,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: buildCanonicalUrl(`/blog/${post.slug}`),
-    lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T00:00:00Z`),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
     url: buildCanonicalUrl(`/blog/${post.slug}`),
     lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly",

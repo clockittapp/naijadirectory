@@ -53,6 +53,18 @@ export async function checkDuplicateCanonicalDomain(
   };
 }
 
+async function isUserSuspended(
+  supabase: NonNullable<Awaited<ReturnType<typeof createSupabaseServerClient>>>,
+  userId: string
+): Promise<boolean> {
+  const { data } = await supabase
+    .from("profiles")
+    .select("account_status")
+    .eq("id", userId)
+    .maybeSingle();
+  return data?.account_status === "suspended";
+}
+
 export async function createFounderSubmission(
   userId: string,
   input: FounderSubmissionInput
@@ -63,6 +75,13 @@ export async function createFounderSubmission(
       ok: false,
       error:
         "Supabase is not configured. Add your Supabase environment variables to submit products.",
+    };
+  }
+
+  if (await isUserSuspended(supabase, userId)) {
+    return {
+      ok: false,
+      error: "Your account is currently suspended and cannot submit products.",
     };
   }
 
@@ -121,6 +140,13 @@ export async function createCommunitySuggestion(
       ok: false,
       error:
         "Supabase is not configured. Add your Supabase environment variables to suggest products.",
+    };
+  }
+
+  if (await isUserSuspended(supabase, userId)) {
+    return {
+      ok: false,
+      error: "Your account is currently suspended and cannot submit suggestions.",
     };
   }
 
@@ -197,6 +223,13 @@ export async function createOwnershipClaim(
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
     return { ok: false, error: "Supabase is not configured." };
+  }
+
+  if (await isUserSuspended(supabase, userId)) {
+    return {
+      ok: false,
+      error: "Your account is currently suspended and cannot submit ownership claims.",
+    };
   }
 
   const { error } = await supabase.from("verification_records").insert({

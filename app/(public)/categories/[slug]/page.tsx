@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
 import {
+  getUserOwnedProductIds,
+  getUserVotedProductIds,
+} from "@/modules/community/service";
+import {
   getActiveCategories,
   searchDirectoryProducts,
 } from "@/modules/products/queries";
@@ -59,6 +63,11 @@ export default async function CategoryDetailPage({
   if (!category) {
     notFound();
   }
+
+  const [votedIds, ownedIds] = await Promise.all([
+    getUserVotedProductIds(session?.userId),
+    getUserOwnedProductIds(session?.userId),
+  ]);
 
   const structuredData = [
     buildBreadcrumbJsonLd([
@@ -126,6 +135,8 @@ export default async function CategoryDetailPage({
               <ProductCard
                 key={product.id}
                 product={product}
+                initialVoted={votedIds.has(product.id)}
+                isOwner={ownedIds.has(product.id)}
               />
             ))}
           </div>

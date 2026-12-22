@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentSession } from "@/modules/authentication/service";
-import { getUserVotedProductIds } from "@/modules/community/service";
+import {
+  getUserOwnedProductIds,
+  getUserVotedProductIds,
+} from "@/modules/community/service";
 import {
   getActiveCategories,
   searchDirectoryProducts,
@@ -54,7 +57,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
     }),
   ]);
 
-  const votedIds = await getUserVotedProductIds(session?.userId);
+  const [votedIds, ownedIds] = await Promise.all([
+    getUserVotedProductIds(session?.userId),
+    getUserOwnedProductIds(session?.userId),
+  ]);
 
   const isPreview = results.source === "dev_preview";
 
@@ -119,6 +125,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
                 key={product.id}
                 product={product}
                 initialVoted={votedIds.has(product.id)}
+                isOwner={ownedIds.has(product.id)}
               />
             ))}
           </div>

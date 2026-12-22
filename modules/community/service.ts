@@ -44,6 +44,24 @@ export async function getUserVotedProductIds(
   );
 }
 
+export async function getUserOwnedProductIds(
+  userId: string | null | undefined
+): Promise<Set<string>> {
+  if (!userId) return new Set();
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return new Set();
+
+  const { data } = await supabase
+    .from("product_owners")
+    .select("product_id")
+    .eq("profile_id", userId)
+    .eq("verification_status", "verified");
+
+  return new Set(
+    (data ?? []).map((row) => String((row as { product_id: string }).product_id))
+  );
+}
+
 export interface ProductReviewItem {
   id: string;
   product_id: string;

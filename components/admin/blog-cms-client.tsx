@@ -31,8 +31,10 @@ import {
 import {
   estimateBlogReadingTime,
   slugifyBlogTitle,
-  type AdminBlogPostRow,
-  type BlogPostInput,
+} from "@/modules/blog/helpers";
+import type {
+  AdminBlogPostRow,
+  BlogPostInput,
 } from "@/modules/blog/service";
 import type {
   BlogArticleSection,
@@ -1086,10 +1088,10 @@ export function BlogCmsClient({
             : ""
         }
         confirmLabel="Delete Post"
-        variant="danger"
-        loading={deleting}
+        destructive
+        isSubmitting={deleting}
         onConfirm={handleDeleteConfirm}
-        onClose={() => setDeleteTarget(null)}
+        onCancel={() => setDeleteTarget(null)}
       />
     </div>
   );

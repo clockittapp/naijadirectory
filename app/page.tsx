@@ -12,6 +12,10 @@ import { getCurrentSession } from "@/modules/authentication/service";
 import { getDirectoryOverview } from "@/modules/products/queries";
 import { getPublicLaunches } from "@/modules/launches/service";
 import { getUserNotifications } from "@/modules/notifications/service";
+import {
+  getUserOwnedProductIds,
+  getUserVotedProductIds,
+} from "@/modules/community/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -38,9 +42,12 @@ export default async function HomePage() {
     return <LandingPage overview={overview} launches={launches} />;
   }
 
-  const unreadCount = (await getUserNotifications(session.userId)).filter(
-    (n) => !n.read_at
-  ).length;
+  const [notifications, votedIds, ownedIds] = await Promise.all([
+    getUserNotifications(session.userId),
+    getUserVotedProductIds(session.userId),
+    getUserOwnedProductIds(session.userId),
+  ]);
+  const unreadCount = notifications.filter((n) => !n.read_at).length;
 
   const isPreview = overview.source === "dev_preview";
   const displayName = session?.profile?.display_name ?? "Builder";
@@ -173,6 +180,8 @@ export default async function HomePage() {
                   key={product.id}
                   product={product}
                   variant="featured"
+                  initialVoted={votedIds.has(product.id)}
+                  isOwner={ownedIds.has(product.id)}
                 />
               ))}
             </div>
@@ -185,6 +194,8 @@ export default async function HomePage() {
                     product={product}
                     rank={index + 3}
                     variant="row"
+                    initialVoted={votedIds.has(product.id)}
+                    isOwner={ownedIds.has(product.id)}
                   />
                 ))}
               </div>
@@ -231,6 +242,8 @@ export default async function HomePage() {
                   product={product}
                   rank={index + 1}
                   variant="row"
+                  initialVoted={votedIds.has(product.id)}
+                  isOwner={ownedIds.has(product.id)}
                 />
               ))}
             </div>
@@ -283,6 +296,8 @@ export default async function HomePage() {
                   product={product}
                   rank={index + 1}
                   variant="row"
+                  initialVoted={votedIds.has(product.id)}
+                  isOwner={ownedIds.has(product.id)}
                 />
               ))}
             </div>
