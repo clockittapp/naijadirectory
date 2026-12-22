@@ -69,7 +69,8 @@ export async function getPublicFounders(): Promise<PublicFounderProfile[]> {
     .select(
       "id, username, display_name, avatar_url, bio, location, website_url, social_links, is_verified"
     )
-    .in("role", ["founder", "admin", "moderator"])
+    .in("role", ["member", "founder", "admin", "moderator"])
+    .order("is_verified", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(50);
 

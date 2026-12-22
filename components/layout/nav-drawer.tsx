@@ -14,7 +14,6 @@ import {
   Rocket,
   Compass,
   Users,
-  BadgeCheck,
   User,
   ShieldCheck,
   Grid2x2,
@@ -171,29 +170,19 @@ export function NavDrawer({ session }: NavDrawerProps) {
                     <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                   </Link>
 
-                  <Link
-                    href="/guidelines"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <BadgeCheck className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      Eligibility &amp; Guidelines
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href={session ? "/profile" : "/auth/sign-in"}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <User className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      {session ? "My profile" : "Sign in"}
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                  </Link>
+                  {!session && (
+                    <Link
+                      href="/auth/sign-in"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <User className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                        Sign in
+                      </span>
+                      <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                    </Link>
+                  )}
 
                   {isAdmin && (
                     <Link

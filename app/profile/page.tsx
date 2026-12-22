@@ -173,6 +173,17 @@ export default async function ProfilePage() {
               aria-hidden="true"
             />
           </Link>
+
+          <Link
+            href="/guidelines"
+            className="group flex items-center justify-between py-4 text-sm font-semibold text-ink hover:text-emerald-deep transition-colors"
+          >
+            <span>Eligibility &amp; Guidelines</span>
+            <ChevronRight
+              className="h-4 w-4 text-ink-muted group-hover:text-emerald-deep transition-colors"
+              aria-hidden="true"
+            />
+          </Link>
         </nav>
 
         {/* Sign Out at Bottom */}
