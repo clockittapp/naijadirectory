@@ -35,18 +35,6 @@ export function SiteHeader({ session, unreadCount = 0 }: SiteHeaderProps) {
             aria-label="Main navigation"
           >
             <Link
-              href="/launches"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
-            >
-              Launches
-            </Link>
-            <Link
-              href="/explore"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
-            >
-              Explore
-            </Link>
-            <Link
               href="/founders"
               className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
             >
@@ -57,6 +45,24 @@ export function SiteHeader({ session, unreadCount = 0 }: SiteHeaderProps) {
               className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
             >
               Categories
+            </Link>
+            <Link
+              href="/blog"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
+            >
+              Blog
+            </Link>
+            <Link
+              href="/collections"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
+            >
+              Collections
+            </Link>
+            <Link
+              href="/explore?sort=most_upvoted"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors"
+            >
+              Top Voted Products
             </Link>
           </nav>
         </div>

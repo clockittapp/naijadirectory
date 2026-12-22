@@ -11,8 +11,6 @@ import {
   Award,
   BookOpen,
   Layers,
-  Rocket,
-  Compass,
   Users,
   User,
   ShieldCheck,
@@ -26,11 +24,16 @@ interface NavDrawerProps {
   unreadCount?: number;
 }
 
-const PRIMARY_LINKS = [
-  { href: "/launches", label: "Launches", icon: Rocket },
-  { href: "/explore", label: "Explore", icon: Compass },
+const NAV_LINKS = [
   { href: "/founders", label: "Founders", icon: Users },
   { href: "/categories", label: "Categories", icon: Grid2x2 },
+  { href: "/blog", label: "Blog", icon: BookOpen },
+  { href: "/collections", label: "Collections", icon: Layers },
+  {
+    href: "/explore?sort=most_upvoted",
+    label: "Top Voted Products",
+    icon: Award,
+  },
 ] as const;
 
 export function NavDrawer({ session }: NavDrawerProps) {
@@ -88,31 +91,7 @@ export function NavDrawer({ session }: NavDrawerProps) {
               className="relative z-10 w-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border-subtle bg-surface shadow-xl"
             >
               <div className="mx-auto w-full max-w-2xl px-4 py-4 sm:px-6 space-y-4">
-                {/* Primary Desktop-Equivalent Nav Links (always visible first) */}
-                <nav
-                  aria-label="Primary mobile navigation"
-                  className="grid grid-cols-1 divide-y divide-border-subtle/70"
-                >
-                  {PRIMARY_LINKS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center justify-between py-3 text-sm font-semibold text-ink hover:text-emerald-deep transition-colors"
-                      >
-                        <span className="inline-flex items-center gap-3">
-                          <Icon className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
-                          {item.label}
-                        </span>
-                        <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      </Link>
-                    );
-                  })}
-                </nav>
-
-                {/* Search */}
+                {/* Search at Top */}
                 <form action="/explore" method="GET" onSubmit={() => setOpen(false)}>
                   <div className="relative">
                     <Search
@@ -129,46 +108,28 @@ export function NavDrawer({ session }: NavDrawerProps) {
                   </div>
                 </form>
 
-                {/* Secondary Links */}
+                {/* Navigation Links */}
                 <nav
-                  aria-label="More navigation"
-                  className="divide-y divide-border-subtle/70 border-t border-border-subtle"
+                  aria-label="Drawer navigation"
+                  className="divide-y divide-border-subtle/70"
                 >
-                  <Link
-                    href="/explore?sort=most_upvoted"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <Award className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      Top Upvoted Products
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href="/collections"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <Layers className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      Collections
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href="/blog"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <BookOpen className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                      Blog
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
-                  </Link>
+                  {NAV_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between py-3 text-sm font-medium text-ink hover:text-emerald-deep transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-3">
+                          <Icon className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
+                          {item.label}
+                        </span>
+                        <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
 
                   {!session && (
                     <Link
