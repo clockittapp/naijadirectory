@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin, ArrowUpRight, BadgeCheck } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { getPublicFounders } from "@/modules/founders/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import {
@@ -67,55 +66,35 @@ export default async function FoundersPage() {
           digital platforms.
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-t border-border-subtle pt-4">
           {founders.map((founder) => (
             <Link
               key={founder.id}
               href={`/founders/${founder.username}`}
-              className="group block"
+              className="group flex items-center gap-2.5 rounded-xl px-2 py-2 hover:bg-surface-muted/70 transition-colors min-w-0"
             >
-              <Card className="h-full p-5 transition-all group-hover:border-emerald-deep/40 group-hover:shadow-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Avatar
-                      src={founder.avatar_url}
-                      name={founder.display_name}
-                      size="md"
-                      className="h-12 w-12 text-base"
+              <Avatar
+                src={founder.avatar_url}
+                name={founder.display_name}
+                size="sm"
+                className="h-9 w-9 shrink-0 text-xs"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1">
+                  <span className="truncate text-sm font-semibold text-ink group-hover:text-emerald-deep transition-colors">
+                    {founder.display_name}
+                  </span>
+                  {founder.is_verified && (
+                    <BadgeCheck
+                      className="h-3.5 w-3.5 shrink-0 text-emerald-deep"
+                      aria-label="Verified founder"
                     />
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <h2 className="font-display text-base font-bold text-ink group-hover:text-emerald-deep transition-colors">
-                          {founder.display_name}
-                        </h2>
-                        {founder.is_verified && (
-                          <BadgeCheck
-                            className="h-4 w-4 shrink-0 text-emerald-deep"
-                            aria-label="Verified founder"
-                          />
-                        )}
-                      </div>
-                      <p className="font-mono text-xs text-ink-muted">
-                        @{founder.username}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-emerald-deep" />
+                  )}
                 </div>
-
-                {founder.bio && (
-                  <p className="mt-3 text-xs text-ink-muted line-clamp-2 leading-relaxed">
-                    {founder.bio}
-                  </p>
-                )}
-
-                {founder.location && (
-                  <p className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
-                    <MapPin className="h-3 w-3" />
-                    {founder.location}
-                  </p>
-                )}
-              </Card>
+                <p className="truncate font-mono text-[11px] text-ink-muted">
+                  @{founder.username}
+                </p>
+              </div>
             </Link>
           ))}
         </div>

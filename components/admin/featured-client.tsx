@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -135,7 +135,7 @@ export function FeaturedManagementClient({
                   <Link
                     href={`/products/${item.productSlug}`}
                     target="_blank"
-                    className="font-display text-base font-bold text-ink hover:text-emerald-deep"
+                    className="font-display text-base font-bold text-ink hover:text-emerald-deep break-words"
                   >
                     {item.productName}
                   </Link>
@@ -147,10 +147,10 @@ export function FeaturedManagementClient({
                   </Badge>
                 </div>
                 {item.title && (
-                  <p className="text-xs font-semibold text-ink">{item.title}</p>
+                  <p className="text-xs font-semibold text-ink break-words">{item.title}</p>
                 )}
                 {item.note && (
-                  <p className="text-xs text-ink-muted">{item.note}</p>
+                  <p className="text-xs text-ink-muted break-words">{item.note}</p>
                 )}
                 <p className="text-[11px] text-ink-muted">
                   Order #{item.sort_order} Â· Starts{" "}
@@ -253,25 +253,27 @@ export function FeaturedManagementClient({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-ink mb-1">
-                  Start Date
+                  Start Date &amp; Time
                 </label>
                 <Input
                   type="datetime-local"
                   value={startsAt}
                   onChange={(e) => setStartsAt(e.target.value)}
+                  className="px-3 text-xs"
                 />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-ink mb-1">
-                  End Date
+                  End Date &amp; Time
                 </label>
                 <Input
                   type="datetime-local"
                   value={endsAt}
                   onChange={(e) => setEndsAt(e.target.value)}
+                  className="px-3 text-xs"
                 />
               </div>
             </div>
@@ -290,7 +292,7 @@ export function FeaturedManagementClient({
             <Button
               type="submit"
               variant="emerald"
-              size="sm"
+              size="md"
               disabled={saving || publishedProducts.length === 0}
               className="w-full"
             >

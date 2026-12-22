@@ -302,11 +302,11 @@ export function UsersManagementClient({
                       {new Date(u.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-1.5">
+                      <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
                         <Link
                           href={`/founders/${u.username}`}
                           target="_blank"
-                          className="rounded-full border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-ink hover:bg-surface-muted"
+                          className="rounded-full border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-ink hover:bg-surface-muted whitespace-nowrap"
                         >
                           Profile
                         </Link>
@@ -319,9 +319,9 @@ export function UsersManagementClient({
                               u.is_verified ? "unverify" : "verify"
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-full border border-emerald-border px-2.5 py-1 text-[11px] font-semibold text-emerald-deep hover:bg-emerald-soft cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full border border-emerald-border px-2.5 py-1 text-[11px] font-semibold text-emerald-deep hover:bg-emerald-soft cursor-pointer whitespace-nowrap"
                         >
-                          <UserCheck className="h-3 w-3" />
+                          <UserCheck className="h-3 w-3 shrink-0" />
                           {u.is_verified ? "Unverify" : "Verify"}
                         </button>
                         {u.account_status === "active" ? (
@@ -336,9 +336,9 @@ export function UsersManagementClient({
                                 label: u.display_name,
                               })
                             }
-                            className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100 cursor-pointer whitespace-nowrap"
                           >
-                            <ShieldAlert className="h-3 w-3" />
+                            <ShieldAlert className="h-3 w-3 shrink-0" />
                             Suspend
                           </button>
                         ) : (
@@ -346,7 +346,7 @@ export function UsersManagementClient({
                             type="button"
                             disabled={busy}
                             onClick={() => handleUserAction(u.id, "reactivate")}
-                            className="rounded-full bg-emerald-deep px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-forest cursor-pointer"
+                            className="rounded-full bg-emerald-deep px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-forest cursor-pointer whitespace-nowrap"
                           >
                             Reactivate
                           </button>

@@ -197,14 +197,14 @@ export function FeaturedManagementClient({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-ink mb-1">Start Date</label>
-                <Input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} />
+                <label className="block text-xs font-semibold text-ink mb-1">Start Date &amp; Time</label>
+                <Input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="px-3 text-xs" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-ink mb-1">End Date</label>
-                <Input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
+                <label className="block text-xs font-semibold text-ink mb-1">End Date &amp; Time</label>
+                <Input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="px-3 text-xs" />
               </div>
             </div>
 
@@ -213,7 +213,7 @@ export function FeaturedManagementClient({
               <Input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} />
             </div>
 
-            <Button type="submit" variant="emerald" size="sm" disabled={saving || publishedProducts.length === 0} className="w-full">
+            <Button type="submit" variant="emerald" size="md" disabled={saving || publishedProducts.length === 0} className="w-full">
               Add Featured Placement
             </Button>
           </form>

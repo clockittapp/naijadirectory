@@ -8,7 +8,6 @@ import {
   X,
   Search,
   ChevronRight,
-  Award,
   BookOpen,
   Layers,
   Users,
@@ -29,11 +28,6 @@ const NAV_LINKS = [
   { href: "/categories", label: "Categories", icon: Grid2x2 },
   { href: "/blog", label: "Blog", icon: BookOpen },
   { href: "/collections", label: "Collections", icon: Layers },
-  {
-    href: "/explore?sort=most_upvoted",
-    label: "Top Voted Products",
-    icon: Award,
-  },
 ] as const;
 
 export function NavDrawer({ session }: NavDrawerProps) {
