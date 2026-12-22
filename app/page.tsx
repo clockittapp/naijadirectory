@@ -3,6 +3,7 @@ import {
   Search,
   SlidersHorizontal,
   Mail,
+  Megaphone,
   MessageSquare,
   ChevronUp,
   Plus,
@@ -21,7 +22,6 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ScrollToTopButton } from "@/components/layout/scroll-to-top-button";
 import { Badge } from "@/components/ui/badge";
-import { Avatar } from "@/components/ui/avatar";
 import { ProductCard } from "@/components/products/product-card";
 import {
   buildItemListJsonLd,
@@ -88,27 +88,13 @@ export default async function HomePage() {
       >
         {/* Hero Header with Inset Search Bar */}
         <section className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 text-ink">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-xs font-medium text-ink-muted">
-                {session ? `Hey ${displayName}!` : "Welcome to NaijaDirectory"}
-              </p>
-              <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink max-w-md leading-tight">
-                Let&apos;s find your best Nigerian product!
-              </h1>
-            </div>
-
-            <Link
-              href={session ? "/dashboard/profile" : "/auth/sign-in"}
-              aria-label={session ? "My profile" : "Sign in"}
-              className="shrink-0 rounded-full ring-1 ring-border-subtle hover:ring-emerald-deep transition-all"
-            >
-              <Avatar
-                src={session?.profile?.avatar_url}
-                name={displayName}
-                size="md"
-              />
-            </Link>
+          <div>
+            <p className="text-xs font-medium text-ink-muted">
+              {session ? `Hey ${displayName}!` : "Welcome to NaijaDirectory"}
+            </p>
+            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink max-w-md leading-tight">
+              Let&apos;s find your best Nigerian product!
+            </h1>
           </div>
 
           <form
@@ -250,26 +236,34 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Inline Digest Banner */}
-        <section className="mt-6 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Sponsored Placement Slot */}
+        <section
+          aria-label="Sponsored placement"
+          className="mt-6 rounded-2xl border border-dashed border-emerald-border bg-emerald-soft/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
           <div className="flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-soft text-emerald-deep border border-emerald-border">
-              <Mail className="h-4 w-4" aria-hidden="true" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-emerald-deep border border-emerald-border">
+              <Megaphone className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-display text-sm font-bold text-ink">
-                Get the best Nigerian launches in your inbox
-              </h2>
-              <p className="text-xs text-ink-muted">
-                Weekly digest of verified SaaS, APIs, and founder launches.
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">
+                  Sponsored
+                </span>
+                <h2 className="font-display text-sm font-bold text-ink">
+                  Featured product slot
+                </h2>
+              </div>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                Reserved for promoted Nigerian apps, SaaS tools, and launches.
               </p>
             </div>
           </div>
           <Link
-            href={session ? "/dashboard/settings" : "/auth/sign-up"}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+            href="/dashboard/products"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-emerald-border bg-surface px-4 py-2 text-xs font-semibold text-emerald-deep hover:bg-emerald-soft transition-colors"
           >
-            Subscribe
+            Promote your product
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>
@@ -383,6 +377,30 @@ export default async function HomePage() {
             </div>
           </section>
         )}
+
+        {/* Inline Digest Banner (placed directly before Top Product Categories & Footer) */}
+        <section className="mt-8 rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-soft text-emerald-deep border border-emerald-border">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-sm font-bold text-ink">
+                Get the best Nigerian launches in your inbox
+              </h2>
+              <p className="text-xs text-ink-muted">
+                Weekly digest of verified SaaS, APIs, and founder launches.
+              </p>
+            </div>
+          </div>
+          <Link
+            href={session ? "/dashboard/settings" : "/auth/sign-up"}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+          >
+            Subscribe
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
       </main>
 
       <SiteFooter />

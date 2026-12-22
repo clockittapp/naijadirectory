@@ -99,9 +99,11 @@ export function ProductCard({
             </span>
             <Link
               href={`/products/${product.slug}#feedback`}
-              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
+              prefetch={false}
+              aria-label={`Give feedback on ${product.name}`}
+              className="pointer-events-auto relative z-20 inline-flex min-h-[28px] items-center gap-1 whitespace-nowrap rounded-full border border-border-subtle bg-surface px-3 py-1 text-[11px] font-semibold text-ink-muted hover:border-emerald-deep/50 hover:bg-emerald-soft hover:text-emerald-deep active:scale-95 transition-all"
             >
-              <MessageSquare className="h-3 w-3" aria-hidden="true" />
+              <MessageSquare className="h-3 w-3 shrink-0" aria-hidden="true" />
               Feedback
             </Link>
           </div>
@@ -109,7 +111,7 @@ export function ProductCard({
           <Link
             href={`/products/${product.slug}`}
             aria-label={`Open ${product.name}`}
-            className="pointer-events-auto relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-ink hover:border-emerald-deep hover:text-emerald-deep transition-colors"
+            className="pointer-events-auto relative z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-ink hover:border-emerald-deep hover:text-emerald-deep transition-colors"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -203,9 +205,11 @@ export function ProductCard({
               ))}
             <Link
               href={`/products/${product.slug}#feedback`}
-              className="pointer-events-auto relative z-10 inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted hover:border-emerald-deep/40 hover:text-emerald-deep active:scale-95 transition-all ml-0.5"
+              prefetch={false}
+              aria-label={`Give feedback on ${product.name}`}
+              className="pointer-events-auto relative z-20 inline-flex min-h-[28px] items-center gap-1 whitespace-nowrap rounded-full border border-border-subtle bg-surface px-3 py-1 text-[11px] font-semibold text-ink-muted hover:border-emerald-deep/50 hover:bg-emerald-soft hover:text-emerald-deep active:scale-95 transition-all ml-0.5"
             >
-              <MessageSquare className="h-3 w-3" aria-hidden="true" />
+              <MessageSquare className="h-3 w-3 shrink-0" aria-hidden="true" />
               Feedback
             </Link>
             <a
@@ -213,9 +217,9 @@ export function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${product.name} website (opens in a new tab)`}
-              className="pointer-events-auto relative z-10 inline-flex items-center gap-0.5 text-[11px] font-medium text-ink-muted hover:text-emerald-deep ml-1"
+              className="pointer-events-auto relative z-20 inline-flex min-h-[28px] items-center gap-0.5 whitespace-nowrap px-1.5 text-[11px] font-medium text-ink-muted hover:text-emerald-deep"
             >
-              Visit <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              Visit <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>

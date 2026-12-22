@@ -43,4 +43,21 @@ describe("URL Metadata Extraction & SSRF Protection", () => {
     expect(meta.platforms).toContain("android");
     expect(meta.platforms).toContain("api");
   });
+
+  it("prefers apple-touch-icon or icon link for logoUrl when available", () => {
+    const html = `
+      <!doctype html>
+      <html>
+        <head>
+          <title>PayNaija</title>
+          <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+          <meta property="og:image" content="/og-banner.png" />
+        </head>
+        <body></body>
+      </html>
+    `;
+
+    const meta = extractProductMetadataFromHtml(html, "https://paynaija.ng/");
+    expect(meta.logoUrl).toBe("https://paynaija.ng/icons/apple-touch-icon.png");
+  });
 });

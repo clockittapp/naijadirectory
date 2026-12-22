@@ -181,6 +181,7 @@ export async function applyModerationDecision(params: {
           ),
           website_url: canonical?.normalizedUrl ?? websiteUrl,
           canonical_domain: canonical?.canonicalDomain ?? "",
+          logo_url: payload.logoUrl ? String(payload.logoUrl) : null,
           primary_category_id: resolvedCategoryId,
           pricing_model: String(payload.pricingModel ?? "freemium"),
           platforms: Array.isArray(payload.platforms)

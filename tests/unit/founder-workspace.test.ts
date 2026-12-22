@@ -73,6 +73,7 @@ describe("Public Founder Privacy & Directory Effectiveness", () => {
       location: "Abuja",
       website_url: null,
       social_links: { x: "tundedev" },
+      is_verified: true,
       email: "private@example.com",
       role: "founder",
     };
@@ -84,6 +85,7 @@ describe("Public Founder Privacy & Directory Effectiveness", () => {
     expect("email" in publicProfile).toBe(false);
     expect("role" in publicProfile).toBe(false);
     expect(publicProfile.username).toBe("tunde_dev");
+    expect(publicProfile.is_verified).toBe(true);
   });
 
   it("retrieves founder directory and resolves unknown usernames to null", async () => {

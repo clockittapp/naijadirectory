@@ -47,6 +47,13 @@ export const founderSubmissionSchema = z.object({
     .min(15, "Explain the Nigerian founder or builder connection.")
     .max(600),
   companyName: z.string().trim().max(100).optional(),
+  logoUrl: z
+    .string()
+    .trim()
+    .optional()
+    .refine((val) => !val || canonicalizeProductUrl(val) !== null, {
+      message: "Logo URL must be a valid http(s) URL.",
+    }),
   demoVideoUrl: z
     .string()
     .trim()
@@ -79,6 +86,13 @@ export const communitySuggestionSchema = z.object({
     .min(15, "Provide a short explanation of what the product does.")
     .max(300),
   primaryCategoryId: z.string().min(1, "Select a suggested category."),
+  logoUrl: z
+    .string()
+    .trim()
+    .optional()
+    .refine((val) => !val || canonicalizeProductUrl(val) !== null, {
+      message: "Logo URL must be a valid http(s) URL.",
+    }),
   nigerianConnectionType: z.enum([
     "nigerian_founded",
     "nigerian_built",

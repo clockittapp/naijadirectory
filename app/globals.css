@@ -65,3 +65,27 @@
 .dark-grid-bg {
   background-color: var(--color-surface);
 }
+
+/* Lightweight CSS-only liquid glass in brand green, white & black */
+.liquid-glass-backdrop {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(15, 81, 50, 0.12), transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(13, 17, 14, 0.06), transparent 38%),
+    radial-gradient(circle at 50% 65%, rgba(196, 226, 208, 0.24), transparent 48%);
+}
+
+.liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(233, 245, 238, 0.56) 55%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(15, 81, 50, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(13, 17, 14, 0.04),
+    0 10px 28px rgba(13, 17, 14, 0.06);
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  BadgeCheck,
   Bell,
   ChevronRight,
   LogOut,
@@ -17,7 +18,6 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "My Profile",
@@ -40,12 +40,12 @@ export default async function ProfilePage() {
   const role = session.profile?.role ?? "member";
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col">
+    <div className="min-h-screen bg-canvas liquid-glass-backdrop flex flex-col">
       <SiteHeader session={session} unreadCount={unreadCount} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 space-y-6">
         {/* Profile Header Card */}
-        <Card className="p-6">
+        <section className="liquid-glass-card rounded-2xl p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <Avatar
@@ -58,6 +58,14 @@ export default async function ProfilePage() {
                   <h1 className="font-display text-xl font-bold text-ink">
                     {displayName}
                   </h1>
+                  {session.profile?.is_verified && (
+                    <span title="Verified account">
+                      <BadgeCheck
+                        className="h-5 w-5 shrink-0 text-emerald-deep"
+                        aria-label="Verified account"
+                      />
+                    </span>
+                  )}
                   <Badge variant="emerald" className="uppercase">
                     {role}
                   </Badge>
@@ -79,7 +87,7 @@ export default async function ProfilePage() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/founders/${username}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-border bg-white/75 px-4 py-2 text-xs font-semibold text-ink hover:bg-white hover:border-emerald-deep/40 transition-colors"
                 >
                   Public profile
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -87,12 +95,12 @@ export default async function ProfilePage() {
               </div>
             )}
           </div>
-        </Card>
+        </section>
 
         {/* Quick Workspace Shortcuts */}
         <div className="grid grid-cols-3 gap-3">
-          <Link href="/dashboard/products" className="block">
-            <Card className="p-4 hover:border-emerald-deep/40 transition-colors h-full">
+          <Link href="/dashboard/products" className="block group">
+            <div className="liquid-glass-card rounded-2xl p-4 hover:border-emerald-deep/40 transition-colors h-full">
               <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span>Products</span>
                 <Package className="h-4 w-4 text-emerald-deep" />
@@ -100,11 +108,11 @@ export default async function ProfilePage() {
               <p className="mt-2 font-display text-xl font-bold text-ink">
                 {stats.productCount}
               </p>
-            </Card>
+            </div>
           </Link>
 
-          <Link href="/dashboard/launches" className="block">
-            <Card className="p-4 hover:border-emerald-deep/40 transition-colors h-full">
+          <Link href="/dashboard/launches" className="block group">
+            <div className="liquid-glass-card rounded-2xl p-4 hover:border-emerald-deep/40 transition-colors h-full">
               <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span>Launches</span>
                 <Rocket className="h-4 w-4 text-emerald-deep" />
@@ -112,11 +120,11 @@ export default async function ProfilePage() {
               <p className="mt-2 font-display text-xl font-bold text-ink">
                 {stats.launchCount}
               </p>
-            </Card>
+            </div>
           </Link>
 
-          <Link href="/dashboard/notifications" className="block">
-            <Card className="p-4 hover:border-emerald-deep/40 transition-colors h-full">
+          <Link href="/dashboard/notifications" className="block group">
+            <div className="liquid-glass-card rounded-2xl p-4 hover:border-emerald-deep/40 transition-colors h-full">
               <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span>Unread</span>
                 <Bell className="h-4 w-4 text-emerald-deep" />
@@ -124,7 +132,7 @@ export default async function ProfilePage() {
               <p className="mt-2 font-display text-xl font-bold text-ink">
                 {unreadCount}
               </p>
-            </Card>
+            </div>
           </Link>
         </div>
 
@@ -168,11 +176,11 @@ export default async function ProfilePage() {
         </nav>
 
         {/* Sign Out at Bottom */}
-        <div className="pt-2">
+        <div className="flex justify-center pt-2">
           <form action={signOutAction}>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-xs font-semibold text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-5 py-2.5 text-xs font-semibold text-red-700 hover:bg-red-600 hover:border-red-600 hover:text-white transition-colors cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign out

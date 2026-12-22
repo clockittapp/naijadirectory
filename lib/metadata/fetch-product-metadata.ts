@@ -302,8 +302,9 @@ export function extractProductMetadataFromHtml(
   );
 
   const logoCandidate =
+    extractIconHref(html) ??
     extractMetaContent(html, "og:image") ??
-    extractIconHref(html);
+    "/favicon.ico";
   const logoUrl = resolveAbsoluteUrl(logoCandidate, websiteUrl);
 
   const corpus = `${name} ${tagline} ${shortDescription} ${fullDescription}`;

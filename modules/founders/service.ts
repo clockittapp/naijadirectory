@@ -16,6 +16,7 @@ export interface PublicFounderProfile {
   location: string | null;
   website_url: string | null;
   social_links: Record<string, string>;
+  is_verified?: boolean;
   products: ProductSummary[];
   source: "supabase" | "dev_preview";
 }
@@ -42,6 +43,7 @@ export function toPublicFounderSummary(row: {
   location: string | null;
   website_url: string | null;
   social_links: Record<string, string> | null;
+  is_verified?: boolean | null;
 }): Omit<PublicFounderProfile, "products" | "source"> {
   return {
     id: row.id,
@@ -52,6 +54,7 @@ export function toPublicFounderSummary(row: {
     location: row.location,
     website_url: row.website_url,
     social_links: row.social_links ?? {},
+    is_verified: Boolean(row.is_verified),
   };
 }
 
@@ -64,7 +67,7 @@ export async function getPublicFounders(): Promise<PublicFounderProfile[]> {
   const { data, error } = await supabase
     .from("profiles")
     .select(
-      "id, username, display_name, avatar_url, bio, location, website_url, social_links"
+      "id, username, display_name, avatar_url, bio, location, website_url, social_links, is_verified"
     )
     .in("role", ["founder", "admin", "moderator"])
     .order("created_at", { ascending: false })
@@ -94,7 +97,7 @@ export async function getPublicFounderByUsername(
   const { data: profile, error } = await supabase
     .from("profiles")
     .select(
-      "id, username, display_name, avatar_url, bio, location, website_url, social_links"
+      "id, username, display_name, avatar_url, bio, location, website_url, social_links, is_verified"
     )
     .eq("username", normalized)
     .maybeSingle();

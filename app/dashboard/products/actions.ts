@@ -40,6 +40,7 @@ export async function submitFounderProductAction(
     nigerianConnectionType: formData.get("nigerianConnectionType"),
     nigerianConnectionDescription: formData.get("nigerianConnectionDescription"),
     companyName: formData.get("companyName") || undefined,
+    logoUrl: formData.get("logoUrl") || undefined,
     demoVideoUrl: formData.get("demoVideoUrl") || undefined,
     confirmedPublishable: formData.get("confirmedPublishable") === "on",
     declaredAuthorized: formData.get("declaredAuthorized") === "on",
@@ -75,6 +76,7 @@ export async function submitCommunitySuggestionAction(
     websiteUrl: formData.get("websiteUrl"),
     shortDescription: formData.get("shortDescription"),
     primaryCategoryId: formData.get("primaryCategoryId"),
+    logoUrl: formData.get("logoUrl") || undefined,
     nigerianConnectionType: formData.get("nigerianConnectionType"),
     nigerianConnectionDescription: formData.get("nigerianConnectionDescription"),
   });

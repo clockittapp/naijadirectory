@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Globe, Info, Rocket, Users } from "lucide-react";
+import { CheckCircle2, Globe, Info, Rocket, Trash2, Upload, Users } from "lucide-react";
 import type { Category } from "@/types/domain";
 import type { FetchedProductMetadata } from "@/lib/metadata/fetch-product-metadata";
 import {
@@ -40,6 +40,10 @@ export function ProductSubmissionTabs({
 
   const [name, setName] = React.useState("");
   const [websiteUrl, setWebsiteUrl] = React.useState("");
+  const [logoUrl, setLogoUrl] = React.useState("");
+  const [uploadingLogo, setUploadingLogo] = React.useState(false);
+  const [logoError, setLogoError] = React.useState<string | null>(null);
+  const logoInputRef = React.useRef<HTMLInputElement>(null);
   const [tagline, setTagline] = React.useState("");
   const [shortDescription, setShortDescription] = React.useState("");
   const [fullDescription, setFullDescription] = React.useState("");
@@ -93,6 +97,8 @@ export function ProductSubmissionTabs({
       const meta = payload.data;
       setLookupUrl(meta.websiteUrl);
       setWebsiteUrl(meta.websiteUrl);
+      setLogoUrl(meta.logoUrl ?? "");
+      setLogoError(null);
       setName(meta.name);
       setTagline(meta.tagline);
       setShortDescription(meta.shortDescription);
@@ -120,6 +126,125 @@ export function ProductSubmissionTabs({
     } finally {
       setFetchingMeta(false);
     }
+  }
+
+  async function handleLogoUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setLogoError(null);
+    setUploadingLogo(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/api/products/logo", {
+        method: "POST",
+        body: formData,
+      });
+
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        logoUrl?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.ok || !payload.logoUrl) {
+        setLogoError(payload.error ?? "Could not upload logo.");
+        return;
+      }
+
+      setLogoUrl(payload.logoUrl);
+    } catch {
+      setLogoError("Network error while uploading logo.");
+    } finally {
+      setUploadingLogo(false);
+      if (logoInputRef.current) {
+        logoInputRef.current.value = "";
+      }
+    }
+  }
+
+  function renderLogoField() {
+    return (
+      <div className="rounded-2xl border border-border-subtle bg-canvas p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            {logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={logoUrl}
+                alt={name ? `${name} logo` : "Product logo preview"}
+                className="h-12 w-12 rounded-xl border border-border-subtle bg-surface object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface font-display text-sm font-bold text-emerald-deep"
+              >
+                {(name || "ND").slice(0, 2).toUpperCase()}
+              </div>
+            )}
+            <div>
+              <p className="text-xs font-semibold text-ink">
+                Product Logo (optional)
+              </p>
+              <p className="text-[11px] text-ink-muted">
+                Auto-fetched from your site, or upload a JPG, PNG, WebP, or GIF
+                (max 2 MB).
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <input
+              ref={logoInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              onChange={handleLogoUpload}
+              className="hidden"
+              aria-label="Upload product logo"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={uploadingLogo}
+              onClick={() => logoInputRef.current?.click()}
+            >
+              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+              {uploadingLogo ? "Uploading..." : "Upload logo"}
+            </Button>
+            {logoUrl && (
+              <button
+                type="button"
+                onClick={() => setLogoUrl("")}
+                aria-label="Remove logo"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-border-subtle bg-surface px-3 text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Remove
+              </button>
+            )}
+          </div>
+        </div>
+
+        <Input
+          name="logoUrl"
+          type="url"
+          value={logoUrl}
+          onChange={(e) => setLogoUrl(e.target.value)}
+          placeholder="https://yourproduct.com/logo.png (auto-filled or uploaded)"
+          aria-label="Product logo URL"
+        />
+
+        {logoError && (
+          <p role="alert" className="text-xs text-red-700">
+            {logoError}
+          </p>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -285,6 +410,8 @@ export function ProductSubmissionTabs({
                 />
               </div>
             </div>
+
+            {renderLogoField()}
 
             <div>
               <label className="block text-xs font-medium text-ink mb-1.5">
@@ -529,6 +656,8 @@ export function ProductSubmissionTabs({
                 />
               </div>
             </div>
+
+            {renderLogoField()}
 
             <div>
               <label className="block text-xs font-medium text-ink mb-1.5">

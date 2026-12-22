@@ -24,6 +24,8 @@ export async function userStatusServerAction(params: {
   if (res.ok) {
     revalidatePath("/admin/users");
     revalidatePath("/admin");
+    revalidatePath("/profile");
+    revalidatePath("/founders", "layout");
   }
   return res;
 }

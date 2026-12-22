@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   Award,
+  BadgeCheck,
   Globe,
   MapPin,
   Pencil,
@@ -114,6 +115,14 @@ export default async function FounderProfilePage({
             <h1 className="font-display text-2xl font-bold text-ink">
               {founder.display_name}
             </h1>
+            {founder.is_verified && (
+              <span title="Verified founder">
+                <BadgeCheck
+                  className="h-5 w-5 shrink-0 text-emerald-deep"
+                  aria-label="Verified founder"
+                />
+              </span>
+            )}
             {founder.source === "dev_preview" && (
               <Badge variant="default">Dev Preview</Badge>
             )}

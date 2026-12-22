@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { MapPin, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { getPublicFounders } from "@/modules/founders/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -84,9 +84,17 @@ export default async function FoundersPage() {
                       className="h-12 w-12 text-base"
                     />
                     <div>
-                      <h2 className="font-display text-base font-bold text-ink group-hover:text-emerald-deep transition-colors">
-                        {founder.display_name}
-                      </h2>
+                      <div className="flex items-center gap-1.5">
+                        <h2 className="font-display text-base font-bold text-ink group-hover:text-emerald-deep transition-colors">
+                          {founder.display_name}
+                        </h2>
+                        {founder.is_verified && (
+                          <BadgeCheck
+                            className="h-4 w-4 shrink-0 text-emerald-deep"
+                            aria-label="Verified founder"
+                          />
+                        )}
+                      </div>
                       <p className="font-mono text-xs text-ink-muted">
                         @{founder.username}
                       </p>
