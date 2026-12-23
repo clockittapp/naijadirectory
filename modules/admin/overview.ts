@@ -166,6 +166,57 @@ export async function getOverviewDashboardData(): Promise<OverviewDashboardData>
   const d30 = new Date(now.getTime() - 30 * 86400_000).toISOString();
   const d60 = new Date(now.getTime() - 60 * 86400_000).toISOString();
 
+  async function fetchOverviewRows(client: ReturnType<typeof createSupabaseAdminClient>) {
+    return Promise.all([
+      client
+        .from("product_submissions")
+        .select("id, status, submission_type, submitted_payload, created_at, updated_at, submitter:submitted_by(display_name, username)")
+        .order("created_at", { ascending: false })
+        .limit(500),
+      client
+        .from("products")
+        .select("id, name, slug, publication_status, published_at, created_at, updated_at, categories:primary_category_id(name)")
+        .order("created_at", { ascending: false })
+        .limit(500),
+      client
+        .from("profiles")
+        .select("id, display_name, username, role, created_at")
+        .order("created_at", { ascending: false })
+        .limit(500),
+      client
+        .from("reviews")
+        .select("id, rating, status, created_at, product:product_id(name), author:profile_id(display_name, username)")
+        .order("created_at", { ascending: false })
+        .limit(300),
+      client
+        .from("newsletter_subscribers")
+        .select("id, status, created_at")
+        .eq("status", "active"),
+      client
+        .from("product_events")
+        .select("product_id, event_type, referrer, metadata, created_at, product:product_id(name)")
+        .order("created_at", { ascending: false })
+        .limit(1000),
+      client
+        .from("analytics_events")
+        .select("referrer, properties, created_at")
+        .order("created_at", { ascending: false })
+        .limit(1000),
+      client
+        .from("audit_logs")
+        .select("id, action, target_type, created_at, actor:actor_profile_id(display_name, username)")
+        .order("created_at", { ascending: false })
+        .limit(12),
+    ]);
+  }
+
+  let results: Awaited<ReturnType<typeof fetchOverviewRows>>;
+  try {
+    results = await fetchOverviewRows(adminClient);
+  } catch {
+    return empty;
+  }
+
   const [
     submissionsRes,
     productsRes,
@@ -175,47 +226,7 @@ export async function getOverviewDashboardData(): Promise<OverviewDashboardData>
     eventsRes,
     analyticsRes,
     auditRes,
-  ] = await Promise.all([
-    adminClient
-      .from("product_submissions")
-      .select("id, status, submission_type, submitted_payload, created_at, updated_at, submitter:submitted_by(display_name, username)")
-      .order("created_at", { ascending: false })
-      .limit(500),
-    adminClient
-      .from("products")
-      .select("id, name, slug, publication_status, published_at, created_at, updated_at, categories:primary_category_id(name)")
-      .order("created_at", { ascending: false })
-      .limit(500),
-    adminClient
-      .from("profiles")
-      .select("id, display_name, username, role, created_at")
-      .order("created_at", { ascending: false })
-      .limit(500),
-    adminClient
-      .from("reviews")
-      .select("id, rating, status, created_at, product:product_id(name), author:profile_id(display_name, username)")
-      .order("created_at", { ascending: false })
-      .limit(300),
-    adminClient
-      .from("newsletter_subscribers")
-      .select("id, status, created_at")
-      .eq("status", "active"),
-    adminClient
-      .from("product_events")
-      .select("product_id, event_type, referrer, metadata, created_at, product:product_id(name)")
-      .order("created_at", { ascending: false })
-      .limit(1000),
-    adminClient
-      .from("analytics_events")
-      .select("referrer, properties, created_at")
-      .order("created_at", { ascending: false })
-      .limit(1000),
-    adminClient
-      .from("audit_logs")
-      .select("id, action, target_type, created_at, actor:actor_profile_id(display_name, username)")
-      .order("created_at", { ascending: false })
-      .limit(12),
-  ]);
+  ] = results;
 
   const submissions = submissionsRes.data ?? [];
   const products = productsRes.data ?? [];

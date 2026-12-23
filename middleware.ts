@@ -3,6 +3,32 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getPublicSupabaseEnv } from "@/lib/env";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/admin"];
+const AUTH_TIMEOUT_MS = 4000;
+
+function hasSupabaseAuthCookie(request: NextRequest): boolean {
+  return request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("auth-token"));
+}
+
+async function getUserWithTimeout(
+  supabase: ReturnType<typeof createServerClient>
+) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const result = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => resolve(null), AUTH_TIMEOUT_MS);
+      }),
+    ]);
+    return result?.data?.user ?? null;
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next({
@@ -13,7 +39,9 @@ export async function middleware(request: NextRequest) {
 
   const env = getPublicSupabaseEnv();
   const pathname = request.nextUrl.pathname;
-  const isProtected = PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  const isProtected = PROTECTED_PREFIXES.some((prefix) =>
+    pathname.startsWith(prefix)
+  );
 
   if (!env) {
     if (isProtected) {
@@ -24,13 +52,22 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
+  // Skip Supabase Auth roundtrip on public routes when no auth cookie is present.
+  if (!isProtected && !hasSupabaseAuthCookie(request)) {
+    return response;
+  }
+
   const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+      setAll(
+        cookiesToSet: { name: string; value: string; options: CookieOptions }[]
+      ) {
+        cookiesToSet.forEach(({ name, value }) =>
+          request.cookies.set(name, value)
+        );
         cookiesToSet.forEach(({ name, value, options }) =>
           response.cookies.set(name, value, options)
         );
@@ -38,9 +75,7 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUserWithTimeout(supabase);
 
   if (isProtected && !user) {
     const signInUrl = new URL("/auth/sign-in", request.url);
@@ -56,4 +91,3 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
-
