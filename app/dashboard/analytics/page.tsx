@@ -51,7 +51,11 @@ export default async function DashboardAnalyticsPage({
     <div className="min-h-screen bg-canvas">
       <SiteHeader session={session} />
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6 focus:outline-none"
+      >
         <Link
           href="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"

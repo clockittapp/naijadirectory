@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Clock, AlertCircle } from "lucide-react";
+import { Plus, Clock, AlertCircle, BarChart3 } from "lucide-react";
 import { requireAuthenticatedSession } from "@/modules/authentication/service";
 import { getUserSubmissions } from "@/modules/submissions/service";
 import { SUBMISSION_STATUS_LABELS } from "@/modules/submissions/lifecycle";
@@ -16,7 +16,11 @@ export default async function DashboardProductsPage() {
     <div className="min-h-screen bg-canvas">
       <SiteHeader session={session} />
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-5xl px-4 py-8 sm:px-6 focus:outline-none"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold text-ink">
@@ -27,13 +31,22 @@ export default async function DashboardProductsPage() {
               listings.
             </p>
           </div>
-          <Link
-            href="/dashboard/products/new"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
-          >
-            <Plus className="h-4 w-4" />
-            Submit Product (Free)
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/dashboard/analytics"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border-subtle bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:border-emerald-deep/40 hover:text-emerald-deep transition-colors"
+            >
+              <BarChart3 className="h-4 w-4" aria-hidden="true" />
+              Founder Analytics
+            </Link>
+            <Link
+              href="/dashboard/products/new"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+            >
+              <Plus className="h-4 w-4" />
+              Submit Product (Free)
+            </Link>
+          </div>
         </div>
 
         {submissions.length === 0 ? (
