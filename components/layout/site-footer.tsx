@@ -61,6 +61,9 @@ export function SiteFooter() {
             >
               Eligibility &amp; Guidelines
             </Link>
+            <Link href="/mcp" className="hover:text-ink transition-colors">
+              MCP Guide
+            </Link>
             <Link href="/privacy" className="hover:text-ink transition-colors">
               Privacy Policy
             </Link>

@@ -61,6 +61,12 @@ export const KEYBOARD_NAV_ITEMS: NavShortcutItem[] = [
     chord: "g p",
     description: "Open your profile and settings",
   },
+  {
+    label: "MCP Guide",
+    href: "/mcp",
+    chord: "g m",
+    description: "Setup and product submission guide for MCP",
+  },
 ];
 
 export const GO_CHORD_MAP: Record<string, string> = {
@@ -73,6 +79,7 @@ export const GO_CHORD_MAP: Record<string, string> = {
   l: "/launches",
   s: "/dashboard/products/new",
   p: "/profile",
+  m: "/mcp",
 };
 
 export function isEditableElement(target: EventTarget | null): boolean {
