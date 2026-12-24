@@ -155,6 +155,12 @@ export async function confirmDraftSubmissionForUser(params: {
     .maybeSingle();
 
   if (updateError || !updated) {
+    if (updateError?.code === "23505") {
+      return {
+        ok: false,
+        error: "You already have an active submission for this product domain.",
+      };
+    }
     return {
       ok: false,
       error:

@@ -11,6 +11,7 @@ import {
 import { createInMemoryRateLimiter } from "@/lib/mcp/rate-limit";
 import {
   checkOwnPendingDuplicate,
+  createFounderSubmission,
 } from "@/modules/submissions/service";
 import {
   handleCheckDuplicateProduct,
@@ -786,6 +787,95 @@ describe("Stage D Lifecycle: Expired Drafts & Duplicate Rules", () => {
       exists: true,
       submissionId: SUBMISSION_ID,
       status: "pending",
+    });
+  });
+
+  it("maps PostgreSQL 23505 unique violations to a clean message in createFounderSubmission and confirmDraftSubmissionForUser", async () => {
+    // createFounderSubmission receiving 23505 from concurrent insert
+    const insertConflictClient = {
+      from: vi.fn((table: string) => {
+        if (table === "profiles") {
+          return createQueryChain({
+            data: { account_status: "active" },
+            error: null,
+          });
+        }
+        if (table === "products") {
+          return createQueryChain({ data: null, error: null });
+        }
+        return createQueryChain({
+          data: null,
+          error: {
+            code: "23505",
+            message:
+              'duplicate key value violates unique constraint "idx_product_submissions_unique_active_domain"',
+          },
+        });
+      }),
+    } as unknown as SupabaseClient;
+
+    const createRes = await createFounderSubmission(
+      FOUNDER_ID,
+      VALID_INPUT,
+      insertConflictClient
+    );
+    expect(createRes).toEqual({
+      ok: false,
+      error: "You already have an active submission for this product domain.",
+    });
+
+    // confirmDraftSubmissionForUser receiving 23505 from concurrent confirmation
+    const payload = makeDraftPayload();
+    let selectCount = 0;
+    const confirmConflictClient = {
+      from: vi.fn((table: string) => {
+        if (table === "profiles") {
+          return createQueryChain({
+            data: { account_status: "active" },
+            error: null,
+          });
+        }
+        if (table === "product_submissions") {
+          const updateChain = createQueryChain({
+            data: null,
+            error: {
+              code: "23505",
+              message:
+                'duplicate key value violates unique constraint "idx_product_submissions_unique_active_domain"',
+            },
+          });
+          return {
+            ...updateChain,
+            select: vi.fn(() => {
+              selectCount += 1;
+              if (selectCount === 1) {
+                return createQueryChain({
+                  data: {
+                    id: SUBMISSION_ID,
+                    submitted_by: FOUNDER_ID,
+                    status: "draft",
+                    submitted_payload: payload,
+                  },
+                  error: null,
+                });
+              }
+              return createQueryChain({ data: null, error: null });
+            }),
+            update: vi.fn(() => updateChain),
+          };
+        }
+        return createQueryChain({ data: null, error: null });
+      }),
+    } as unknown as SupabaseClient;
+
+    const confirmRes = await confirmDraftSubmissionForUser({
+      userId: FOUNDER_ID,
+      submissionId: SUBMISSION_ID,
+      supabase: confirmConflictClient,
+    });
+    expect(confirmRes).toEqual({
+      ok: false,
+      error: "You already have an active submission for this product domain.",
     });
   });
 

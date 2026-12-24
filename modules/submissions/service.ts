@@ -230,6 +230,12 @@ export async function createFounderSubmission(
     .single();
 
   if (error || !data) {
+    if (error?.code === "23505") {
+      return {
+        ok: false,
+        error: "You already have an active submission for this product domain.",
+      };
+    }
     return {
       ok: false,
       error: error?.message ?? "Failed to create product submission.",
