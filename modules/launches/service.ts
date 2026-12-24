@@ -21,6 +21,7 @@ export interface LaunchSummary {
     slug: string;
     tagline: string;
     website_url: string;
+    logo_url: string | null;
     category_name: string;
   };
   source: "supabase" | "dev_preview";
@@ -50,7 +51,7 @@ export async function getPublicLaunches(): Promise<LaunchSummary[]> {
       `
       id, product_id, slug, title, description, launch_date, status,
       products:product_id (
-        name, slug, tagline, website_url,
+        name, slug, tagline, website_url, logo_url,
         categories:primary_category_id (name)
       ),
       launch_votes (count)
@@ -77,6 +78,7 @@ export async function getPublicLaunches(): Promise<LaunchSummary[]> {
       slug: string;
       tagline: string;
       website_url: string;
+      logo_url: string | null;
       categories: { name: string } | null;
     } | null;
     launch_votes: { count: number }[] | null;
@@ -94,6 +96,7 @@ export async function getPublicLaunches(): Promise<LaunchSummary[]> {
       slug: row.products?.slug ?? "product",
       tagline: row.products?.tagline ?? "",
       website_url: row.products?.website_url ?? "https://example.com",
+      logo_url: row.products?.logo_url ?? null,
       category_name: row.products?.categories?.name ?? "SaaS",
     },
     source: "supabase" as const,

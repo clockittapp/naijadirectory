@@ -87,43 +87,57 @@ export default async function LaunchDetailPage({
 
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="dark" className="gap-1">
-                  <Rocket className="h-3 w-3" />
-                  Launch
-                </Badge>
-                <Badge variant="emerald">{launch.product.category_name}</Badge>
-                {launch.launch_date && (
-                  <span className="text-xs text-ink-muted">
-                    {launch.launch_date}
-                  </span>
-                )}
-              </div>
+            <div className="flex items-start gap-4">
+              {launch.product.logo_url ? (
+                <img
+                  src={launch.product.logo_url}
+                  alt={`${launch.product.name} logo`}
+                  className="h-14 w-14 shrink-0 rounded-2xl border border-border-subtle bg-surface object-cover"
+                />
+              ) : (
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted font-display text-lg font-bold text-emerald-deep">
+                  {launch.product.name.slice(0, 2).toUpperCase()}
+                </div>
+              )}
 
-              <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-ink">
-                {launch.title}
-              </h1>
-              <p className="mt-2 text-sm text-ink-muted leading-relaxed whitespace-pre-line">
-                {launch.description}
-              </p>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="dark" className="gap-1">
+                    <Rocket className="h-3 w-3" />
+                    Launch
+                  </Badge>
+                  <Badge variant="emerald">{launch.product.category_name}</Badge>
+                  {launch.launch_date && (
+                    <span className="text-xs text-ink-muted">
+                      {launch.launch_date}
+                    </span>
+                  )}
+                </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href={launch.product.website_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
-                >
-                  Visit {launch.product.name}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <Link
-                  href={`/products/${launch.product.slug}`}
-                  className="inline-flex items-center rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-muted"
-                >
-                  View Product Page
-                </Link>
+                <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-ink">
+                  {launch.title}
+                </h1>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed whitespace-pre-line">
+                  {launch.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <a
+                    href={launch.product.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-deep transition-colors"
+                  >
+                    Visit {launch.product.name}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href={`/products/${launch.product.slug}`}
+                    className="inline-flex items-center rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface-muted"
+                  >
+                    View Product Page
+                  </Link>
+                </div>
               </div>
             </div>
 

@@ -89,42 +89,56 @@ export default async function LaunchesPage() {
                 aria-label={`View ${launch.title}`}
                 className="absolute inset-0 z-0 rounded-3xl"
               />
-              <div className="relative z-10 min-w-0 flex-1 pointer-events-none">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href={`/launches/${launch.slug}`}
-                    className="font-display text-lg font-bold text-ink group-hover:text-emerald-deep transition-colors"
-                  >
-                    {launch.title}
-                  </Link>
-                  <Badge variant="dark" className="capitalize">
-                    {launch.status}
-                  </Badge>
-                  <Badge variant="emerald">{launch.product.category_name}</Badge>
-                </div>
+              <div className="relative z-10 flex items-start gap-3.5 min-w-0 flex-1 pointer-events-none">
+                {launch.product.logo_url ? (
+                  <img
+                    src={launch.product.logo_url}
+                    alt={`${launch.product.name} logo`}
+                    className="h-11 w-11 shrink-0 rounded-xl border border-border-subtle bg-surface object-cover mt-0.5"
+                  />
+                ) : (
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface-muted font-display text-sm font-bold text-emerald-deep mt-0.5">
+                    {launch.product.name.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
 
-                <p className="mt-1.5 text-sm text-ink-muted line-clamp-2">
-                  {launch.description}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/launches/${launch.slug}`}
+                      className="font-display text-lg font-bold text-ink group-hover:text-emerald-deep transition-colors"
+                    >
+                      {launch.title}
+                    </Link>
+                    <Badge variant="dark" className="capitalize">
+                      {launch.status}
+                    </Badge>
+                    <Badge variant="emerald">{launch.product.category_name}</Badge>
+                  </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
-                  <Link
-                    href={`/products/${launch.product.slug}`}
-                    className="pointer-events-auto relative z-10 font-semibold text-emerald-deep hover:underline"
-                  >
-                    {launch.product.name}
-                  </Link>
-                  {launch.launch_date && (
-                    <span>Launch date: {launch.launch_date}</span>
-                  )}
-                  <a
-                    href={launch.product.website_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pointer-events-auto relative z-10 inline-flex items-center gap-0.5 hover:text-ink"
-                  >
-                    Visit site <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  <p className="mt-1.5 text-sm text-ink-muted line-clamp-2">
+                    {launch.description}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
+                    <Link
+                      href={`/products/${launch.product.slug}`}
+                      className="pointer-events-auto relative z-10 font-semibold text-emerald-deep hover:underline"
+                    >
+                      {launch.product.name}
+                    </Link>
+                    {launch.launch_date && (
+                      <span>Launch date: {launch.launch_date}</span>
+                    )}
+                    <a
+                      href={launch.product.website_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pointer-events-auto relative z-10 inline-flex items-center gap-0.5 hover:text-ink"
+                    >
+                      Visit site <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  </div>
                 </div>
               </div>
 

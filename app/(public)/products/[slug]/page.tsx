@@ -136,9 +136,17 @@ export default async function ProductDetailPage({
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted font-display text-2xl font-bold text-emerald-deep">
-                {product.name.slice(0, 2).toUpperCase()}
-              </div>
+              {product.logo_url ? (
+                <img
+                  src={product.logo_url}
+                  alt={`${product.name} logo`}
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-border-subtle bg-surface object-cover"
+                />
+              ) : (
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted font-display text-2xl font-bold text-emerald-deep">
+                  {product.name.slice(0, 2).toUpperCase()}
+                </div>
+              )}
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">

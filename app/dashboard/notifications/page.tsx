@@ -89,7 +89,11 @@ export default async function DashboardNotificationsPage() {
                             className="h-3 w-3 text-ink-muted"
                             aria-hidden="true"
                           />
-                          View launch
+                          {item.target_url.startsWith("/products/")
+                            ? "View product"
+                            : item.target_url.startsWith("/launches/")
+                              ? "View launch"
+                              : "View details"}
                         </Link>
                       )}
                       <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
