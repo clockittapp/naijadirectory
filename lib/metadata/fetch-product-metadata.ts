@@ -49,6 +49,29 @@ export function isPublicHttpUrl(rawUrl: string): string | null {
   }
 }
 
+/**
+ * Validates a redirect target URL without stripping `www.` or trailing slashes,
+ * so sites that redirect apex -> www (308/301) do not loop.
+ */
+export function isSafeRedirectUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    const hostname = parsed.hostname.toLowerCase();
+    if (!hostname || !hostname.includes(".")) {
+      return null;
+    }
+    if (PRIVATE_HOSTNAME_PATTERNS.some((pattern) => pattern.test(hostname))) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 function decodeHtmlEntities(input: string): string {
   return input
     .replace(/&amp;/gi, "&")
@@ -334,10 +357,10 @@ export async function fetchProductMetadataFromUrl(
   }
 
   try {
-    let currentUrl = safeUrl;
+    let currentUrl = isSafeRedirectUrl(rawUrl) ?? safeUrl;
     let response: Response | null = null;
 
-    for (let hops = 0; hops < 4; hops++) {
+    for (let hops = 0; hops < 8; hops++) {
       response = await fetch(currentUrl, {
         method: "GET",
         redirect: "manual",
@@ -353,7 +376,7 @@ export async function fetchProductMetadataFromUrl(
         const location = response.headers.get("location");
         if (!location) break;
         const resolved = new URL(location, currentUrl).toString();
-        const safeRedirect = isPublicHttpUrl(resolved);
+        const safeRedirect = isSafeRedirectUrl(resolved);
         if (!safeRedirect) {
           return {
             ok: false,
@@ -368,6 +391,14 @@ export async function fetchProductMetadataFromUrl(
 
     if (!response) {
       return { ok: false, error: "Could not fetch website metadata." };
+    }
+
+    if (response.status >= 300 && response.status < 400) {
+      return {
+        ok: false,
+        error:
+          "Website redirected too many times. You can still fill the details manually.",
+      };
     }
 
     if (!response.ok) {

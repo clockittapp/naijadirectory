@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   extractProductMetadataFromHtml,
   isPublicHttpUrl,
+  isSafeRedirectUrl,
 } from "@/lib/metadata/fetch-product-metadata";
 
 describe("URL Metadata Extraction & SSRF Protection", () => {
@@ -59,5 +60,13 @@ describe("URL Metadata Extraction & SSRF Protection", () => {
 
     const meta = extractProductMetadataFromHtml(html, "https://paynaija.ng/");
     expect(meta.logoUrl).toBe("https://paynaija.ng/icons/apple-touch-icon.png");
+  });
+
+  it("preserves www and path when validating redirect targets while blocking private hosts", () => {
+    expect(isSafeRedirectUrl("https://www.getbumpa.com/")).toBe(
+      "https://www.getbumpa.com/"
+    );
+    expect(isSafeRedirectUrl("http://127.0.0.1/callback")).toBeNull();
+    expect(isSafeRedirectUrl("http://localhost:3000")).toBeNull();
   });
 });
