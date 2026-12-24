@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { DirectoryOverview } from "@/modules/products/types";
 import type { LaunchSummary } from "@/modules/launches/service";
+import { ProductLogo } from "@/components/ui/product-logo";
 
 interface LandingHeroProps {
   overview: DirectoryOverview;
@@ -187,9 +188,12 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                       className="group flex items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-border-subtle bg-canvas p-2.5 hover:bg-surface-muted hover:border-emerald-deep/30 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-soft text-sm font-bold text-emerald-deep border border-emerald-border">
-                          {product.name.slice(0, 1).toUpperCase()}
-                        </span>
+                        <ProductLogo
+                          src={product.logo_url}
+                          name={product.name}
+                          size="sm"
+                          rounded="lg"
+                        />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <p className="truncate font-display text-sm font-bold text-ink group-hover:text-emerald-deep transition-colors">

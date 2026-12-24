@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Globe, Info, Rocket, Trash2, Upload, Users } from "lucide-react";
+import { CheckCircle2, Globe, ImageIcon, Info, Rocket, Trash2, Upload, Users } from "lucide-react";
 import type { Category } from "@/types/domain";
 import type { FetchedProductMetadata } from "@/lib/metadata/fetch-product-metadata";
 import {
@@ -180,9 +180,9 @@ export function ProductSubmissionTabs({
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface font-display text-sm font-bold text-emerald-deep"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-dashed border-border-subtle bg-surface text-ink-muted"
               >
-                {(name || "ND").slice(0, 2).toUpperCase()}
+                <ImageIcon className="h-5 w-5" />
               </div>
             )}
             <div>

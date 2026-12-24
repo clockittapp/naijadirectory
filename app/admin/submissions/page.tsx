@@ -6,6 +6,7 @@ import { SUBMISSION_STATUS_LABELS } from "@/modules/submissions/lifecycle";
 import type { SubmissionStatus } from "@/types/domain";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProductLogo } from "@/components/ui/product-logo";
 
 interface AdminSubmissionsPageProps {
   searchParams: Promise<{
@@ -191,9 +192,12 @@ export default async function AdminSubmissionsPage({
                     >
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-soft font-display text-xs font-bold text-emerald-deep uppercase">
-                            {name.slice(0, 2)}
-                          </div>
+                          <ProductLogo
+                            src={payload.logoUrl ? String(payload.logoUrl) : null}
+                            name={name}
+                            size="sm"
+                            rounded="xl"
+                          />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <Link

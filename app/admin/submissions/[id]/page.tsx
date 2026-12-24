@@ -17,6 +17,7 @@ import { getAdminSubmissionDetail } from "@/modules/admin/submissions";
 import { SUBMISSION_STATUS_LABELS } from "@/modules/submissions/lifecycle";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { SubmissionReviewActions } from "@/components/admin/submission-review-actions";
 
 export default async function AdminSubmissionDetailPage({
@@ -121,17 +122,13 @@ export default async function AdminSubmissionDetailPage({
       <Card className="p-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            {logoUrl ? (
-              <img
-                src={logoUrl}
-                alt={name}
-                className="h-14 w-14 rounded-2xl object-cover border border-border-subtle"
-              />
-            ) : (
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft font-display text-lg font-bold text-emerald-deep uppercase">
-                {name.slice(0, 2)}
-              </div>
-            )}
+            <ProductLogo
+              src={logoUrl}
+              name={name}
+              size="lg"
+              rounded="xl"
+              className="h-14 w-14 rounded-2xl"
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-display text-2xl font-bold text-ink">

@@ -8,6 +8,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProductLogo } from "@/components/ui/product-logo";
 import {
   buildItemListJsonLd,
   buildPageMetadata,
@@ -90,17 +91,13 @@ export default async function LaunchesPage() {
                 className="absolute inset-0 z-0 rounded-3xl"
               />
               <div className="relative z-10 flex items-start gap-3.5 min-w-0 flex-1 pointer-events-none">
-                {launch.product.logo_url ? (
-                  <img
-                    src={launch.product.logo_url}
-                    alt={`${launch.product.name} logo`}
-                    className="h-11 w-11 shrink-0 rounded-xl border border-border-subtle bg-surface object-cover mt-0.5"
-                  />
-                ) : (
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface-muted font-display text-sm font-bold text-emerald-deep mt-0.5">
-                    {launch.product.name.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
+                <ProductLogo
+                  src={launch.product.logo_url}
+                  name={`${launch.product.name} logo`}
+                  size="md"
+                  rounded="xl"
+                  className="mt-0.5"
+                />
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

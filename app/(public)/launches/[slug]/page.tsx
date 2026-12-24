@@ -14,6 +14,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { LaunchVoteButton } from "@/components/launches/launch-vote-button";
 import { LaunchCommentForm } from "@/components/launches/launch-comment-form";
 import {
@@ -88,17 +89,13 @@ export default async function LaunchDetailPage({
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex items-start gap-4">
-              {launch.product.logo_url ? (
-                <img
-                  src={launch.product.logo_url}
-                  alt={`${launch.product.name} logo`}
-                  className="h-14 w-14 shrink-0 rounded-2xl border border-border-subtle bg-surface object-cover"
-                />
-              ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-surface-muted font-display text-lg font-bold text-emerald-deep">
-                  {launch.product.name.slice(0, 2).toUpperCase()}
-                </div>
-              )}
+              <ProductLogo
+                src={launch.product.logo_url}
+                name={`${launch.product.name} logo`}
+                size="lg"
+                rounded="xl"
+                className="h-14 w-14 rounded-2xl"
+              />
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">

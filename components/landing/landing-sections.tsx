@@ -13,6 +13,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import type { DirectoryOverview } from "@/modules/products/types";
+import { ProductLogo } from "@/components/ui/product-logo";
 
 interface LandingSectionsProps {
   overview: DirectoryOverview;
@@ -365,9 +366,13 @@ export function LandingSections({ overview }: LandingSectionsProps) {
                 className="group flex items-center justify-between gap-3 sm:gap-4 rounded-2xl border border-border-subtle bg-surface p-3.5 sm:p-4 hover:border-emerald-deep/35 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-soft text-sm font-bold text-emerald-deep border border-emerald-border">
-                    {product.name.slice(0, 1).toUpperCase()}
-                  </span>
+                  <ProductLogo
+                    src={product.logo_url}
+                    name={product.name}
+                    size="md"
+                    rounded="xl"
+                    className="h-10 w-10"
+                  />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="truncate font-display text-sm font-bold text-ink group-hover:text-emerald-deep transition-colors">

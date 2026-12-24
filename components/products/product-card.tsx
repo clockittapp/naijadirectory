@@ -7,6 +7,7 @@ import {
   Rocket,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { UpvoteButton } from "@/components/products/upvote-button";
 import { cn } from "@/lib/utils";
 import type { ProductSummary } from "@/types/domain";
@@ -45,20 +46,12 @@ export function ProductCard({
           className="absolute inset-0 z-0 rounded-2xl"
         />
         <div className="relative z-10 flex items-start justify-between gap-3 pointer-events-none">
-          {product.logo_url ? (
-            <img
-              src={product.logo_url}
-              alt={product.name}
-              className="h-11 w-11 shrink-0 rounded-full border border-border-subtle object-cover bg-surface"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-border bg-surface font-display text-sm font-bold text-emerald-deep"
-            >
-              {product.name.slice(0, 2).toUpperCase()}
-            </div>
-          )}
+          <ProductLogo
+            src={product.logo_url}
+            name={product.name}
+            size="md"
+            rounded="full"
+          />
 
           <div className="pointer-events-auto relative z-10">
             <UpvoteButton
@@ -140,20 +133,13 @@ export function ProductCard({
         )}
       />
       <div className="relative z-10 flex items-start gap-3.5 min-w-0 pointer-events-none">
-        {product.logo_url ? (
-          <img
-            src={product.logo_url}
-            alt={product.name}
-            className="h-12 w-12 shrink-0 rounded-2xl border border-border-subtle object-cover bg-surface-muted"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-muted font-display text-sm font-bold text-obsidian border border-border-subtle"
-          >
-            {product.name.slice(0, 2).toUpperCase()}
-          </div>
-        )}
+        <ProductLogo
+          src={product.logo_url}
+          name={product.name}
+          size="md"
+          rounded="xl"
+          className="h-12 w-12 rounded-2xl bg-surface-muted"
+        />
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">

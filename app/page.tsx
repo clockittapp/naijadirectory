@@ -25,6 +25,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ScrollToTopButton } from "@/components/layout/scroll-to-top-button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/products/product-card";
+import { ProductLogo } from "@/components/ui/product-logo";
 import {
   buildItemListJsonLd,
   buildOrganizationJsonLd,
@@ -346,9 +347,12 @@ export default async function HomePage() {
                     }`}
                   />
                   <div className="flex items-center gap-2 text-xs text-ink-muted">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-soft border border-emerald-border text-[10px] font-bold text-emerald-deep">
-                      {launch.product.name.slice(0, 1).toUpperCase()}
-                    </span>
+                    <ProductLogo
+                      src={launch.product.logo_url}
+                      name={launch.product.name}
+                      size="xs"
+                      rounded="full"
+                    />
                     <span className="font-semibold text-ink">
                       {launch.product.name}
                     </span>

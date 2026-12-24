@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { Edit, ExternalLink, Star, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ProductLogo } from "@/components/ui/product-logo";
 import { ConfirmModal } from "@/components/admin/confirm-modal";
 import { useToast } from "@/components/admin/toast";
 import {
@@ -216,17 +217,12 @@ export function ProductsTableClient({ items }: { items: AdminProductRow[] }) {
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
-                        {item.logo_url ? (
-                          <img
-                            src={item.logo_url}
-                            alt={item.name}
-                            className="h-9 w-9 rounded-xl object-cover border border-border-subtle"
-                          />
-                        ) : (
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-soft font-display text-xs font-bold text-emerald-deep uppercase">
-                            {item.name.slice(0, 2)}
-                          </div>
-                        )}
+                        <ProductLogo
+                          src={item.logo_url}
+                          name={item.name}
+                          size="sm"
+                          rounded="xl"
+                        />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <Link
