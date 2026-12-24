@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
+import { KeyboardNavigation } from "@/components/layout/keyboard-navigation";
 import { CookieConsentBanner } from "@/components/privacy/cookie-consent-banner";
 import { getAppUrl } from "@/lib/env";
 import {
@@ -118,6 +119,7 @@ export default function RootLayout({
           <AnalyticsProvider />
         </Suspense>
         {children}
+        <KeyboardNavigation />
         <CookieConsentBanner />
       </body>
     </html>

@@ -1,7 +1,13 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { NextResponse } from "next/server";
+import {
+  buildWwwAuthenticateHeader,
+  extractBearerToken,
+  resolveAuthenticatedFounder,
+  type AuthenticatedFounderContext,
+} from "@/lib/mcp/auth";
 import { isMcpEnabled } from "@/lib/mcp/config";
-import { toSafeMcpError } from "@/lib/mcp/errors";
+import { McpSafeError, toSafeMcpError } from "@/lib/mcp/errors";
 import { getMcpRateLimiter, getRateLimitClientKey } from "@/lib/mcp/rate-limit";
 import {
   applyMcpCorsHeaders,
@@ -86,7 +92,37 @@ export async function POST(request: Request) {
     );
   }
 
-  const server = createNaijaLaunchesMcpServer();
+  // If an Authorization header is present, verify it strictly as an OAuth 2.1 token.
+  // Requests without Authorization continue as unauthenticated public calls.
+  let founderContext: AuthenticatedFounderContext | null = null;
+  try {
+    const rawToken = extractBearerToken(request);
+    if (rawToken) {
+      founderContext = await resolveAuthenticatedFounder(request, {
+        requireOAuthClient: true,
+      });
+    }
+  } catch (error) {
+    const safe = toSafeMcpError(error);
+    const status =
+      error instanceof McpSafeError && error.code === "FORBIDDEN"
+        ? 403
+        : error instanceof McpSafeError && error.code === "SERVICE_UNAVAILABLE"
+        ? 503
+        : 401;
+    const headers: Record<string, string> = {
+      ...buildMcpCorsHeaders(originCheck.corsOrigin),
+    };
+    if (status === 401) {
+      headers["WWW-Authenticate"] = buildWwwAuthenticateHeader();
+    }
+    return NextResponse.json(safe, { status, headers });
+  }
+
+  const server = createNaijaLaunchesMcpServer({
+    founderContext,
+    clientIpKey: clientKey,
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,

@@ -27,7 +27,11 @@ export default async function CollectionsPage() {
     <div className="min-h-screen bg-canvas flex flex-col">
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
         <div className="flex items-center gap-2">
           <FolderHeart className="h-6 w-6 text-emerald-deep" />
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">

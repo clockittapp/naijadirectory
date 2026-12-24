@@ -283,7 +283,7 @@ describe("MCP HTTP Route Integration (/api/mcp)", () => {
     });
   }
 
-  it("initializes and lists strictly the 4 Stage B public tools", async () => {
+  it("initializes and lists the 4 public tools plus 4 Stage D submission tools", async () => {
     delete process.env.MCP_ENABLED;
 
     const initRes = await mcpPost(
@@ -318,10 +318,14 @@ describe("MCP HTTP Route Integration (/api/mcp)", () => {
     };
     const toolNames = (listJson.result?.tools ?? []).map((t) => t.name).sort();
     expect(toolNames).toEqual([
+      "check_duplicate_product",
       "get_product",
       "get_submission_requirements",
+      "get_submission_status",
       "list_categories",
+      "prepare_product_submission",
       "search_products",
+      "submit_product",
     ]);
   });
 

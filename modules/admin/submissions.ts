@@ -1,4 +1,4 @@
-﻿import { canModerateSubmission } from "@/lib/permissions/roles";
+import { canModerateSubmission } from "@/lib/permissions/roles";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { canonicalizeProductUrl, slugify } from "@/lib/utils";
 import {
@@ -286,12 +286,12 @@ export async function getAdminSubmissionDetail(id: string): Promise<{
     submission: typed,
     categoryName: (catRes.data?.name as string | undefined) ?? null,
     productSlug: (prodRes.data?.slug as string | undefined) ?? null,
-    duplicateMatches: (dupRes.data ?? []) as {
+    duplicateMatches: ((dupRes.data ?? []) as {
       id: string;
       name: string;
       slug: string;
       publication_status: string;
-    }[],
+    }[]).filter((d) => d.id !== typed.product_id),
     auditHistory,
   };
 }

@@ -68,7 +68,11 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
     <div className="min-h-screen bg-canvas flex flex-col">
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div>
             <div className="flex items-center gap-2">

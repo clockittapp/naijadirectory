@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
@@ -54,7 +54,11 @@ export default async function FoundersPage() {
       )}
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
         <div className="flex items-center gap-2">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             Founders &amp; Builders

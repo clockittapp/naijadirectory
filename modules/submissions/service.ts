@@ -1,4 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  isConfirmationExpired,
+  readConfirmationMetadata,
+} from "@/lib/mcp/confirmation";
 import { canonicalizeProductUrl, slugify } from "@/lib/utils";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { SubmissionStatus } from "@/types/domain";
@@ -68,39 +72,98 @@ export async function checkDuplicateCanonicalDomain(
   };
 }
 
+const ACTIVE_BLOCKING_NON_DRAFT_STATUSES: SubmissionStatus[] = [
+  "pending",
+  "under_review",
+  "changes_requested",
+];
+
 /**
  * Checks whether the given user already has an active/pending submission
  * matching the canonical domain. Scoped strictly to submitted_by = userId.
+ *
+ * Queries in two stages so expired drafts can NEVER hide an older active
+ * non-draft submission behind a result limit:
+ * 1. Check non-draft active statuses (`pending`, `under_review`, `changes_requested`).
+ * 2. Check all `draft` rows for the founder + domain (no arbitrary limit),
+ *    ignoring expired MCP drafts while preserving non-MCP draft blocking.
+ *
+ * - rejected/published/archived/suspended submissions do not block resubmission.
+ *
+ * KNOWN LIMITATION: These SELECT checks are not atomic with INSERT. Concurrent
+ * requests can still race until a partial unique index migration is approved.
  */
 export async function checkOwnPendingDuplicate(
   userId: string,
   canonicalDomain: string,
-  client?: SupabaseClient
+  client?: SupabaseClient,
+  nowMs = Date.now()
 ): Promise<PendingDuplicateMatch> {
   const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
     return { exists: false };
   }
 
-  const { data } = await supabase
+  // Stage 1: Priority check for active non-draft submissions.
+  const { data: nonDraftData } = await supabase
     .from("product_submissions")
-    .select("id, status")
+    .select("id, status, submitted_payload")
     .eq("submitted_by", userId)
-    .in("status", ACTIVE_PENDING_STATUSES)
+    .in("status", ACTIVE_BLOCKING_NON_DRAFT_STATUSES)
     .eq("submitted_payload->>canonicalDomain", canonicalDomain)
     .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .limit(1);
 
-  if (!data) {
+  if (nonDraftData) {
+    const nonDraftRows = Array.isArray(nonDraftData)
+      ? nonDraftData
+      : [nonDraftData];
+    const match = (nonDraftRows as { id?: string; status?: SubmissionStatus }[]).find(
+      (row) => row?.id && row?.status && row.status !== "draft"
+    );
+    if (match?.id && match.status) {
+      return {
+        exists: true,
+        submissionId: match.id,
+        status: match.status,
+      };
+    }
+  }
+
+  // Stage 2: Check all draft rows for this founder + domain without a fixed limit.
+  const { data: draftData } = await supabase
+    .from("product_submissions")
+    .select("id, status, submitted_payload")
+    .eq("submitted_by", userId)
+    .eq("status", "draft")
+    .eq("submitted_payload->>canonicalDomain", canonicalDomain)
+    .order("created_at", { ascending: false });
+
+  if (!draftData) {
     return { exists: false };
   }
 
-  return {
-    exists: true,
-    submissionId: data.id as string,
-    status: data.status as SubmissionStatus,
-  };
+  const draftRows = Array.isArray(draftData) ? draftData : [draftData];
+  for (const row of draftRows as {
+    id: string;
+    status: SubmissionStatus;
+    submitted_payload?: Record<string, unknown> | null;
+  }[]) {
+    if (row.status === "draft") {
+      const confirmation = readConfirmationMetadata(row.submitted_payload);
+      if (confirmation && isConfirmationExpired(confirmation, nowMs)) {
+        continue;
+      }
+    }
+
+    return {
+      exists: true,
+      submissionId: row.id,
+      status: row.status,
+    };
+  }
+
+  return { exists: false };
 }
 
 async function isUserSuspended(

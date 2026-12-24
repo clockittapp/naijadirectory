@@ -43,7 +43,11 @@ export default async function ProfilePage() {
     <div className="min-h-screen bg-canvas liquid-glass-backdrop flex flex-col">
       <SiteHeader session={session} unreadCount={unreadCount} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 space-y-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 space-y-6 focus:outline-none"
+      >
         {/* Profile Header Card */}
         <section className="liquid-glass-card rounded-2xl p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
