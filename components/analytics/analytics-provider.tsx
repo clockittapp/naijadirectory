@@ -37,12 +37,25 @@ export function trackAnalyticsEvent(
       window.sessionStorage,
       ANALYTICS_SESSION_ID_KEY
     );
+    const rawReferrer = document.referrer;
+    let externalReferrer: string | undefined;
+    if (rawReferrer) {
+      try {
+        const refUrl = new URL(rawReferrer);
+        if (refUrl.origin !== window.location.origin) {
+          externalReferrer = rawReferrer;
+        }
+      } catch {
+        externalReferrer = undefined;
+      }
+    }
+
     const payload: AnalyticsCaptureInput = {
       eventName,
       distinctId,
       sessionId,
       path: options.path ?? `${window.location.pathname}${window.location.search}`,
-      referrer: options.referrer ?? (document.referrer || undefined),
+      referrer: options.referrer ?? externalReferrer,
       properties: options.properties ?? {},
       userProperties: {},
       source: "web",
@@ -84,6 +97,7 @@ export function AnalyticsProvider() {
 
   useEffect(() => {
     if (!consented) return;
+    if (pathname.startsWith("/admin") || pathname.startsWith("/auth")) return;
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
 
@@ -105,6 +119,7 @@ export function AnalyticsProvider() {
 
   useEffect(() => {
     if (!consented) return;
+    if (pathname.startsWith("/admin") || pathname.startsWith("/auth")) return;
     const query = searchParams.toString();
     const fullPath = query ? `${pathname}?${query}` : pathname;
     trackAnalyticsEvent("$pageview", { path: fullPath });

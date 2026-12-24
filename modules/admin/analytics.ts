@@ -112,7 +112,14 @@ export async function getPlatformAnalyticsReport(): Promise<PlatformAnalyticsRep
     if (row.referrer) {
       try {
         const host = new URL(row.referrer as string).hostname.replace(/^www\./, "");
-        referrerMap.set(host, (referrerMap.get(host) ?? 0) + 1);
+        if (
+          host !== "naijadirectory.vercel.app" &&
+          host !== "naijadirectory.ng" &&
+          host !== "localhost" &&
+          host !== "127.0.0.1"
+        ) {
+          referrerMap.set(host, (referrerMap.get(host) ?? 0) + 1);
+        }
       } catch {
         referrerMap.set(
           row.referrer as string,
