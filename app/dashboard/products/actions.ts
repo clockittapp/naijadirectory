@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAuthenticatedSession } from "@/modules/authentication/service";
 import {
   communitySuggestionSchema,
@@ -59,11 +60,14 @@ export async function submitFounderProductAction(
   }
 
   revalidatePath("/dashboard/products");
-  return {
-    success:
-      "Product submitted for free review! You can track its moderation status below.",
-    warning: result.duplicateWarning,
-  };
+  const params = new URLSearchParams({
+    type: "founder",
+    name: parsed.data.name,
+  });
+  if (result.duplicateWarning) {
+    params.set("warning", result.duplicateWarning);
+  }
+  redirect(`/dashboard/products/submitted?${params.toString()}`);
 }
 
 export async function submitCommunitySuggestionAction(
@@ -95,11 +99,14 @@ export async function submitCommunitySuggestionAction(
   }
 
   revalidatePath("/dashboard/products");
-  return {
-    success:
-      "Thank you! Your community suggestion has been queued for moderator review.",
-    warning: result.duplicateWarning,
-  };
+  const params = new URLSearchParams({
+    type: "community",
+    name: parsed.data.name,
+  });
+  if (result.duplicateWarning) {
+    params.set("warning", result.duplicateWarning);
+  }
+  redirect(`/dashboard/products/submitted?${params.toString()}`);
 }
 
 export async function submitOwnershipClaimAction(
