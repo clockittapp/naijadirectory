@@ -9,13 +9,13 @@ import {
   type ProductDetail,
 } from "@/modules/products/types";
 
-export const SITE_NAME = "NaijaDirectory";
+export const SITE_NAME = "NaijaLaunches";
 export const SITE_TAGLINE = "Nigerian Digital Product Discovery & Launch Platform";
 export const SITE_DESCRIPTION =
   "A free, community-supported directory and launch platform for Nigerian-built SaaS products, mobile apps, APIs, and digital tools.";
 
 export const DEFAULT_KEYWORDS = [
-  "NaijaDirectory",
+  "NaijaLaunches",
   "Nigerian SaaS",
   "Nigerian tech products",
   "Nigerian startups",

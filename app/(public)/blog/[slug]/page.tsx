@@ -338,7 +338,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                           href={company.internalProductPath}
                           className="inline-flex items-center gap-1 rounded-full bg-emerald-soft border border-emerald-border px-3 py-1 font-semibold text-emerald-deep hover:bg-emerald-soft/80 transition-colors"
                         >
-                          View {company.name} on NaijaDirectory
+                          View {company.name} on NaijaLaunches
                           <ArrowRight className="h-3 w-3" aria-hidden="true" />
                         </Link>
                       )}
@@ -531,7 +531,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                   Building a Nigerian Digital Product?
                 </h2>
                 <p className="text-xs text-ink-muted leading-relaxed">
-                  List your SaaS, API, or app on NaijaDirectory for free and
+                  List your SaaS, API, or app on NaijaLaunches for free and
                   reach early adopters across Nigeria.
                 </p>
                 <Link

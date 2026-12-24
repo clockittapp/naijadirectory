@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -23,7 +23,7 @@ export default function ForgotPasswordPage() {
             Reset your password
           </h1>
           <p className="mt-1.5 text-sm text-ink-muted">
-            Enter the email tied to your NaijaDirectory account and we will send
+            Enter the email tied to your NaijaLaunches account and we will send
             a reset link.
           </p>
 

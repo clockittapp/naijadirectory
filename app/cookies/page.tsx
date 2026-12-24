@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Cookie Policy",
   description:
-    "Transparent details on essential cookies and optional analytics storage used by NaijaDirectory.",
+    "Transparent details on essential cookies and optional analytics storage used by NaijaLaunches.",
   path: "/cookies",
 });
 

@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Category, ProductSummary } from "@/types/domain";
 import { DEV_PREVIEW_CATEGORIES } from "./dev-preview";
@@ -126,10 +127,12 @@ export function filterAndSortProducts(
   };
 }
 
-export async function getActiveCategories(): Promise<Category[]> {
-  const supabase = await createSupabaseServerClient();
+export async function getActiveCategories(
+  client?: SupabaseClient
+): Promise<Category[]> {
+  const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
-    return DEV_PREVIEW_CATEGORIES;
+    return client ? [] : DEV_PREVIEW_CATEGORIES;
   }
 
   const { data, error } = await supabase
@@ -139,7 +142,7 @@ export async function getActiveCategories(): Promise<Category[]> {
     .order("sort_order", { ascending: true });
 
   if (error || !data || data.length === 0) {
-    return DEV_PREVIEW_CATEGORIES;
+    return client ? [] : DEV_PREVIEW_CATEGORIES;
   }
 
   return data as Category[];
@@ -202,8 +205,10 @@ function mapSupabaseRowToDetail(row: SupabaseProductRow): ProductDetail {
   };
 }
 
-export async function fetchPublishedCatalog(): Promise<ProductDetail[]> {
-  const supabase = await createSupabaseServerClient();
+export async function fetchPublishedCatalog(
+  client?: SupabaseClient
+): Promise<ProductDetail[]> {
+  const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
     return [];
   }
@@ -257,16 +262,18 @@ export async function getDirectoryOverview(): Promise<DirectoryOverview> {
 }
 
 export async function searchDirectoryProducts(
-  filters: ExploreFilters
+  filters: ExploreFilters,
+  client?: SupabaseClient
 ): Promise<PaginatedProductsResult> {
-  const catalog = await fetchPublishedCatalog();
+  const catalog = await fetchPublishedCatalog(client);
   return filterAndSortProducts(catalog, filters);
 }
 
 export async function getPublishedProductBySlug(
-  slug: string
+  slug: string,
+  client?: SupabaseClient
 ): Promise<{ product: ProductDetail | null; related: ProductSummary[] }> {
-  const catalog = await fetchPublishedCatalog();
+  const catalog = await fetchPublishedCatalog(client);
   const product = catalog.find((item) => item.slug === slug) ?? null;
 
   if (!product) {

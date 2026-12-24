@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { recordAuditLog } from "@/modules/admin/audit";
 import { BLOG_POSTS } from "./posts";
@@ -120,7 +120,7 @@ export function mapDbRowToBlogPost(row: AdminBlogPostRow): BlogPost {
     category: row.category || "Ecosystem Guide",
     publishedAt: row.published_at,
     updatedAt: row.updated_at ? row.updated_at.slice(0, 10) : row.published_at,
-    author: row.author || "NaijaDirectory Editorial",
+    author: row.author || "NaijaLaunches Editorial",
     readingTimeMinutes: row.reading_time_minutes || 5,
     coverImage: {
       src: row.cover_image_url || "/images/blog/nigerian-tech-startups-cover.svg",

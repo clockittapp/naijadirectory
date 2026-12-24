@@ -9,9 +9,18 @@ export function getPublicSupabaseEnv() {
   return { url, anonKey };
 }
 
-const DEFAULT_APP_URL = "https://naijadirectory.vercel.app";
+const DEFAULT_APP_URL = "https://naijalaunches.vercel.app";
 
+/**
+ * Returns the centralized canonical site URL without trailing slash.
+ * Precedence: NEXT_PUBLIC_SITE_URL -> NEXT_PUBLIC_APP_URL -> VERCEL_PROJECT_PRODUCTION_URL -> default.
+ */
 export function getAppUrl(): string {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (siteUrl) {
+    return siteUrl.replace(/\/+$/, "");
+  }
+
   const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
   if (configured) {
     return configured.replace(/\/+$/, "");

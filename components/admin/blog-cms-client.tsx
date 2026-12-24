@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -102,7 +102,7 @@ function createEmptyEditorState(): EditorState {
     focusKeyword: "",
     keywordsText: "",
     category: "Ecosystem Guide",
-    author: "NaijaDirectory Editorial",
+    author: "NaijaLaunches Editorial",
     readingTimeMinutes: 5,
     coverImageUrl: DEFAULT_COVER,
     coverImageAlt: "",
@@ -135,7 +135,7 @@ function rowToEditorState(row: AdminBlogPostRow): EditorState {
     focusKeyword: row.focus_keyword || "",
     keywordsText: (row.keywords ?? []).join(", "),
     category: row.category || "Ecosystem Guide",
-    author: row.author || "NaijaDirectory Editorial",
+    author: row.author || "NaijaLaunches Editorial",
     readingTimeMinutes: row.reading_time_minutes || 5,
     coverImageUrl: row.cover_image_url || DEFAULT_COVER,
     coverImageAlt: row.cover_image_alt || "",
@@ -471,7 +471,7 @@ export function BlogCmsClient({
                 onChange={(e) =>
                   setEditor({ ...editor, author: e.target.value })
                 }
-                placeholder="NaijaDirectory Editorial"
+                placeholder="NaijaLaunches Editorial"
                 required
               />
             </div>

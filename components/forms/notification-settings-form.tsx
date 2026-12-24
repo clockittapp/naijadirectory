@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import type { NotificationPreferences } from "@/modules/notifications/service";
@@ -31,7 +31,7 @@ export function NotificationSettingsForm({
         Email &amp; Notification Settings
       </h2>
       <p className="text-xs text-ink-muted mb-5">
-        Control which non-essential emails NaijaDirectory sends to{" "}
+        Control which non-essential emails NaijaLaunches sends to{" "}
         <span className="font-mono text-ink">{email ?? "your email"}</span>.
       </p>
 

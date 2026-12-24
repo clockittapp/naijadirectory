@@ -1,4 +1,4 @@
-import type { BlogPost } from "./types";
+﻿import type { BlogPost } from "./types";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -28,11 +28,11 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Ecosystem Guide",
     publishedAt: "2026-12-21",
     updatedAt: "2026-12-21",
-    author: "NaijaDirectory Editorial",
+    author: "NaijaLaunches Editorial",
     readingTimeMinutes: 8,
     coverImage: {
       src: "/images/blog/nigerian-tech-startups-cover.svg",
-      alt: "10 Nigerian Tech Startups and Digital Products You Should Know About — featuring Paystack, Flutterwave, Moniepoint, PiggyVest, Bumpa and Mono on NaijaDirectory",
+      alt: "10 Nigerian Tech Startups and Digital Products You Should Know About — featuring Paystack, Flutterwave, Moniepoint, PiggyVest, Bumpa and Mono on NaijaLaunches",
       width: 1200,
       height: 630,
     },
@@ -248,16 +248,16 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         id: "discover-more",
-        heading: "Discover More Nigerian-Built Digital Products on Naija Directories",
+        heading: "Discover More Nigerian-Built Digital Products on NaijaLaunches",
         paragraphs: [
           "The Nigerian technology ecosystem has more to offer than the handful of companies that regularly make headlines.",
           "There are independent developers, early-stage founders, SaaS companies and growing technology businesses building useful digital products across different industries.",
-          "Naija Directories exists to make discovering these products easier.",
+          "NaijaLaunches exists to make discovering these products easier.",
           "It is a discovery platform dedicated to Nigerian-built digital products, helping people explore software, applications, SaaS platforms, marketplaces, APIs and other technology solutions created by Nigerian founders.",
           "Whether you are looking for a tool to improve your business, researching Nigerian startups or building a product of your own, there is more to discover.",
         ],
         ctaText:
-          "Explore Nigerian-built digital products on Naija Directories and discover what local founders are building. Have a Nigerian-built digital product? You can also submit it to Naija Directories and help more people discover your work.",
+          "Explore Nigerian-built digital products on NaijaLaunches and discover what local founders are building. Have a Nigerian-built digital product? You can also submit it to NaijaLaunches and help more people discover your work.",
       },
     ],
     faqs: [
@@ -279,12 +279,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Where can I discover Nigerian-built software and applications?",
         answer:
-          "Naija Directories is a discovery platform dedicated to helping people find Nigerian-built digital products, including SaaS platforms, mobile applications, marketplaces and developer tools.",
+          "NaijaLaunches is a discovery platform dedicated to helping people find Nigerian-built digital products, including SaaS platforms, mobile applications, marketplaces and developer tools.",
       },
       {
-        question: "Can Nigerian startups list their products on Naija Directories?",
+        question: "Can Nigerian startups list their products on NaijaLaunches?",
         answer:
-          "Yes. Nigerian founders and product owners can submit eligible digital products to Naija Directories for discovery.",
+          "Yes. Nigerian founders and product owners can submit eligible digital products to NaijaLaunches for discovery.",
       },
     ],
     editorialNote:

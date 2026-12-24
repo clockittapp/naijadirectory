@@ -1,4 +1,4 @@
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+﻿import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { BarDatum } from "@/components/admin/charts";
 
 export interface PlatformAnalyticsReport {
@@ -113,8 +113,8 @@ export async function getPlatformAnalyticsReport(): Promise<PlatformAnalyticsRep
       try {
         const host = new URL(row.referrer as string).hostname.replace(/^www\./, "");
         if (
-          host !== "naijadirectory.vercel.app" &&
-          host !== "naijadirectory.ng" &&
+          host !== "NaijaLaunches.vercel.app" &&
+          host !== "NaijaLaunches.ng" &&
           host !== "localhost" &&
           host !== "127.0.0.1"
         ) {

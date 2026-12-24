@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -12,32 +12,32 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About NaijaDirectory",
+  title: "About NaijaLaunches",
   description:
-    "Learn about NaijaDirectory's mission to make Nigerian-built SaaS and digital products discoverable for free.",
+    "Learn about NaijaLaunches's mission to make Nigerian-built SaaS and digital products discoverable for free.",
   path: "/about",
 });
 
 const ABOUT_FAQS = [
   {
-    question: "What is NaijaDirectory?",
+    question: "What is NaijaLaunches?",
     answer:
-      "NaijaDirectory is a free, community-supported discovery and launch platform for Nigerian-built SaaS products, mobile apps, APIs, fintech tools, and other digital software.",
+      "NaijaLaunches is a free, community-supported discovery and launch platform for Nigerian-built SaaS products, mobile apps, APIs, fintech tools, and other digital software.",
   },
   {
     question: "How much does it cost to list or launch a product?",
     answer:
-      "Account creation, standard product submissions, and product launches on NaijaDirectory are free.",
+      "Account creation, standard product submissions, and product launches on NaijaLaunches are free.",
   },
   {
-    question: "Who can submit a product to NaijaDirectory?",
+    question: "Who can submit a product to NaijaLaunches?",
     answer:
       "Founders, builders, and community members can submit digital products that are Nigerian-founded, Nigerian-built, or of Nigerian origin, subject to our eligibility guidelines.",
   },
   {
-    question: "How can AI assistants and search engines index NaijaDirectory?",
+    question: "How can AI assistants and search engines index NaijaLaunches?",
     answer:
-      "NaijaDirectory provides standard XML sitemaps, Schema.org JSON-LD structured data on product, launch, category, and founder pages, and machine-readable llms.txt and llms-full.txt indexes.",
+      "NaijaLaunches provides standard XML sitemaps, Schema.org JSON-LD structured data on product, launch, category, and founder pages, and machine-readable llms.txt and llms-full.txt indexes.",
   },
 ];
 
@@ -56,10 +56,10 @@ export default async function AboutPage() {
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-6">
         <Card className="p-6 sm:p-10 space-y-5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-            About NaijaDirectory
+            About NaijaLaunches
           </h1>
           <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-            NaijaDirectory is a community-supported discovery and launch
+            NaijaLaunches is a community-supported discovery and launch
             platform for Nigerian-built digital products—helping founders reach
             users and helping users discover useful software made by Nigerian
             builders.

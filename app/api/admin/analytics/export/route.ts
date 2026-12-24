@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { canAccessAdmin } from "@/lib/permissions/roles";
 import {
@@ -20,7 +20,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="naijadirectory-analytics-${dateStamp}.csv"`,
+      "Content-Disposition": `attachment; filename="NaijaLaunches-analytics-${dateStamp}.csv"`,
       "Cache-Control": "no-store",
     },
   });

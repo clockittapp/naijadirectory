@@ -26,7 +26,7 @@ export async function sendTransactionalEmail(
   }
 
   const from =
-    process.env.EMAIL_FROM ?? "NaijaDirectory <noreply@naijadirectory.ng>";
+    process.env.EMAIL_FROM ?? "NaijaLaunches <noreply@naijadirectory.ng>";
 
   try {
     const response = await fetch("https://api.resend.com/emails", {

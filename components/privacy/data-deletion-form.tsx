@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -15,7 +15,7 @@ interface DataDeletionFormProps {
 
 const DELETION_REASONS = [
   "Getting too many emails or notifications",
-  "Not using NaijaDirectory anymore",
+  "Not using NaijaLaunches anymore",
   "Found it hard to set up or list a product",
   "Privacy or data concerns",
   "Other reason",

@@ -1,13 +1,13 @@
-export interface BlogCompanyProfile {
+﻿export interface BlogCompanyProfile {
   rank: number;
   id: string;
   name: string;
   categoryLabel: string;
   websiteUrl: string;
   paragraphs: string[];
-  /** Optional internal link to an existing product listing on NaijaDirectory */
+  /** Optional internal link to an existing product listing on NaijaLaunches */
   internalProductPath?: string;
-  /** Optional internal link to an existing category page on NaijaDirectory */
+  /** Optional internal link to an existing category page on NaijaLaunches */
   internalCategoryPath?: string;
   internalCategoryLabel?: string;
 }

@@ -52,15 +52,15 @@ describe("Blog Article & SEO Integration", () => {
         category: post.category,
         keywords: post.keywords,
       },
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
 
     expect(articleJsonLd["@type"]).toBe("BlogPosting");
     expect(articleJsonLd.url).toBe(
-      "https://naijadirectory.ng/blog/nigerian-tech-startups-digital-products"
+      "https://NaijaLaunches.ng/blog/nigerian-tech-startups-digital-products"
     );
     expect(articleJsonLd.image).toEqual([
-      "https://naijadirectory.ng/images/blog/nigerian-tech-startups-cover.svg",
+      "https://NaijaLaunches.ng/images/blog/nigerian-tech-startups-cover.svg",
     ]);
 
     const breadcrumbs = buildBreadcrumbJsonLd(
@@ -69,7 +69,7 @@ describe("Blog Article & SEO Integration", () => {
         { name: "Blog", path: "/blog" },
         { name: post.title, path: `/blog/${post.slug}` },
       ],
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
     expect(breadcrumbs.itemListElement).toHaveLength(3);

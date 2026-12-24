@@ -2,12 +2,41 @@ import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
 import { requireAdminPermission } from "@/modules/authentication/service";
 import { getPlatformAnalyticsReport } from "@/modules/admin/analytics";
+import {
+  getProductDistributionAnalytics,
+  type DistributionRange,
+} from "@/modules/admin/distribution";
+import { getAppUrl } from "@/lib/env";
 import { Card } from "@/components/ui/card";
 import { HorizontalBarList } from "@/components/admin/charts";
+import { CampaignLinkGenerator } from "@/components/admin/campaign-link-generator";
 
-export default async function AdminAnalyticsPage() {
+interface AdminAnalyticsPageProps {
+  searchParams: Promise<{ range?: string }>;
+}
+
+const RANGE_OPTIONS: { value: DistributionRange; label: string }[] = [
+  { value: "7d", label: "7 days" },
+  { value: "30d", label: "30 days" },
+  { value: "90d", label: "90 days" },
+  { value: "all", label: "All time" },
+];
+
+export default async function AdminAnalyticsPage({
+  searchParams,
+}: AdminAnalyticsPageProps) {
   await requireAdminPermission("view_analytics");
-  const report = await getPlatformAnalyticsReport();
+  const sp = await searchParams;
+  const range: DistributionRange =
+    sp.range === "7d" || sp.range === "30d" || sp.range === "90d" || sp.range === "all"
+      ? sp.range
+      : "30d";
+
+  const [report, distribution] = await Promise.all([
+    getPlatformAnalyticsReport(),
+    getProductDistributionAnalytics(range),
+  ]);
+  const baseUrl = getAppUrl();
 
   return (
     <div className="space-y-8">
@@ -30,6 +59,134 @@ export default async function AdminAnalyticsPage() {
           Export CSV Report
         </a>
       </div>
+
+      {/* Product Distribution Analytics (Real Recorded Events) */}
+      <section className="space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-lg font-bold text-ink">
+              Product Distribution Analytics
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Actual recorded human events (bots &amp; admin traffic excluded).
+            </p>
+          </div>
+          <div className="inline-flex w-fit rounded-full border border-border-subtle bg-surface p-1 text-xs">
+            {RANGE_OPTIONS.map((opt) => (
+              <Link
+                key={opt.value}
+                href={`/admin/analytics?range=${opt.value}`}
+                className={
+                  range === opt.value
+                    ? "rounded-full bg-emerald-deep px-3 py-1 font-semibold text-white"
+                    : "rounded-full px-3 py-1 font-medium text-ink-muted hover:text-ink"
+                }
+              >
+                {opt.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <Card className="p-4">
+            <p className="text-xs font-medium text-ink-muted">Product Views</p>
+            <p className="mt-1.5 font-display text-2xl font-bold text-ink">
+              {distribution.totalViews.toLocaleString()}
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs font-medium text-ink-muted">Unique Visitors</p>
+            <p className="mt-1.5 font-display text-2xl font-bold text-ink">
+              {distribution.uniqueVisitors.toLocaleString()}
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs font-medium text-ink-muted">Website Clicks</p>
+            <p className="mt-1.5 font-display text-2xl font-bold text-emerald-deep">
+              {distribution.totalClicks.toLocaleString()}
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs font-medium text-ink-muted">Social Shares</p>
+            <p className="mt-1.5 font-display text-2xl font-bold text-ink">
+              {distribution.totalShares.toLocaleString()}
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs font-medium text-ink-muted">Links Copied</p>
+            <p className="mt-1.5 font-display text-2xl font-bold text-ink">
+              {distribution.totalCopyLinks.toLocaleString()}
+            </p>
+          </Card>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <Card className="p-5">
+            <h3 className="font-display text-sm font-bold text-ink mb-4">
+              Most Viewed Products
+            </h3>
+            <HorizontalBarList items={distribution.mostViewedProducts} />
+          </Card>
+          <Card className="p-5">
+            <h3 className="font-display text-sm font-bold text-ink mb-4">
+              Most Clicked Products
+            </h3>
+            <HorizontalBarList items={distribution.mostClickedProducts} />
+          </Card>
+          <Card className="p-5">
+            <h3 className="font-display text-sm font-bold text-ink mb-4">
+              Top Traffic Sources
+            </h3>
+            <HorizontalBarList items={distribution.topSources} />
+          </Card>
+          <Card className="p-5">
+            <h3 className="font-display text-sm font-bold text-ink mb-4">
+              Campaign Traffic
+            </h3>
+            <HorizontalBarList items={distribution.topCampaigns} />
+          </Card>
+        </div>
+
+        {distribution.dailyTrends.length > 0 && (
+          <Card className="p-5">
+            <h3 className="font-display text-sm font-bold text-ink mb-3">
+              Daily Traffic Trends
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left">
+                <thead className="border-b border-border-subtle text-ink-muted">
+                  <tr>
+                    <th className="py-2 pr-4 font-semibold">Date</th>
+                    <th className="py-2 pr-4 font-semibold">Product Views</th>
+                    <th className="py-2 font-semibold">Website Clicks</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-subtle/60">
+                  {distribution.dailyTrends.map((point) => (
+                    <tr key={point.date}>
+                      <td className="py-2 pr-4 font-mono text-ink-muted">
+                        {point.date}
+                      </td>
+                      <td className="py-2 pr-4 font-semibold text-ink">
+                        {point.views}
+                      </td>
+                      <td className="py-2 font-semibold text-emerald-deep">
+                        {point.clicks}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
+
+        <CampaignLinkGenerator
+          products={distribution.publishedProducts}
+          baseUrl={baseUrl}
+        />
+      </section>
 
       {/* Platform & Submission KPIs */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

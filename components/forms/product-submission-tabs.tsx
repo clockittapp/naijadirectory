@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -581,7 +581,7 @@ export function ProductSubmissionTabs({
                 />
                 <span>
                   I confirm that the submitted product information may be
-                  published publicly on NaijaDirectory.
+                  published publicly on NaijaLaunches.
                 </span>
               </label>
               <label className="flex items-start gap-2 cursor-pointer">

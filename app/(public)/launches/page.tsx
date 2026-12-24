@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ChevronUp, Plus, Rocket } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Product Launches",
   description:
-    "Discover new Nigerian SaaS products and startups launching on NaijaDirectory.",
+    "Discover new Nigerian SaaS products and startups launching on NaijaLaunches.",
   path: "/launches",
 });
 
@@ -35,7 +35,7 @@ export default async function LaunchesPage() {
       ? buildItemListJsonLd({
           name: "Nigerian Product Launches",
           description:
-            "Active and recent launches of Nigerian digital products on NaijaDirectory.",
+            "Active and recent launches of Nigerian digital products on NaijaLaunches.",
           path: "/launches",
           items: launches.map((l) => ({
             name: `${l.title} — ${l.product.name}`,

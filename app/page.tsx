@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import {
   Search,
@@ -84,7 +84,7 @@ export default async function HomePage() {
           buildItemListJsonLd({
             name: "Trending Nigerian Digital Products",
             description:
-              "Top-trending Nigerian-built SaaS products, mobile apps, APIs, and digital tools on NaijaDirectory.",
+              "Top-trending Nigerian-built SaaS products, mobile apps, APIs, and digital tools on NaijaLaunches.",
             path: "/",
             items: overview.trending.map((p) => ({
               name: p.name,
@@ -112,7 +112,7 @@ export default async function HomePage() {
         <section className="rounded-2xl border border-border-subtle bg-surface p-4 sm:p-5 text-ink">
           <div>
             <p className="text-xs font-medium text-ink-muted">
-              {session ? `Hey ${displayName}!` : "Welcome to NaijaDirectory"}
+              {session ? `Hey ${displayName}!` : "Welcome to NaijaLaunches"}
             </p>
             <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink max-w-md leading-tight">
               Let&apos;s find your best Nigerian product!
@@ -277,7 +277,7 @@ export default async function HomePage() {
               </p>
               <p className="mt-1 text-xs text-ink-muted max-w-md mx-auto">
                 Be the first Nigerian founder to submit a SaaS, API, or digital
-                product to NaijaDirectory.
+                product to NaijaLaunches.
               </p>
               <Link
                 href="/dashboard/products/new"

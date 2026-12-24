@@ -45,7 +45,7 @@ export async function generateMetadata({
     title: `${founder.display_name} (@${founder.username})`,
     description:
       founder.bio ??
-      `Products and launches by ${founder.display_name} on NaijaDirectory.`,
+      `Products and launches by ${founder.display_name} on NaijaLaunches.`,
     path: `/founders/${founder.username}`,
     type: "profile",
   });
@@ -173,7 +173,7 @@ export default async function FounderProfilePage({
           <h2 className="font-display text-base font-bold text-ink">About</h2>
           <p className="mt-2 text-sm text-ink-muted leading-relaxed">
             {founder.bio ??
-              "Nigerian builder shipping digital products on NaijaDirectory."}
+              "Nigerian builder shipping digital products on NaijaLaunches."}
           </p>
         </section>
 

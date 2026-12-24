@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -135,7 +135,7 @@ export function LandingSections({
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
             <Layers className="h-3.5 w-3.5 text-emerald-deep" aria-hidden="true" />
-            Why NaijaDirectory
+            Why NaijaLaunches
           </span>
 
           <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl leading-tight">
@@ -155,7 +155,7 @@ export function LandingSections({
               </h3>
               <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
                 Great products built in Lagos, Abuja, Port Harcourt, and the
-                diaspora often get buried in generic feeds. NaijaDirectory gives
+                diaspora often get buried in generic feeds. NaijaLaunches gives
                 builders a verified, community-powered stage to launch, get
                 tested, and reach early customers.
               </p>

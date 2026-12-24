@@ -20,7 +20,7 @@ function makeDbRow(overrides: Partial<AdminBlogPostRow> = {}): AdminBlogPostRow 
     focus_keyword: "Nigerian fintech APIs",
     keywords: ["fintech", "APIs", "Nigeria"],
     category: "Ecosystem Guide",
-    author: "NaijaDirectory Editorial",
+    author: "NaijaLaunches Editorial",
     reading_time_minutes: 6,
     cover_image_url: "/images/blog/cover.svg",
     cover_image_alt: "Cover",

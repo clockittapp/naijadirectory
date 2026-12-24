@@ -1,4 +1,4 @@
-import { canModerateSubmission } from "@/lib/permissions/roles";
+﻿import { canModerateSubmission } from "@/lib/permissions/roles";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { canonicalizeProductUrl, slugify } from "@/lib/utils";
 import {
@@ -506,7 +506,7 @@ export async function executeSubmissionModeration(params: {
     suspended: "product_suspended",
   };
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://naijadirectory.ng";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://NaijaLaunches.ng";
   await dispatchAdminNotification({
     recipientProfileId: record.submitted_by,
     type: `submission_${params.nextStatus}`,

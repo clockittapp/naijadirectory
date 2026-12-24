@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import {
   getRolePermissionOverrides,
   requireAdminOrModeratorSession,
@@ -7,7 +7,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { AdminShell } from "@/components/admin/shell";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard | NaijaDirectory",
+  title: "Admin Dashboard | NaijaLaunches",
   robots: {
     index: false,
     follow: false,

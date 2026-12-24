@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -117,7 +117,7 @@ export default function SignInPage() {
           </form>
 
           <p className="mt-6 text-center text-xs text-ink-muted">
-            New to NaijaDirectory?{" "}
+            New to NaijaLaunches?{" "}
             <Link
               href="/auth/sign-up"
               className="font-semibold text-emerald-deep hover:underline"

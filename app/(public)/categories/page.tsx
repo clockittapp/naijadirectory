@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
@@ -28,7 +28,7 @@ export default async function CategoriesPage() {
   const structuredData = buildItemListJsonLd({
     name: "Nigerian Digital Product Categories",
     description:
-      "Software and digital product categories on NaijaDirectory.",
+      "Software and digital product categories on NaijaLaunches.",
     path: "/categories",
     items: categories.map((cat) => ({
       name: cat.name,

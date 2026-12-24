@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
-  description: "Terms of service for NaijaDirectory users and founders.",
+  description: "Terms of service for NaijaLaunches users and founders.",
   path: "/terms",
 });
 
@@ -24,13 +24,13 @@ export default async function TermsPage() {
             Terms of Use
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
-            By using NaijaDirectory, you agree to submit accurate product
+            By using NaijaLaunches, you agree to submit accurate product
             information, respect intellectual property, and follow our
             community moderation standards.
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-ink-muted">
             <li>Standard product listings and launches are free of charge.</li>
-            <li>NaijaDirectory does not guarantee traffic, votes, or revenue.</li>
+            <li>NaijaLaunches does not guarantee traffic, votes, or revenue.</li>
             <li>Community submissions do not confer ownership; founders must verify ownership separately.</li>
             <li>Moderators and administrators may reject, suspend, or remove listings that violate eligibility rules.</li>
           </ul>

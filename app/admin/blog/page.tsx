@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { BookOpen, FileEdit } from "lucide-react";
 import { requireAdminPermission } from "@/modules/authentication/service";
 import { getAdminBlogPosts } from "@/modules/blog/service";
@@ -16,7 +16,7 @@ export default async function AdminBlogCmsPage() {
             Blog &amp; Editorial CMS
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Create, edit, publish, and manage NaijaDirectory blog articles,
+            Create, edit, publish, and manage NaijaLaunches blog articles,
             product spotlights, SEO metadata, and FAQs without touching code.
           </p>
         </div>

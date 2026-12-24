@@ -126,11 +126,11 @@ vi.mock("@/modules/founders/service", async (importOriginal) => {
 
 describe("SEO & AEO helpers", () => {
   it("normalizes canonical URLs cleanly", () => {
-    expect(buildCanonicalUrl("/", "https://naijadirectory.ng/")).toBe(
-      "https://naijadirectory.ng/"
+    expect(buildCanonicalUrl("/", "https://NaijaLaunches.ng/")).toBe(
+      "https://NaijaLaunches.ng/"
     );
-    expect(buildCanonicalUrl("explore/", "https://naijadirectory.ng/")).toBe(
-      "https://naijadirectory.ng/explore"
+    expect(buildCanonicalUrl("explore/", "https://NaijaLaunches.ng/")).toBe(
+      "https://NaijaLaunches.ng/explore"
     );
   });
 
@@ -149,7 +149,7 @@ describe("SEO & AEO helpers", () => {
     });
 
     expect(meta.alternates?.canonical).toContain("/explore");
-    expect(meta.openGraph?.title).toBe("Explore Directory | NaijaDirectory");
+    expect(meta.openGraph?.title).toBe("Explore Directory | NaijaLaunches");
     expect(meta.twitter).toMatchObject({ card: "summary_large_image" });
     expect(meta.robots).toEqual({
       index: false,
@@ -159,13 +159,13 @@ describe("SEO & AEO helpers", () => {
   });
 
   it("builds Organization, WebSite SearchAction, Breadcrumb, and FAQ JSON-LD", () => {
-    const org = buildOrganizationJsonLd("https://naijadirectory.ng");
+    const org = buildOrganizationJsonLd("https://NaijaLaunches.ng");
     expect(org["@type"]).toBe("Organization");
 
-    const site = buildWebSiteJsonLd("https://naijadirectory.ng");
+    const site = buildWebSiteJsonLd("https://NaijaLaunches.ng");
     expect(site.potentialAction["@type"]).toBe("SearchAction");
     expect(site.potentialAction.target.urlTemplate).toBe(
-      "https://naijadirectory.ng/explore?q={search_term_string}"
+      "https://NaijaLaunches.ng/explore?q={search_term_string}"
     );
 
     const breadcrumbs = buildBreadcrumbJsonLd(
@@ -173,7 +173,7 @@ describe("SEO & AEO helpers", () => {
         { name: "Home", path: "/" },
         { name: "Fintech", path: "/categories/fintech" },
       ],
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(breadcrumbs.itemListElement).toHaveLength(2);
 
@@ -227,7 +227,7 @@ describe("SEO & AEO helpers", () => {
     const withRating = buildSoftwareApplicationJsonLd(
       sampleProduct,
       { ratingAverage: 4.5, ratingCount: 4, showAggregateRating: true },
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(withRating.aggregateRating).toEqual({
       "@type": "AggregateRating",
@@ -241,7 +241,7 @@ describe("SEO & AEO helpers", () => {
     const withoutRating = buildSoftwareApplicationJsonLd(
       sampleProduct,
       { ratingAverage: null, ratingCount: 1, showAggregateRating: false },
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(withoutRating.aggregateRating).toBeUndefined();
 
@@ -258,7 +258,7 @@ describe("SEO & AEO helpers", () => {
         products: [],
         source: "supabase",
       },
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(founderLd["@type"]).toBe("ProfilePage");
     expect(founderLd.mainEntity.sameAs).toEqual([
@@ -287,7 +287,7 @@ describe("SEO & AEO helpers", () => {
         source: "supabase",
       },
       3,
-      "https://naijadirectory.ng"
+      "https://NaijaLaunches.ng"
     );
     expect(launchLd["@type"]).toBe("Article");
     expect(launchLd.interactionStatistic[0].userInteractionCount).toBe(12);
@@ -335,7 +335,7 @@ describe("robots.ts, sitemap.ts, and llms.txt routes", () => {
     expect(resSummary.status).toBe(200);
     expect(resSummary.headers.get("content-type")).toContain("text/plain");
     const summaryText = await resSummary.text();
-    expect(summaryText).toContain("# NaijaDirectory");
+    expect(summaryText).toContain("# NaijaLaunches");
     expect(summaryText).toContain("/llms-full.txt");
     expect(summaryText).toContain("PayNaija");
 
@@ -343,7 +343,7 @@ describe("robots.ts, sitemap.ts, and llms.txt routes", () => {
     expect(resFull.status).toBe(200);
     expect(resFull.headers.get("content-type")).toContain("text/plain");
     const fullText = await resFull.text();
-    expect(fullText).toContain("# NaijaDirectory — Full Directory Index");
+    expect(fullText).toContain("# NaijaLaunches — Full Directory Index");
     expect(fullText).toContain("### PayNaija");
     expect(fullText).toContain("### PayNaija v2 Launch");
     expect(fullText).toContain("Ada Obi (@ada)");

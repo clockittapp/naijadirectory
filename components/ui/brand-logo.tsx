@@ -41,12 +41,12 @@ export interface BrandLogoProps {
   /**
    * "light" for white/light backgrounds ("Naija" in black).
    * "dark" for black/dark backgrounds ("Naija" in white).
-   * "Directory" is always green.
+   * "Launches" is always green.
    */
   tone?: "light" | "dark";
   /** Size preset for the icon and wordmark */
   size?: "sm" | "md" | "lg";
-  /** Whether to show the "NaijaDirectory" wordmark next to the folder icon */
+  /** Whether to show the "NaijaLaunches" wordmark next to the folder icon */
   showText?: boolean;
   /** Responsive class for hiding/showing the wordmark (e.g. "hidden sm:inline-flex") */
   textClassName?: string;
@@ -86,7 +86,7 @@ export function BrandLogo({
           )}
         >
           <span className={naijaColor}>Naija</span>
-          <span className="text-[#00B140]">Directory</span>
+          <span className="text-[#00B140]">Launches</span>
         </span>
       )}
     </span>

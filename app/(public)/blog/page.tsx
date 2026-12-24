@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Nigerian tech startups",
     "Nigerian digital products",
     "Nigerian tech blog",
-    "NaijaDirectory blog",
+    "NaijaLaunches blog",
   ],
 });
 
@@ -56,7 +56,7 @@ export default async function BlogIndexPage() {
       { name: "Blog", path: "/blog" },
     ]),
     buildItemListJsonLd({
-      name: "NaijaDirectory Blog Articles",
+      name: "NaijaLaunches Blog Articles",
       description:
         "Editorial guides and spotlights on Nigerian tech startups and digital products.",
       path: "/blog",
@@ -98,7 +98,7 @@ export default async function BlogIndexPage() {
             Editorial
           </span>
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            NaijaDirectory Blog
+            NaijaLaunches Blog
           </h1>
           <p className="text-sm text-ink-muted sm:text-base leading-relaxed">
             Guides, ecosystem spotlights, and practical overviews of Nigerian

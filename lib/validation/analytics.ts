@@ -7,6 +7,11 @@ export const productEventTypeSchema = z.enum([
   "vote",
   "review",
   "share",
+  "product_view",
+  "product_unique_view",
+  "website_click",
+  "social_share",
+  "copy_link",
 ]);
 
 export const analyticsSourceSchema = z.enum(["web", "server", "posthog_webhook"]);

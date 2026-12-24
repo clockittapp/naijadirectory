@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { DEV_PREVIEW_CATEGORIES } from "@/modules/products/dev-preview";
@@ -83,7 +83,7 @@ export function SiteFooter() {
             Standard listings are currently free to submit; optional paid
             featured placements may be introduced later with clear pricing.
           </p>
-          <p>© {new Date().getFullYear()} NaijaDirectory</p>
+          <p>© {new Date().getFullYear()} NaijaLaunches</p>
         </div>
       </div>
     </footer>

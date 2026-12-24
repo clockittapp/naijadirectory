@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { MailCheck } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
@@ -15,7 +15,7 @@ export default function VerifyEmailPage() {
           </h1>
           <p className="mt-2 text-sm text-ink-muted leading-relaxed">
             We sent a verification link to your email address. Click the link to
-            confirm your account and access your NaijaDirectory dashboard.
+            confirm your account and access your NaijaLaunches dashboard.
           </p>
           <div className="mt-6">
             <Link

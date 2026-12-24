@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How NaijaDirectory collects, uses, minimizes, and deletes personal data.",
+    "How NaijaLaunches collects, uses, minimizes, and deletes personal data.",
   path: "/privacy",
 });
 
@@ -39,7 +39,7 @@ export default async function PrivacyPage() {
             1. Data Minimization Principle
           </h2>
           <p className="text-ink-muted">
-            NaijaDirectory collects only the minimum information required to
+            NaijaLaunches collects only the minimum information required to
             operate the directory, authenticate accounts, and publish
             founder-submitted product listings. We do not sell personal data,
             run third-party ad trackers, or attach your email address to

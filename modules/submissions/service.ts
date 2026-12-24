@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { canonicalizeProductUrl, slugify } from "@/lib/utils";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { SubmissionStatus } from "@/types/domain";
@@ -27,10 +28,24 @@ export interface SubmissionResult {
   error?: string;
 }
 
+export interface PendingDuplicateMatch {
+  exists: boolean;
+  submissionId?: string;
+  status?: SubmissionStatus;
+}
+
+const ACTIVE_PENDING_STATUSES: SubmissionStatus[] = [
+  "draft",
+  "pending",
+  "under_review",
+  "changes_requested",
+];
+
 export async function checkDuplicateCanonicalDomain(
-  canonicalDomain: string
+  canonicalDomain: string,
+  client?: SupabaseClient
 ): Promise<{ exists: boolean; existingName?: string; existingSlug?: string }> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
     return { exists: false };
   }
@@ -53,8 +68,43 @@ export async function checkDuplicateCanonicalDomain(
   };
 }
 
+/**
+ * Checks whether the given user already has an active/pending submission
+ * matching the canonical domain. Scoped strictly to submitted_by = userId.
+ */
+export async function checkOwnPendingDuplicate(
+  userId: string,
+  canonicalDomain: string,
+  client?: SupabaseClient
+): Promise<PendingDuplicateMatch> {
+  const supabase = client ?? (await createSupabaseServerClient());
+  if (!supabase) {
+    return { exists: false };
+  }
+
+  const { data } = await supabase
+    .from("product_submissions")
+    .select("id, status")
+    .eq("submitted_by", userId)
+    .in("status", ACTIVE_PENDING_STATUSES)
+    .eq("submitted_payload->>canonicalDomain", canonicalDomain)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (!data) {
+    return { exists: false };
+  }
+
+  return {
+    exists: true,
+    submissionId: data.id as string,
+    status: data.status as SubmissionStatus,
+  };
+}
+
 async function isUserSuspended(
-  supabase: NonNullable<Awaited<ReturnType<typeof createSupabaseServerClient>>>,
+  supabase: SupabaseClient,
   userId: string
 ): Promise<boolean> {
   const { data } = await supabase
@@ -67,9 +117,10 @@ async function isUserSuspended(
 
 export async function createFounderSubmission(
   userId: string,
-  input: FounderSubmissionInput
+  input: FounderSubmissionInput,
+  client?: SupabaseClient
 ): Promise<SubmissionResult> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
     return {
       ok: false,
@@ -91,7 +142,8 @@ export async function createFounderSubmission(
   }
 
   const duplicate = await checkDuplicateCanonicalDomain(
-    canonical.canonicalDomain
+    canonical.canonicalDomain,
+    supabase
   );
 
   const payload = {
@@ -196,9 +248,10 @@ export async function createCommunitySuggestion(
 }
 
 export async function getUserSubmissions(
-  userId: string
+  userId: string,
+  client?: SupabaseClient
 ): Promise<SubmissionRecord[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = client ?? (await createSupabaseServerClient());
   if (!supabase) {
     return [];
   }

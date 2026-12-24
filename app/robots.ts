@@ -24,6 +24,7 @@ const PRIVATE_DISALLOW_PATHS = [
   "/api",
   "/auth",
   "/profile",
+  "/go",
 ];
 
 const AI_CRAWLER_USER_AGENTS = [

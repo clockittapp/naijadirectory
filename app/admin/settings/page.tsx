@@ -1,4 +1,4 @@
-import { requireAdminPermission } from "@/modules/authentication/service";
+﻿import { requireAdminPermission } from "@/modules/authentication/service";
 import { isSuperAdmin } from "@/lib/permissions/roles";
 import { getPlatformSettingsData } from "@/modules/admin/platform";
 import { SettingsClient } from "@/components/admin/settings-client";
@@ -14,7 +14,7 @@ export default async function AdminSettingsPage() {
           Platform Settings &amp; Permissions
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
-          Configure NaijaDirectory branding, SEO defaults, submission rules,
+          Configure NaijaLaunches branding, SEO defaults, submission rules,
           moderation policies, security settings, and role permissions.
         </p>
       </div>

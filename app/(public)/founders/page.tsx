@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
@@ -34,7 +34,7 @@ export default async function FoundersPage() {
       ? buildItemListJsonLd({
           name: "Nigerian Founders & Builders",
           description:
-            "Public profiles of Nigerian founders, engineers, and makers on NaijaDirectory.",
+            "Public profiles of Nigerian founders, engineers, and makers on NaijaLaunches.",
           path: "/founders",
           items: founders.map((f) => ({
             name: f.display_name,

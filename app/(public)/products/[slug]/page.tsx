@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
   buildPageMetadata,
   buildSoftwareApplicationJsonLd,
   serializeJsonLd,
@@ -37,6 +38,8 @@ import { Card } from "@/components/ui/card";
 import { ProductLogo } from "@/components/ui/product-logo";
 import { OutboundVisitButton } from "@/components/products/outbound-visit-button";
 import { ProductCard } from "@/components/products/product-card";
+import { ProductTracking } from "@/components/products/product-tracking";
+import { ProductShareControls } from "@/components/products/product-share-controls";
 import { UpvoteButton } from "@/components/products/upvote-button";
 import { ProductFeedbackSection } from "@/components/products/product-feedback-section";
 
@@ -57,7 +60,7 @@ export async function generateMetadata({
     };
   }
 
-  return buildPageMetadata({
+  const baseMeta = buildPageMetadata({
     title: `${product.name} — ${product.tagline}`,
     description: product.short_description,
     path: `/products/${product.slug}`,
@@ -68,6 +71,28 @@ export async function generateMetadata({
       ...product.tags.map((t) => t.name),
     ],
   });
+
+  const ogImageUrl = product.logo_url
+    ? product.logo_url.startsWith("http")
+      ? product.logo_url
+      : buildCanonicalUrl(product.logo_url)
+    : undefined;
+
+  return {
+    ...baseMeta,
+    ...(ogImageUrl
+      ? {
+          openGraph: {
+            ...baseMeta.openGraph,
+            images: [{ url: ogImageUrl, alt: `${product.name} logo` }],
+          },
+          twitter: {
+            ...baseMeta.twitter,
+            images: [ogImageUrl],
+          },
+        }
+      : {}),
+  };
 }
 
 export default async function ProductDetailPage({
@@ -123,6 +148,7 @@ export default async function ProductDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
+      <ProductTracking productId={product.id} productSlug={product.slug} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         <Link
@@ -203,14 +229,23 @@ export default async function ProductDetailPage({
                 </a>
                 <OutboundVisitButton
                   productId={product.id}
+                  productSlug={product.slug}
                   websiteUrl={product.website_url}
                   productName={product.name}
                 />
               </div>
-              <span className="font-mono text-[11px] text-ink-muted flex items-center gap-1">
-                <Globe className="h-3 w-3" />
-                {new URL(product.website_url).hostname.replace(/^www\./, "")}
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <ProductShareControls
+                  productId={product.id}
+                  productSlug={product.slug}
+                  productName={product.name}
+                  canonicalUrl={buildCanonicalUrl(`/products/${product.slug}`)}
+                />
+                <span className="font-mono text-[11px] text-ink-muted flex items-center gap-1">
+                  <Globe className="h-3 w-3" />
+                  {new URL(product.website_url).hostname.replace(/^www\./, "")}
+                </span>
+              </div>
             </div>
           </div>
         </Card>

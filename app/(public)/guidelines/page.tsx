@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Eligibility & Community Guidelines",
   description:
-    "Product eligibility rules, Nigerian connection criteria, and community standards for NaijaDirectory.",
+    "Product eligibility rules, Nigerian connection criteria, and community standards for NaijaLaunches.",
   path: "/guidelines",
 });
 
@@ -25,7 +25,7 @@ export default async function GuidelinesPage() {
             Product Eligibility &amp; Community Guidelines
           </h1>
           <p className="mt-2 text-sm text-ink-muted">
-            NaijaDirectory is a discovery and launch platform for genuine
+            NaijaLaunches is a discovery and launch platform for genuine
             digital products—not a general business directory or physical goods
             marketplace.
           </p>
