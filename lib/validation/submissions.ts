@@ -41,11 +41,7 @@ export const founderSubmissionSchema = z.object({
     "nigerian_built",
     "nigerian_origin",
   ]),
-  nigerianConnectionDescription: z
-    .string()
-    .trim()
-    .min(15, "Explain the Nigerian founder or builder connection.")
-    .max(600),
+  nigerianConnectionDescription: z.string().trim().max(600).optional(),
   companyName: z.string().trim().max(100).optional(),
   logoUrl: z
     .string()
@@ -98,11 +94,7 @@ export const communitySuggestionSchema = z.object({
     "nigerian_built",
     "nigerian_origin",
   ]),
-  nigerianConnectionDescription: z
-    .string()
-    .trim()
-    .min(15, "Explain why you believe it is Nigerian-built or Nigerian-founded.")
-    .max(500),
+  nigerianConnectionDescription: z.string().trim().max(500).optional(),
 });
 
 export const moderationDecisionSchema = z.object({

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChevronUp,
   MessageSquare,
+  Search,
   ShieldCheck,
   Tag,
   TrendingUp,
@@ -35,16 +36,8 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        {/* Status Pill */}
-        <div className="flex justify-center">
-          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-border bg-emerald-soft px-3 py-1 text-[11px] sm:text-xs font-semibold text-emerald-deep">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-deep" aria-hidden="true" />
-            <span className="truncate">Live Ecosystem · Nigerian Digital Products</span>
-          </div>
-        </div>
-
         {/* Editorial Headline */}
-        <div className="mx-auto mt-4 max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
             Discover, Launch &amp;{" "}
             <span className="text-emerald-deep">Back Nigerian Tech.</span>
@@ -55,6 +48,31 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
             fintech APIs, AI tools, and mobile apps. Sign in or register to
             submit your product, upvote launches, and enter the workspace.
           </p>
+
+          {/* Immediate Product Search (PRD 5.1) */}
+          <form
+            action="/explore"
+            method="GET"
+            className="mx-auto mt-5 flex max-w-lg items-center gap-2 rounded-full border border-border-subtle bg-surface p-1.5 pl-4 shadow-xs"
+          >
+            <Search
+              className="h-4 w-4 shrink-0 text-ink-muted"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              name="q"
+              placeholder="Search Nigerian SaaS, fintech, APIs, apps..."
+              aria-label="Search Nigerian digital products"
+              className="h-9 w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors cursor-pointer"
+            >
+              Search
+            </button>
+          </form>
 
           {/* Primary Auth-to-App CTAs */}
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -128,7 +146,7 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
                     <ChevronUp className="h-3 w-3 text-emerald-deep" aria-hidden="true" />
-                    {topLaunch?.vote_count ?? 42}
+                    {topLaunch?.vote_count ?? 0}
                   </span>
                 </div>
                 <p className="mt-2.5 font-display text-sm font-bold text-ink line-clamp-2">
@@ -229,10 +247,10 @@ export function LandingHero({ overview, launches }: LandingHeroProps) {
                   <TrendingUp className="h-4 w-4 text-emerald-deep" aria-hidden="true" />
                 </div>
                 <p className="mt-2 font-display text-2xl font-extrabold text-ink">
-                  +148%
+                  {overview.categories.length} Verticals
                 </p>
                 <p className="text-[11px] text-ink-muted">
-                  Outbound discovery clicks
+                  Real-time views &amp; outbound click tracking
                 </p>
                 {/* Mini bar chart */}
                 <div

@@ -38,7 +38,8 @@ export async function submitFounderProductAction(
     platforms,
     availabilityStatus: formData.get("availabilityStatus"),
     nigerianConnectionType: formData.get("nigerianConnectionType"),
-    nigerianConnectionDescription: formData.get("nigerianConnectionDescription"),
+    nigerianConnectionDescription:
+      formData.get("nigerianConnectionDescription") || undefined,
     companyName: formData.get("companyName") || undefined,
     logoUrl: formData.get("logoUrl") || undefined,
     demoVideoUrl: formData.get("demoVideoUrl") || undefined,
@@ -78,7 +79,8 @@ export async function submitCommunitySuggestionAction(
     primaryCategoryId: formData.get("primaryCategoryId"),
     logoUrl: formData.get("logoUrl") || undefined,
     nigerianConnectionType: formData.get("nigerianConnectionType"),
-    nigerianConnectionDescription: formData.get("nigerianConnectionDescription"),
+    nigerianConnectionDescription:
+      formData.get("nigerianConnectionDescription") || undefined,
   });
 
   if (!parsed.success) {

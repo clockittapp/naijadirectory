@@ -571,19 +571,6 @@ export function ProductSubmissionTabs({
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-ink mb-1.5">
-                Nigerian connection explanation *
-              </label>
-              <textarea
-                name="nigerianConnectionDescription"
-                required
-                rows={2}
-                placeholder="Briefly describe the Nigerian founder(s) or engineering team behind this product."
-                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
-              />
-            </div>
-
             <div className="space-y-2 pt-2 border-t border-border-subtle text-xs text-ink-muted">
               <label className="flex items-start gap-2 cursor-pointer">
                 <input
@@ -701,19 +688,12 @@ export function ProductSubmissionTabs({
               <select
                 name="nigerianConnectionType"
                 defaultValue="nigerian_founded"
-                className="h-10 w-full rounded-xl border border-border-subtle bg-surface px-3 text-sm text-ink mb-2"
+                className="h-10 w-full rounded-xl border border-border-subtle bg-surface px-3 text-sm text-ink"
               >
                 <option value="nigerian_founded">Nigerian-founded</option>
                 <option value="nigerian_built">Nigerian-built</option>
                 <option value="nigerian_origin">Nigerian-origin</option>
               </select>
-              <textarea
-                name="nigerianConnectionDescription"
-                required
-                rows={2}
-                placeholder="Why do you believe this product is Nigerian-built or Nigerian-founded?"
-                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-deep"
-              />
             </div>
 
             <Button
