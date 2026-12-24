@@ -1,17 +1,21 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/card";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 import { signInAction, type AuthActionResult } from "../actions";
 
 const initialState: AuthActionResult = {};
 
-export default function SignInPage() {
+function SignInFormContent() {
+  const searchParams = useSearchParams();
+  const nextPath = sanitizeNextPath(searchParams.get("next"), "");
   const [state, formAction, isPending] = React.useActionState(
     signInAction,
     initialState
@@ -42,7 +46,10 @@ export default function SignInPage() {
           )}
 
           <div className="mt-6">
-            <GoogleOAuthButton label="Continue with Google" />
+            <GoogleOAuthButton
+              label="Continue with Google"
+              nextPath={nextPath || "/"}
+            />
           </div>
 
           <div className="my-5 flex items-center gap-3">
@@ -54,6 +61,7 @@ export default function SignInPage() {
           </div>
 
           <form action={formAction} className="space-y-4">
+            {nextPath && <input type="hidden" name="next" value={nextPath} />}
             <div>
               <label
                 htmlFor="email"
@@ -131,3 +139,10 @@ export default function SignInPage() {
   );
 }
 
+export default function SignInPage() {
+  return (
+    <React.Suspense fallback={<div className="min-h-screen bg-canvas" />}>
+      <SignInFormContent />
+    </React.Suspense>
+  );
+}

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getAppUrl } from "@/lib/env";
 import {
@@ -44,7 +45,7 @@ export async function signInAction(
     return { error: error.message };
   }
 
-  redirect("/");
+  redirect(sanitizeNextPath(formData.get("next"), "/"));
 }
 
 export async function signUpAction(

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { sanitizeNextPath } from "@/lib/auth/redirects";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 interface GoogleOAuthButtonProps {
@@ -27,10 +28,7 @@ export function GoogleOAuthButton({
         return;
       }
 
-      const safeNext =
-        nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : "/";
+      const safeNext = sanitizeNextPath(nextPath, "/");
 
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
