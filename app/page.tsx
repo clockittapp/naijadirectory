@@ -11,10 +11,14 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
-import { getDirectoryOverview } from "@/modules/products/queries";
+import {
+  getActiveFeaturedPlacements,
+  getDirectoryOverview,
+  type FeaturedPlacementType,
+} from "@/modules/products/queries";
 import { getPublicLaunches } from "@/modules/launches/service";
 import { getUserNotifications } from "@/modules/notifications/service";
-import { getHomepageSponsoredSlot } from "@/modules/sponsored/service";
+import { getHomepageSponsoredSlots } from "@/modules/sponsored/service";
 import {
   getUserOwnedProductIds,
   getUserVotedProductIds,
@@ -34,16 +38,30 @@ import {
 } from "@/lib/seo";
 import { LandingPage } from "@/components/landing/landing-page";
 
+const PLACEMENT_LABELS: Record<FeaturedPlacementType, string> = {
+  weekly_spotlight: "Weekly Spotlight",
+  product_of_the_day: "Product of the Day",
+  homepage_featured: "Featured",
+};
+
 export default async function HomePage() {
-  const [session, overview, launches, sponsoredSlot] = await Promise.all([
-    getCurrentSession(),
-    getDirectoryOverview(),
-    getPublicLaunches(),
-    getHomepageSponsoredSlot(),
-  ]);
+  const [session, overview, launches, sponsoredSlots, featuredPlacements] =
+    await Promise.all([
+      getCurrentSession(),
+      getDirectoryOverview(),
+      getPublicLaunches(),
+      getHomepageSponsoredSlots(),
+      getActiveFeaturedPlacements(),
+    ]);
 
   if (!session) {
-    return <LandingPage overview={overview} launches={launches} />;
+    return (
+      <LandingPage
+        overview={overview}
+        launches={launches}
+        featuredPlacements={featuredPlacements}
+      />
+    );
   }
 
   const [notifications, votedIds, ownedIds] = await Promise.all([
@@ -193,6 +211,51 @@ export default async function HomePage() {
           </section>
         )}
 
+        {/* Weekly Spotlight & Featured Placements (managed in /admin/featured) */}
+        {featuredPlacements.length > 0 && (
+          <section className="mt-6" aria-label="Spotlights and featured products">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl font-bold text-ink">
+                Spotlights &amp; Featured
+              </h2>
+              <Link
+                href="/explore?sort=featured"
+                className="text-xs font-semibold text-ink-muted hover:text-emerald-deep transition-colors"
+              >
+                All featured
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {featuredPlacements.map((placement) => (
+                <div key={placement.id} className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 px-1">
+                    <Badge variant="emerald">
+                      {PLACEMENT_LABELS[placement.placement_type]}
+                    </Badge>
+                    {placement.title && (
+                      <span className="text-xs font-semibold text-ink truncate">
+                        {placement.title}
+                      </span>
+                    )}
+                  </div>
+                  <ProductCard
+                    product={placement.product}
+                    variant="featured"
+                    initialVoted={votedIds.has(placement.product.id)}
+                    isOwner={ownedIds.has(placement.product.id)}
+                  />
+                  {placement.note && (
+                    <p className="px-1 text-xs text-ink-muted">
+                      {placement.note}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Trending Nigerian Products */}
         <section className="mt-6">
           <div className="flex items-center justify-between mb-4">
@@ -240,50 +303,59 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Sponsored Placement Slot (editable from /admin/featured) */}
-        {sponsoredSlot && (
-          <section
-            aria-label="Sponsored placement"
-            className="mt-6 rounded-2xl border border-emerald-border bg-emerald-soft/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-          >
-            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-              <Image
-                src={sponsoredSlot.logoUrl}
-                alt={`${sponsoredSlot.title} logo`}
-                width={48}
-                height={48}
-                unoptimized
-                className="h-12 w-12 shrink-0 rounded-xl border border-emerald-border bg-surface object-cover"
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">
-                    {sponsoredSlot.badgeText}
-                  </span>
-                  {sponsoredSlot.labelText && (
-                    <span className="text-[11px] font-medium text-ink-muted">
-                      {sponsoredSlot.labelText}
-                    </span>
-                  )}
+        {/* Sponsored Placement Slot(s) (editable from /admin/featured) */}
+        {sponsoredSlots.length > 0 && (
+          <div className="mt-6 space-y-3">
+            {sponsoredSlots.map((slot) => (
+              <section
+                key={slot.id}
+                aria-label={`Sponsored placement: ${slot.title}`}
+                className="rounded-2xl border border-emerald-border bg-emerald-soft/45 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+              >
+                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                  <Image
+                    src={slot.logoUrl}
+                    alt={`${slot.title} logo`}
+                    width={48}
+                    height={48}
+                    unoptimized
+                    className="h-12 w-12 shrink-0 rounded-xl border border-emerald-border bg-surface object-cover"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center rounded-full border border-emerald-border bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">
+                        {slot.badgeText}
+                      </span>
+                      {slot.labelText && (
+                        <span className="text-[11px] font-medium text-ink-muted">
+                          {slot.labelText}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="mt-1 font-display text-sm sm:text-base font-bold text-ink leading-snug">
+                      {slot.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
+                      {slot.description}
+                    </p>
+                  </div>
                 </div>
-                <h2 className="mt-1 font-display text-sm sm:text-base font-bold text-ink leading-snug">
-                  {sponsoredSlot.title}
-                </h2>
-                <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
-                  {sponsoredSlot.description}
-                </p>
-              </div>
-            </div>
-            <a
-              href={sponsoredSlot.ctaUrl}
-              target={sponsoredSlot.ctaUrl.startsWith("http") ? "_blank" : undefined}
-              rel={sponsoredSlot.ctaUrl.startsWith("http") ? "noopener noreferrer sponsored" : undefined}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
-            >
-              {sponsoredSlot.ctaLabel}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </section>
+                <a
+                  href={slot.ctaUrl}
+                  target={slot.ctaUrl.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    slot.ctaUrl.startsWith("http")
+                      ? "noopener noreferrer sponsored"
+                      : undefined
+                  }
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-deep px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-forest transition-colors"
+                >
+                  {slot.ctaLabel}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </section>
+            ))}
+          </div>
         )}
 
         {/* Newest Products */}

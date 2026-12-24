@@ -9,8 +9,8 @@ import {
   type PlacementType,
 } from "@/modules/admin/featured";
 import {
-  saveHomepageSponsoredSlot,
-  type SponsoredSlotData,
+  saveHomepageSponsoredSlots,
+  type SponsoredSlotItem,
 } from "@/modules/sponsored/service";
 
 export async function createFeaturedServerAction(params: {
@@ -68,11 +68,13 @@ export async function updateFeaturedOrderServerAction(params: {
   return res;
 }
 
-export async function saveSponsoredSlotServerAction(input: SponsoredSlotData) {
+export async function saveSponsoredSlotsServerAction(
+  items: SponsoredSlotItem[]
+) {
   const session = await requireAdminPermission("manage_featured");
-  const res = await saveHomepageSponsoredSlot({
+  const res = await saveHomepageSponsoredSlots({
     actorUserId: session.userId,
-    input,
+    items,
   });
 
   if (res.ok) {

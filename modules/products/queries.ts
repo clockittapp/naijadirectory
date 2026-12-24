@@ -287,3 +287,116 @@ export async function getAllPublishedSlugs(): Promise<string[]> {
   const catalog = await fetchPublishedCatalog();
   return catalog.map((item) => item.slug);
 }
+
+export type FeaturedPlacementType =
+  | "homepage_featured"
+  | "product_of_the_day"
+  | "weekly_spotlight";
+
+export interface ActiveFeaturedPlacement {
+  id: string;
+  placement_type: FeaturedPlacementType;
+  title: string | null;
+  note: string | null;
+  sort_order: number;
+  starts_at: string;
+  ends_at: string | null;
+  product: ProductSummary;
+}
+
+export function isFeaturedPlacementCurrentlyActive(
+  placement: {
+    is_active: boolean;
+    starts_at: string;
+    ends_at: string | null;
+  },
+  now = new Date()
+): boolean {
+  if (!placement.is_active) return false;
+  const startsAtMs = new Date(placement.starts_at).getTime();
+  if (Number.isFinite(startsAtMs) && startsAtMs > now.getTime()) {
+    return false;
+  }
+  if (placement.ends_at) {
+    const endsAtMs = new Date(placement.ends_at).getTime();
+    if (Number.isFinite(endsAtMs) && endsAtMs < now.getTime()) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export async function getActiveFeaturedPlacements(): Promise<
+  ActiveFeaturedPlacement[]
+> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from("featured_placements")
+    .select(
+      `
+      id, placement_type, title, note, sort_order, starts_at, ends_at, is_active,
+      product:product_id (
+        id, name, slug, tagline, short_description, full_description,
+        website_url, logo_url, pricing_model, platforms, availability_status,
+        nigerian_connection_type, nigerian_connection_description,
+        verification_status, publication_status, is_featured,
+        published_at, updated_at,
+        categories:primary_category_id (name, slug),
+        product_votes (count)
+      )
+    `
+    )
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false })
+    .limit(12);
+
+  if (error || !data) {
+    return [];
+  }
+
+  const now = new Date();
+  const active: ActiveFeaturedPlacement[] = [];
+
+  for (const row of data) {
+    if (
+      !isFeaturedPlacementCurrentlyActive(
+        {
+          is_active: Boolean(row.is_active),
+          starts_at: String(row.starts_at ?? ""),
+          ends_at: (row.ends_at as string | null) ?? null,
+        },
+        now
+      )
+    ) {
+      continue;
+    }
+
+    const rawProduct = Array.isArray(row.product)
+      ? row.product[0]
+      : row.product;
+    if (!rawProduct) continue;
+
+    const mapped = mapSupabaseRowToDetail(
+      rawProduct as unknown as SupabaseProductRow
+    );
+    if (mapped.publication_status !== "published") continue;
+
+    active.push({
+      id: row.id as string,
+      placement_type: row.placement_type as FeaturedPlacementType,
+      title: (row.title as string | null) ?? null,
+      note: (row.note as string | null) ?? null,
+      sort_order: Number(row.sort_order ?? 0),
+      starts_at: String(row.starts_at ?? ""),
+      ends_at: (row.ends_at as string | null) ?? null,
+      product: mapped,
+    });
+  }
+
+  return active;
+}

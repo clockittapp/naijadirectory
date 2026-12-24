@@ -5,7 +5,8 @@ import { recordAuditLog } from "@/modules/admin/audit";
 
 export const SPONSORED_SLOT_SECTION_KEY = "homepage_sponsored_slot";
 
-export interface SponsoredSlotData {
+export interface SponsoredSlotItem {
+  id: string;
   badgeText: string;
   labelText: string;
   title: string;
@@ -16,7 +17,8 @@ export interface SponsoredSlotData {
   isActive: boolean;
 }
 
-export const DEFAULT_SPONSORED_SLOT: SponsoredSlotData = {
+export const DEFAULT_SPONSORED_SLOT: SponsoredSlotItem = {
+  id: "default-lodgehere",
   badgeText: "Sponsored",
   labelText: "Featured Product",
   title: "LodgeHere — Accommodation Discovery Platform",
@@ -28,7 +30,8 @@ export const DEFAULT_SPONSORED_SLOT: SponsoredSlotData = {
   isActive: true,
 };
 
-export const SponsoredSlotSchema = z.object({
+export const SponsoredSlotItemSchema = z.object({
+  id: z.string().trim().min(1, "Placement ID is required").max(80),
   badgeText: z.string().trim().min(1, "Badge text is required").max(40),
   labelText: z.string().trim().max(60).default("Featured Product"),
   title: z.string().trim().min(2, "Title is required").max(160),
@@ -53,49 +56,76 @@ export const SponsoredSlotSchema = z.object({
   isActive: z.boolean().default(true),
 });
 
-function parseContentToSlot(
-  content: Record<string, unknown> | null | undefined,
-  isPublished: boolean
-): SponsoredSlotData {
-  const c = content ?? {};
+function normalizeItem(
+  raw: Record<string, unknown>,
+  fallbackActive: boolean,
+  fallbackId: string
+): SponsoredSlotItem {
   return {
+    id:
+      typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : fallbackId,
     badgeText:
-      typeof c.badgeText === "string" && c.badgeText.trim()
-        ? c.badgeText
+      typeof raw.badgeText === "string" && raw.badgeText.trim()
+        ? raw.badgeText
         : DEFAULT_SPONSORED_SLOT.badgeText,
     labelText:
-      typeof c.labelText === "string"
-        ? c.labelText
+      typeof raw.labelText === "string"
+        ? raw.labelText
         : DEFAULT_SPONSORED_SLOT.labelText,
     title:
-      typeof c.title === "string" && c.title.trim()
-        ? c.title
+      typeof raw.title === "string" && raw.title.trim()
+        ? raw.title
         : DEFAULT_SPONSORED_SLOT.title,
     description:
-      typeof c.description === "string" && c.description.trim()
-        ? c.description
+      typeof raw.description === "string" && raw.description.trim()
+        ? raw.description
         : DEFAULT_SPONSORED_SLOT.description,
     logoUrl:
-      typeof c.logoUrl === "string" && c.logoUrl.trim()
-        ? c.logoUrl
+      typeof raw.logoUrl === "string" && raw.logoUrl.trim()
+        ? raw.logoUrl
         : DEFAULT_SPONSORED_SLOT.logoUrl,
     ctaLabel:
-      typeof c.ctaLabel === "string" && c.ctaLabel.trim()
-        ? c.ctaLabel
+      typeof raw.ctaLabel === "string" && raw.ctaLabel.trim()
+        ? raw.ctaLabel
         : DEFAULT_SPONSORED_SLOT.ctaLabel,
     ctaUrl:
-      typeof c.ctaUrl === "string" && c.ctaUrl.trim()
-        ? c.ctaUrl
+      typeof raw.ctaUrl === "string" && raw.ctaUrl.trim()
+        ? raw.ctaUrl
         : DEFAULT_SPONSORED_SLOT.ctaUrl,
-    isActive: isPublished,
+    isActive:
+      typeof raw.isActive === "boolean" ? raw.isActive : fallbackActive,
   };
 }
 
 /**
- * Loads the active homepage sponsored slot.
- * Returns DEFAULT_SPONSORED_SLOT if not yet configured in DB, or null if explicitly disabled.
+ * Parses site_content JSON into a normalized array of sponsored placements.
+ * Supports both the new `{ items: [...] }` shape (including empty `[]`) and
+ * the legacy single-object shape.
  */
-export async function getHomepageSponsoredSlot(): Promise<SponsoredSlotData | null> {
+export function parseSponsoredContent(
+  content: Record<string, unknown> | null | undefined,
+  isPublished: boolean
+): SponsoredSlotItem[] {
+  const c = content ?? {};
+  if (Array.isArray(c.items)) {
+    return c.items
+      .filter(
+        (entry): entry is Record<string, unknown> =>
+          typeof entry === "object" && entry !== null && !Array.isArray(entry)
+      )
+      .map((entry, idx) =>
+        normalizeItem(entry, isPublished, `sponsored-${idx + 1}`)
+      );
+  }
+
+  return [normalizeItem(c, isPublished, DEFAULT_SPONSORED_SLOT.id)];
+}
+
+/**
+ * Loads active homepage sponsored placements.
+ * Falls back to [DEFAULT_SPONSORED_SLOT] only when no site_content row exists yet.
+ */
+export async function getHomepageSponsoredSlots(): Promise<SponsoredSlotItem[]> {
   let client;
   try {
     client = createSupabaseAdminClient();
@@ -104,7 +134,7 @@ export async function getHomepageSponsoredSlot(): Promise<SponsoredSlotData | nu
   }
 
   if (!client) {
-    return DEFAULT_SPONSORED_SLOT;
+    return [DEFAULT_SPONSORED_SLOT];
   }
 
   const { data, error } = await client
@@ -114,28 +144,31 @@ export async function getHomepageSponsoredSlot(): Promise<SponsoredSlotData | nu
     .maybeSingle();
 
   if (error || !data) {
-    return DEFAULT_SPONSORED_SLOT;
+    return [DEFAULT_SPONSORED_SLOT];
   }
 
   if (!data.is_published) {
-    return null;
+    return [];
   }
 
-  return parseContentToSlot(
+  const items = parseSponsoredContent(
     data.content as Record<string, unknown> | null,
     Boolean(data.is_published)
   );
+  return items.filter((item) => item.isActive);
 }
 
 /**
- * Loads the sponsored slot for the admin editor (including when hidden/disabled).
+ * Loads all sponsored placements for the admin editor (including hidden/paused).
  */
-export async function getHomepageSponsoredSlotForAdmin(): Promise<SponsoredSlotData> {
+export async function getHomepageSponsoredSlotsForAdmin(): Promise<
+  SponsoredSlotItem[]
+> {
   let adminClient;
   try {
     adminClient = createSupabaseAdminClient();
   } catch {
-    return DEFAULT_SPONSORED_SLOT;
+    return [DEFAULT_SPONSORED_SLOT];
   }
 
   const { data, error } = await adminClient
@@ -145,47 +178,41 @@ export async function getHomepageSponsoredSlotForAdmin(): Promise<SponsoredSlotD
     .maybeSingle();
 
   if (error || !data) {
-    return DEFAULT_SPONSORED_SLOT;
+    return [DEFAULT_SPONSORED_SLOT];
   }
 
-  return parseContentToSlot(
+  return parseSponsoredContent(
     data.content as Record<string, unknown> | null,
     Boolean(data.is_published)
   );
 }
 
 /**
- * Upserts the homepage sponsored placement slot inside site_content.
+ * Validates and persists the full list of homepage sponsored placements inside site_content.
  */
-export async function saveHomepageSponsoredSlot(params: {
+export async function saveHomepageSponsoredSlots(params: {
   actorUserId: string;
-  input: SponsoredSlotData;
+  items: SponsoredSlotItem[];
 }): Promise<{ ok: boolean; error?: string }> {
-  const parsed = SponsoredSlotSchema.safeParse(params.input);
+  const parsed = z.array(SponsoredSlotItemSchema).safeParse(params.items);
   if (!parsed.success) {
     return {
       ok: false,
-      error: parsed.error.issues[0]?.message ?? "Invalid sponsored slot input.",
+      error:
+        parsed.error.issues[0]?.message ?? "Invalid sponsored placement data.",
     };
   }
 
-  const v = parsed.data;
+  const items = parsed.data;
+  const activeCount = items.filter((item) => item.isActive).length;
   const adminClient = createSupabaseAdminClient();
 
   const { error } = await adminClient.from("site_content").upsert(
     {
       section_key: SPONSORED_SLOT_SECTION_KEY,
-      title: "Homepage Sponsored Placement",
-      content: {
-        badgeText: v.badgeText,
-        labelText: v.labelText,
-        title: v.title,
-        description: v.description,
-        logoUrl: v.logoUrl,
-        ctaLabel: v.ctaLabel,
-        ctaUrl: v.ctaUrl,
-      },
-      is_published: v.isActive,
+      title: "Homepage Sponsored Placements",
+      content: { items },
+      is_published: activeCount > 0,
       updated_by: params.actorUserId,
     },
     { onConflict: "section_key" }
@@ -197,9 +224,9 @@ export async function saveHomepageSponsoredSlot(params: {
 
   await recordAuditLog({
     actorProfileId: params.actorUserId,
-    action: "sponsored_slot_updated",
+    action: "sponsored_slots_updated",
     targetType: "site_content",
-    notes: `${v.title} (${v.isActive ? "active" : "hidden"})`,
+    notes: `${items.length} placement(s), ${activeCount} active`,
   });
 
   return { ok: true };

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { DEV_PREVIEW_PRODUCT_DETAILS } from "@/modules/products/dev-preview";
-import { filterAndSortProducts } from "@/modules/products/queries";
+import {
+  filterAndSortProducts,
+  isFeaturedPlacementCurrentlyActive,
+} from "@/modules/products/queries";
 
 describe("Directory Search, Filtering, and Pagination", () => {
   it("excludes non-published products from public results", () => {
@@ -60,5 +63,53 @@ describe("Directory Search, Filtering, and Pagination", () => {
     expect(page2.items).toHaveLength(2);
     expect(page1.totalPages).toBe(3);
     expect(page1.items[0]?.id).not.toBe(page2.items[0]?.id);
+  });
+
+  it("evaluates active featured placement schedules accurately", () => {
+    const now = new Date("2026-12-24T12:00:00Z");
+
+    expect(
+      isFeaturedPlacementCurrentlyActive(
+        {
+          is_active: true,
+          starts_at: "2026-12-24T10:00:00Z",
+          ends_at: null,
+        },
+        now
+      )
+    ).toBe(true);
+
+    expect(
+      isFeaturedPlacementCurrentlyActive(
+        {
+          is_active: false,
+          starts_at: "2026-12-24T10:00:00Z",
+          ends_at: null,
+        },
+        now
+      )
+    ).toBe(false);
+
+    expect(
+      isFeaturedPlacementCurrentlyActive(
+        {
+          is_active: true,
+          starts_at: "2026-12-25T10:00:00Z",
+          ends_at: null,
+        },
+        now
+      )
+    ).toBe(false);
+
+    expect(
+      isFeaturedPlacementCurrentlyActive(
+        {
+          is_active: true,
+          starts_at: "2026-12-20T10:00:00Z",
+          ends_at: "2026-12-23T10:00:00Z",
+        },
+        now
+      )
+    ).toBe(false);
   });
 });

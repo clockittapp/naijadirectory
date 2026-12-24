@@ -1,14 +1,14 @@
 import { requireAdminPermission } from "@/modules/authentication/service";
 import { getFeaturedManagementData } from "@/modules/admin/featured";
-import { getHomepageSponsoredSlotForAdmin } from "@/modules/sponsored/service";
+import { getHomepageSponsoredSlotsForAdmin } from "@/modules/sponsored/service";
 import { FeaturedManagementClient } from "@/components/admin/featured-manager";
 import { SponsoredSlotEditor } from "@/components/admin/sponsored-slot-editor";
 
 export default async function AdminFeaturedPage() {
   await requireAdminPermission("manage_featured");
-  const [{ placements, publishedProducts }, sponsoredSlot] = await Promise.all([
+  const [{ placements, publishedProducts }, sponsoredSlots] = await Promise.all([
     getFeaturedManagementData(),
-    getHomepageSponsoredSlotForAdmin(),
+    getHomepageSponsoredSlotsForAdmin(),
   ]);
 
   return (
@@ -18,12 +18,12 @@ export default async function AdminFeaturedPage() {
           Featured Products &amp; Spotlight
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
-          Manage the homepage Sponsored placement banner, featured listings,
+          Manage homepage Sponsored placement banners, featured listings,
           Product of the Day, and weekly editorial spotlights.
         </p>
       </div>
 
-      <SponsoredSlotEditor initialSlot={sponsoredSlot} />
+      <SponsoredSlotEditor initialSlots={sponsoredSlots} />
 
       <FeaturedManagementClient
         placements={placements}
