@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -18,7 +18,11 @@ export default async function TermsPage() {
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
       <SiteHeader session={session} />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 focus:outline-none"
+      >
         <Card className="p-6 sm:p-10 space-y-4">
           <h1 className="font-display text-2xl font-bold text-ink">
             Terms of Use

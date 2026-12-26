@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: buildCanonicalUrl("/collections"), changeFrequency: "weekly", priority: 0.7 },
     { url: buildCanonicalUrl("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: buildCanonicalUrl("/about"), changeFrequency: "monthly", priority: 0.5 },
+    { url: buildCanonicalUrl("/contact"), changeFrequency: "monthly", priority: 0.5 },
     { url: buildCanonicalUrl("/guidelines"), changeFrequency: "monthly", priority: 0.6 },
     { url: buildCanonicalUrl("/mcp"), changeFrequency: "monthly", priority: 0.7 },
     { url: buildCanonicalUrl("/privacy"), changeFrequency: "monthly", priority: 0.3 },

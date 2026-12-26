@@ -34,6 +34,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Card } from "@/components/ui/card";
 import { ProductLogo } from "@/components/ui/product-logo";
 import { OutboundVisitButton } from "@/components/products/outbound-visit-button";
@@ -72,26 +73,25 @@ export async function generateMetadata({
     ],
   });
 
-  const ogImageUrl = product.logo_url
-    ? product.logo_url.startsWith("http")
-      ? product.logo_url
-      : buildCanonicalUrl(product.logo_url)
-    : undefined;
+  const ogImageUrl = buildCanonicalUrl(`/products/${product.slug}/opengraph-image`);
 
   return {
     ...baseMeta,
-    ...(ogImageUrl
-      ? {
-          openGraph: {
-            ...baseMeta.openGraph,
-            images: [{ url: ogImageUrl, alt: `${product.name} logo` }],
-          },
-          twitter: {
-            ...baseMeta.twitter,
-            images: [ogImageUrl],
-          },
-        }
-      : {}),
+    openGraph: {
+      ...baseMeta.openGraph,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${product.name} — ${product.tagline}`,
+        },
+      ],
+    },
+    twitter: {
+      ...baseMeta.twitter,
+      images: [ogImageUrl],
+    },
   };
 }
 
@@ -150,14 +150,31 @@ export default async function ProductDetailPage({
       />
       <ProductTracking productId={product.id} productSlug={product.slug} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-        <Link
-          href="/explore"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-5"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Explore
-        </Link>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Categories", path: "/categories" },
+              {
+                name: product.category_name,
+                path: `/categories/${product.category_slug}`,
+              },
+              { name: product.name },
+            ]}
+          />
+          <Link
+            href="/explore"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to Explore
+          </Link>
+        </div>
 
         {/* Product Header Card */}
         <Card className="p-6 sm:p-8">
@@ -264,12 +281,13 @@ export default async function ProductDetailPage({
               {product.tags.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border-subtle pt-4">
                   {product.tags.map((tag) => (
-                    <span
+                    <Link
                       key={tag.id}
-                      className="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-ink-muted"
+                      href={`/explore?q=${encodeURIComponent(tag.name)}`}
+                      className="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-ink-muted hover:bg-emerald-soft hover:text-emerald-deep transition-colors"
                     >
                       #{tag.name}
-                    </span>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -335,16 +353,18 @@ export default async function ProductDetailPage({
               {product.founders.length > 0 ? (
                 <ul className="mt-3 space-y-2.5">
                   {product.founders.map((founder) => (
-                    <li
-                      key={founder.username}
-                      className="flex items-center justify-between text-xs"
-                    >
-                      <span className="font-medium text-ink">
-                        {founder.display_name}
-                      </span>
-                      <span className="font-mono text-ink-muted">
-                        @{founder.username}
-                      </span>
+                    <li key={founder.username}>
+                      <Link
+                        href={`/founders/${founder.username}`}
+                        className="flex items-center justify-between text-xs rounded-lg py-1 px-1.5 -mx-1.5 hover:bg-surface-muted transition-colors group"
+                      >
+                        <span className="font-medium text-ink group-hover:text-emerald-deep transition-colors">
+                          {founder.display_name}
+                        </span>
+                        <span className="font-mono text-ink-muted">
+                          @{founder.username}
+                        </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ProductCard } from "@/components/products/product-card";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import {
   buildBreadcrumbJsonLd,
   buildItemListJsonLd,
@@ -95,14 +96,27 @@ export default async function CategoryDetailPage({
       />
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-        <Link
-          href="/categories"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-4"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All Categories
-        </Link>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Categories", path: "/categories" },
+              { name: category.name },
+            ]}
+          />
+          <Link
+            href="/categories"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            All Categories
+          </Link>
+        </div>
 
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
           {category.name}
@@ -140,6 +154,30 @@ export default async function CategoryDetailPage({
               />
             ))}
           </div>
+        )}
+
+        {categories.length > 1 && (
+          <section
+            aria-label="Other categories"
+            className="mt-12 border-t border-border-subtle pt-6"
+          >
+            <h2 className="font-display text-sm font-bold text-ink">
+              Explore Other Categories
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {categories
+                .filter((c) => c.slug !== category.slug)
+                .map((c) => (
+                  <Link
+                    key={c.id}
+                    href={`/categories/${c.slug}`}
+                    className="rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium text-ink-muted hover:border-emerald-deep/40 hover:text-emerald-deep transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                ))}
+            </div>
+          </section>
         )}
       </main>
 

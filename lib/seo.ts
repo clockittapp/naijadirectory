@@ -52,6 +52,7 @@ interface BuildPageMetadataInput {
   type?: "website" | "article" | "profile";
   noIndex?: boolean;
   keywords?: string[];
+  images?: Array<{ url: string; alt?: string }>;
 }
 
 /**
@@ -64,6 +65,7 @@ export function buildPageMetadata({
   type = "website",
   noIndex = false,
   keywords,
+  images,
 }: BuildPageMetadataInput): Metadata {
   const canonical = buildCanonicalUrl(path);
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
@@ -82,11 +84,15 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "en_NG",
       type,
+      ...(images && images.length > 0 ? { images } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
+      ...(images && images.length > 0
+        ? { images: images.map((img) => img.url) }
+        : {}),
     },
     ...(noIndex
       ? {
@@ -110,10 +116,17 @@ export function buildOrganizationJsonLd(baseUrl = getAppUrl()) {
     "@type": "Organization",
     name: SITE_NAME,
     url,
+    logo: buildCanonicalUrl("/icon.svg", baseUrl),
     description: SITE_DESCRIPTION,
     areaServed: {
       "@type": "Country",
       name: "Nigeria",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: buildCanonicalUrl("/contact", baseUrl),
+      availableLanguage: ["English"],
     },
   };
 }
@@ -196,6 +209,12 @@ export function buildSoftwareApplicationJsonLd(
     product.pricing_model === "freemium" ||
     product.pricing_model === "open_source";
 
+  const imageUrl = product.logo_url
+    ? product.logo_url.startsWith("http")
+      ? product.logo_url
+      : buildCanonicalUrl(product.logo_url, baseUrl)
+    : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -204,6 +223,7 @@ export function buildSoftwareApplicationJsonLd(
     description: product.short_description,
     url: canonicalUrl,
     sameAs: product.website_url,
+    ...(imageUrl ? { image: imageUrl } : {}),
     applicationCategory: product.category_name,
     operatingSystem:
       product.platforms.length > 0 ? product.platforms.join(", ") : "Web",

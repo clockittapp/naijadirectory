@@ -11,6 +11,7 @@ import {
   buildWebSiteJsonLd,
   serializeJsonLd,
 } from "@/lib/seo";
+import { getGaMeasurementId } from "@/lib/env";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { GET as getLlmsTxt } from "@/app/llms.txt/route";
@@ -312,8 +313,12 @@ describe("robots.ts, sitemap.ts, and llms.txt routes", () => {
     expect(defaultRule?.allow).toContain("/llms.txt");
     expect(defaultRule?.allow).toContain("/launches");
     expect(defaultRule?.allow).toContain("/founders");
+    expect(defaultRule?.allow).toContain("/blog");
+    expect(defaultRule?.allow).toContain("/mcp");
+    expect(defaultRule?.allow).toContain("/contact");
     expect(defaultRule?.disallow).toContain("/dashboard");
     expect(defaultRule?.disallow).toContain("/profile");
+    expect(defaultRule?.disallow).toContain("/oauth");
     expect(config.sitemap).toContain("/sitemap.xml");
   });
 
@@ -322,12 +327,30 @@ describe("robots.ts, sitemap.ts, and llms.txt routes", () => {
     const urls = entries.map((e) => e.url);
 
     expect(urls.some((u) => u.endsWith("/explore"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/contact"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/launches"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/founders"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/categories/fintech"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/products/paynaija"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/launches/paynaija-v2"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/founders/ada"))).toBe(true);
+  });
+
+  it("includes logo and contactPoint in Organization schema and validates GA4 ID format", () => {
+    const org = buildOrganizationJsonLd("https://naijalaunches.vercel.app");
+    expect(org.logo).toBe("https://naijalaunches.vercel.app/icon.svg");
+    expect(org.contactPoint.url).toBe("https://naijalaunches.vercel.app/contact");
+
+    const prev = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-TEST12345";
+    expect(getGaMeasurementId()).toBe("G-TEST12345");
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "invalid-id";
+    expect(getGaMeasurementId()).toBeNull();
+    if (prev === undefined) {
+      delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+    } else {
+      process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = prev;
+    }
   });
 
   it("serves llms.txt and llms-full.txt as markdown plain text", async () => {

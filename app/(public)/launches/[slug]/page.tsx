@@ -14,6 +14,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ProductLogo } from "@/components/ui/product-logo";
 import { LaunchVoteButton } from "@/components/launches/launch-vote-button";
 import { LaunchCommentForm } from "@/components/launches/launch-comment-form";
@@ -77,14 +78,27 @@ export default async function LaunchDetailPage({
       />
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 space-y-6">
-        <Link
-          href="/launches"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All Launches
-        </Link>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 space-y-6 focus:outline-none"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Launches", path: "/launches" },
+              { name: launch.title },
+            ]}
+          />
+          <Link
+            href="/launches"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            All Launches
+          </Link>
+        </div>
 
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">

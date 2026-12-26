@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -53,7 +53,11 @@ export default async function AboutPage() {
         }}
       />
       <SiteHeader session={session} />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-6 focus:outline-none"
+      >
         <Card className="p-6 sm:p-10 space-y-5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
             About NaijaLaunches

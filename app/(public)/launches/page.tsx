@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ChevronUp, Plus, Rocket } from "lucide-react";
 import { getCurrentSession } from "@/modules/authentication/service";
@@ -55,7 +55,11 @@ export default async function LaunchesPage() {
       )}
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2">

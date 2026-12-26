@@ -18,6 +18,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ProductCard } from "@/components/products/product-card";
 import {
   buildBreadcrumbJsonLd,
@@ -85,14 +86,27 @@ export default async function FounderProfilePage({
       />
       <SiteHeader session={session} />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6">
-        <Link
-          href="/founders"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-6"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All Founders
-        </Link>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
+      >
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Founders", path: "/founders" },
+              { name: founder.display_name },
+            ]}
+          />
+          <Link
+            href="/founders"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            All Founders
+          </Link>
+        </div>
 
         {/* Centered Profile Header (Product Hunt style) */}
         <section className="flex flex-col items-center text-center">

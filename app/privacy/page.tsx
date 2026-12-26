@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentSession } from "@/modules/authentication/service";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -91,9 +91,10 @@ export default async function PrivacyPage() {
               first-party analytics storage.
             </li>
             <li>
-              <strong className="text-ink">PostHog (Optional Server Forwarding):</strong>{" "}
-              Only receives consented, non-PII event metadata if configured by
-              the site operator.
+              <strong className="text-ink">PostHog &amp; Google Analytics 4 (Optional, Consent-Only):</strong>{" "}
+              Only receive consented, non-PII event metadata (with IP
+              anonymization enabled for GA4) if configured by the site operator
+              and accepted in your Cookie Settings.
             </li>
             <li>
               <strong className="text-ink">No Ad Networks or Social Pixels:</strong>{" "}

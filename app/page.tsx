@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Search,
@@ -45,36 +45,13 @@ const PLACEMENT_LABELS: Record<FeaturedPlacementType, string> = {
 };
 
 export default async function HomePage() {
-  const [session, overview, launches, sponsoredSlots, featuredPlacements] =
+  const [session, overview, launches, featuredPlacements] =
     await Promise.all([
       getCurrentSession(),
       getDirectoryOverview(),
       getPublicLaunches(),
-      getHomepageSponsoredSlots(),
       getActiveFeaturedPlacements(),
     ]);
-
-  if (!session) {
-    return (
-      <LandingPage
-        overview={overview}
-        launches={launches}
-        featuredPlacements={featuredPlacements}
-      />
-    );
-  }
-
-  const [notifications, votedIds, ownedIds] = await Promise.all([
-    getUserNotifications(session.userId),
-    getUserVotedProductIds(session.userId),
-    getUserOwnedProductIds(session.userId),
-  ]);
-  const unreadCount = notifications.filter((n) => !n.read_at).length;
-
-  const isPreview = overview.source === "dev_preview";
-  const displayName = session?.profile?.display_name ?? "Builder";
-  const featuredLaunches = overview.launching.slice(0, 2);
-  const moreLaunches = overview.launching.slice(2);
 
   const structuredData = [
     buildOrganizationJsonLd(),
@@ -95,6 +72,35 @@ export default async function HomePage() {
         ]
       : []),
   ];
+
+  if (!session) {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+        />
+        <LandingPage
+          overview={overview}
+          launches={launches}
+          featuredPlacements={featuredPlacements}
+        />
+      </>
+    );
+  }
+
+  const [notifications, votedIds, ownedIds, sponsoredSlots] = await Promise.all([
+    getUserNotifications(session.userId),
+    getUserVotedProductIds(session.userId),
+    getUserOwnedProductIds(session.userId),
+    getHomepageSponsoredSlots(),
+  ]);
+  const unreadCount = notifications.filter((n) => !n.read_at).length;
+
+  const isPreview = overview.source === "dev_preview";
+  const displayName = session?.profile?.display_name ?? "Builder";
+  const featuredLaunches = overview.launching.slice(0, 2);
+  const moreLaunches = overview.launching.slice(2);
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col">

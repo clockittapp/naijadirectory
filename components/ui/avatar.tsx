@@ -15,6 +15,14 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps["size"]>, string> = {
   xl: "h-24 w-24 text-2xl",
 };
 
+const SIZE_PX: Record<NonNullable<AvatarProps["size"]>, number> = {
+  xs: 24,
+  sm: 32,
+  md: 36,
+  lg: 64,
+  xl: 96,
+};
+
 export function Avatar({
   src,
   name,
@@ -30,10 +38,16 @@ export function Avatar({
       .join("") || "ND";
 
   if (src) {
+    const dimension = SIZE_PX[size];
     return (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={src}
         alt={name}
+        width={dimension}
+        height={dimension}
+        loading="lazy"
+        decoding="async"
         className={cn(
           "shrink-0 rounded-full object-cover border border-border-subtle bg-surface-muted",
           SIZE_CLASSES[size],

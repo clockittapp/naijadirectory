@@ -6,7 +6,13 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
-import { buildPageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Curated Collections",
@@ -23,8 +29,34 @@ export default async function CollectionsPage() {
 
   const isPreview = collections[0]?.source === "dev_preview";
 
+  const structuredData = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Collections", path: "/collections" },
+    ]),
+    ...(collections.length > 0
+      ? [
+          buildItemListJsonLd({
+            name: "Curated Nigerian Software Collections",
+            description:
+              "Public lists of Nigerian digital products curated by editors and community members.",
+            path: "/collections",
+            items: collections.map((c) => ({
+              name: c.name,
+              path: "/collections",
+              description: c.description ?? undefined,
+            })),
+          }),
+        ]
+      : []),
+  ];
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
       <SiteHeader session={session} />
 
       <main
@@ -32,6 +64,10 @@ export default async function CollectionsPage() {
         tabIndex={-1}
         className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
       >
+        <Breadcrumbs
+          items={[{ name: "Home", path: "/" }, { name: "Collections" }]}
+          className="mb-4"
+        />
         <div className="flex items-center gap-2">
           <FolderHeart className="h-6 w-6 text-emerald-deep" />
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">

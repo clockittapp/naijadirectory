@@ -9,7 +9,10 @@ const PUBLIC_ALLOW_PATHS = [
   "/launches",
   "/founders",
   "/collections",
+  "/blog",
+  "/mcp",
   "/about",
+  "/contact",
   "/guidelines",
   "/privacy",
   "/terms",
@@ -23,6 +26,7 @@ const PRIVATE_DISALLOW_PATHS = [
   "/admin",
   "/api",
   "/auth",
+  "/oauth",
   "/profile",
   "/go",
 ];

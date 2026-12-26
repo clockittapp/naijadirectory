@@ -55,4 +55,12 @@ export function getPostHogEnv(): { key: string; host: string } | null {
   return { key, host: host.replace(/\/+$/, "") };
 }
 
+export function getGaMeasurementId(): string | null {
+  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  if (!id || !/^G-[A-Z0-9]+$/i.test(id)) {
+    return null;
+  }
+  return id;
+}
+
 

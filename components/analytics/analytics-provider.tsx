@@ -115,7 +115,7 @@ export function AnalyticsProvider() {
     return () => {
       active = false;
     };
-  }, [consented]);
+  }, [consented, pathname]);
 
   useEffect(() => {
     if (!consented) return;

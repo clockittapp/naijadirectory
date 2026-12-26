@@ -55,6 +55,9 @@ export function SiteFooter() {
             <Link href="/about" className="hover:text-ink transition-colors">
               About
             </Link>
+            <Link href="/contact" className="hover:text-ink transition-colors">
+              Contact
+            </Link>
             <Link
               href="/guidelines"
               className="hover:text-ink transition-colors"

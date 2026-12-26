@@ -18,14 +18,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ExploreFilterBar } from "@/components/products/explore-filter-bar";
 import { ProductCard } from "@/components/products/product-card";
 import { Badge } from "@/components/ui/badge";
-import { buildPageMetadata } from "@/lib/seo";
-
-export const metadata: Metadata = buildPageMetadata({
-  title: "Explore Nigerian Digital Products",
-  description:
-    "Search and filter Nigerian-built SaaS platforms, mobile apps, APIs, fintech, and AI tools.",
-  path: "/explore",
-});
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 interface ExplorePageProps {
   searchParams: Promise<{
@@ -36,6 +30,48 @@ interface ExplorePageProps {
     sort?: string;
     page?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: ExplorePageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const query = params.q?.trim();
+  const hasFacetFilters = Boolean(
+    query ||
+      (params.category && params.category !== "all") ||
+      params.pricing ||
+      params.platform ||
+      (params.sort && params.sort !== "trending") ||
+      (params.page && Number(params.page) > 1)
+  );
+
+  const title = query
+    ? `Search: ${query} — Explore Nigerian Digital Products`
+    : "Explore Nigerian Digital Products";
+
+  const base = buildPageMetadata({
+    title,
+    description:
+      "Search and filter Nigerian-built SaaS platforms, mobile apps, APIs, fintech, and AI tools.",
+    path: "/explore",
+  });
+
+  if (hasFacetFilters) {
+    return {
+      ...base,
+      robots: {
+        index: false,
+        follow: true,
+        googleBot: {
+          index: false,
+          follow: true,
+        },
+      },
+    };
+  }
+
+  return base;
 }
 
 export default async function ExplorePage({ searchParams }: ExplorePageProps) {
@@ -64,8 +100,17 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
 
   const isPreview = results.source === "dev_preview";
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Explore", path: "/explore" },
+  ]);
+
   return (
     <div className="min-h-screen bg-canvas flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <SiteHeader session={session} />
 
       <main
@@ -73,6 +118,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
         tabIndex={-1}
         className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 focus:outline-none"
       >
+        <Breadcrumbs
+          items={[{ name: "Home", path: "/" }, { name: "Explore" }]}
+          className="mb-4"
+        />
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div>
             <div className="flex items-center gap-2">

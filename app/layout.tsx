@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { KeyboardNavigation } from "@/components/layout/keyboard-navigation";
 import { CookieConsentBanner } from "@/components/privacy/cookie-consent-banner";
-import { getAppUrl } from "@/lib/env";
+import { getAppUrl, getGaMeasurementId } from "@/lib/env";
 import {
   DEFAULT_KEYWORDS,
   SITE_DESCRIPTION,
@@ -15,16 +16,20 @@ import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-inter",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-jakarta",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
   variable: "--font-mono",
 });
 
@@ -117,6 +122,7 @@ export default function RootLayout({
         </a>
         <Suspense fallback={null}>
           <AnalyticsProvider />
+          <GoogleAnalytics measurementId={getGaMeasurementId()} />
         </Suspense>
         {children}
         <KeyboardNavigation />
